@@ -11,7 +11,7 @@
 
 Chaque equipe a un tableur de competences qui dort dans un Drive. **Skills Matrix** le transforme en outil vivant :
 
-- 📋 **Collez vos donnees** depuis Excel ou Google Sheets, c'est parti
+- 📋 **Collez vos données** depuis Excel ou Google Sheets, c'est parti
 - 🔍 **Reperez en 2 secondes** qui maitrise quoi grace a la heatmap couleur
 - 🚨 **Identifiez les risques** : competences critiques couvertes par une seule personne
 - 🎯 **Comparez les profils** avec des radars superposables
@@ -23,7 +23,7 @@ Chaque equipe a un tableur de competences qui dort dans un Drive. **Skills Matri
 
 ### Option 1 : Mode complet (avec PocketBase)
 
-Le mode recommande. Les donnees sont persistees dans une base PocketBase locale.
+Le mode recommande. Les données sont persistees dans une base PocketBase locale.
 
 ```bash
 # 1. Installer les dependances (une seule fois)
@@ -72,14 +72,14 @@ python -m http.server 5500     # Si vous avez Python
 | | Mode complet (`npm run pm2`) | Mode leger (serveur statique) |
 |---|---|---|
 | 👀 Consultation | ✅ Oui | ✅ Oui |
-| 📥 Import de donnees | ✅ Oui | ✅ Oui |
+| 📥 Import de données | ✅ Oui | ✅ Oui |
 | 🎮 Demos | ✅ Oui | ✅ Oui |
 | 💾 Sauvegarde auto (localStorage) | ✅ Oui | ✅ Oui |
-| 🗄️ Base de donnees PocketBase | ✅ Oui | ❌ Non |
+| 🗄️ Base de données PocketBase | ✅ Oui | ❌ Non |
 | 📦 Creer des templates (persistants) | ✅ PocketBase | localStorage (navigateur) |
 | 🔗 Partager un template | Via l'API PocketBase | Pas possible |
 
-L'app detecte automatiquement la presence de PocketBase. Si PocketBase n'est pas lance, un message vous previent et les donnees restent dans le navigateur.
+L'app detecte automatiquement la presence de PocketBase. Si PocketBase n'est pas lance, un message vous previent et les données restent dans le navigateur.
 
 ---
 
@@ -91,7 +91,7 @@ L'app detecte automatiquement la presence de PocketBase. Si PocketBase n'est pas
 | 📈 **Dashboard** | KPIs de couverture, alertes bus factor, heatmap appetence, comparaison inter-groupes, priorites de formation |
 | 🕸️ **Radar** | Graphique radar par membre, comparaison multi-profils (jusqu'a 5), overlay moyenne equipe |
 | 📥 **Import** | Collage depuis Excel/Sheets, upload CSV, demos en 1 clic, templates personnalises |
-| ⚙️ **Parametres** | Seuils de criticite, gestion des categories et groupes, affectation en masse, export/import JSON complet |
+| ⚙️ **Paramètres** | Seuils de criticite, gestion des categories et groupes, affectation en masse, export/import JSON complet |
 
 **Transversal :**
 - 🔎 Filtres avances (recherche, categorie, role, groupe, niveau, criticite)
@@ -115,7 +115,7 @@ Ces templates sont commites dans le depot git (`templates/*.json`) et ne peuvent
 
 ### ➕ Creer un template
 
-1. Chargez ou importez vos donnees dans l'application
+1. Chargez ou importez vos données dans l'application
 2. Allez dans la vue **Import** > section **Templates personnalises**
 3. Cliquez sur **+ Creer**
 4. Renseignez un nom et une description
@@ -201,7 +201,7 @@ skills-matrix/
 ├── bdd/
 │   ├── pocketbase            # Binaire PocketBase (port 8140)
 │   ├── server.js             # Mini serveur Express (proxy /pb + fichiers statiques)
-│   ├── pb_data/              # Donnees PocketBase (gitignore)
+│   ├── pb_data/              # données PocketBase (gitignore)
 │   └── pb_migrations/        # Migrations JS (schema + seed)
 │       ├── 1741737600_init_skills_matrix.js   # Schema des collections
 │       └── 1773187200_seed_equipes.js         # Seed : 3 equipes
@@ -217,19 +217,19 @@ skills-matrix/
 └── js/
     ├── app.js                # Init, routing hash (#view), popstate
     ├── state.js              # Store centralise (pattern pub/sub)
-    ├── models/data.js        # Modele de donnees, validation, stats
+    ├── models/data.js        # Modele de données, validation, stats
     ├── services/
     │   ├── storage.js        # Persistance localStorage
     │   ├── templates.js      # CRUD templates (API + fallback localStorage)
     │   ├── importer.js       # Parsing CSV/TSV
     │   ├── exporter.js       # Export CSV/JSON
-    │   └── demos.js          # Jeux de donnees de demo
+    │   └── demos.js          # Jeux de données de demo
     ├── views/
     │   ├── matrix.js         # Vue matrice heatmap
     │   ├── dashboard.js      # Vue KPIs et alertes
     │   ├── radar.js          # Vue radar comparatif
     │   ├── import.js         # Vue import + templates
-    │   └── settings.js       # Vue parametres
+    │   └── settings.js       # Vue Paramètres
     ├── components/
     │   ├── sidebar.js        # Navigation laterale
     │   ├── onboarding.js     # Wizard d'onboarding (empty state)
@@ -263,20 +263,19 @@ skills-matrix/
 ## ❓ FAQ
 
 **Je vois "Serveur non disponible" dans l'interface, c'est grave ?**
-Non. L'application fonctionne parfaitement sans serveur. Les donnees seront simplement sauvegardees dans votre navigateur. Pour la persistance PocketBase, lancez `npm run pm2`.
+Non. L'application fonctionne parfaitement sans serveur. Les données seront simplement sauvegardées dans votre navigateur. Pour la persistance PocketBase, lancez `npm run pm2`.
 
 **Comment acceder a l'admin PocketBase ?**
-En mode complet : `http://localhost:5500/pb/_/` ou `http://localhost:8140/_/`.
-En prod BastaVerse : `https://skills-matrix-drafts.bastou.dev/pb/_/`.
+`http://localhost/pb/_/`
 
-**Mes donnees sont perdues quand je ferme le navigateur ?**
-Non. Tout est sauvegarde automatiquement dans le `localStorage` de votre navigateur. Vos donnees persistent entre les sessions. Pour un backup, utilisez l'export JSON dans Parametres.
+**Mes données sont perdues quand je ferme le navigateur ?**
+Non. Tout est sauvegarde automatiquement dans le `localStorage` de votre navigateur. Vos données persistent entre les sessions. Pour un backup, utilisez l'export JSON dans Paramètres.
 
 **Je peux utiliser l'app sur mon telephone ?**
-Oui, l'interface est responsive. La matrice heatmap defilera horizontalement sur petit ecran.
+Oui, l'interface est responsive. La matrice heatmap defilera horizontalement sur petit écran.
 
-**Comment repartir de zero ?**
-Parametres > tout en bas > "Reinitialiser les donnees".
+**Comment repartir de zéro ?**
+Paramètres > tout en bas > "Réinitialiser les données".
 
 ---
 
