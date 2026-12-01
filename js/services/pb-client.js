@@ -4,7 +4,7 @@
  */
 
 import PocketBase from 'https://unpkg.com/pocketbase/dist/pocketbase.es.mjs';
-import { PB_URL } from './pb-config.js?v=2026.12.01.2';
+import { PB_URL } from './pb-config.js?v=2026.12.01.3';
 
 /** @type {PocketBase|null} */
 let _pb = null;

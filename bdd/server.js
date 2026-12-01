@@ -20,7 +20,12 @@ const PB_PORT = parseInt(process.env.PB_PORT || '8140', 10);
 
 // Répertoire racine du projet (un niveau au-dessus de bdd/)
 const ROOT_DIR = path.join(__dirname, '..');
-const SHARES_FILE = path.join(ROOT_DIR, 'shares.json');
+// Jetons de partage : à côté du serveur (bdd/), jamais dans un dossier servi.
+const SHARES_FILE = process.env.SHARES_FILE || path.join(__dirname, 'shares.json');
+const LEGACY_SHARES_FILE = path.join(ROOT_DIR, 'shares.json');
+if (!fs.existsSync(SHARES_FILE) && fs.existsSync(LEGACY_SHARES_FILE)) {
+    fs.renameSync(LEGACY_SHARES_FILE, SHARES_FILE); // ancien emplacement (racine), repris une fois
+}
 
 // ── Helpers shares.json ────────────────────────────────────────────────────────
 
@@ -289,10 +294,17 @@ app.delete('/api/share/:token', (req, res) => {
 });
 
 // ── Fichiers statiques ────────────────────────────────────────────────────────
-app.use(express.static(ROOT_DIR));
+// Liste blanche : seuls index.html, css/ et js/ sont publics. Servir la racine
+// exposait shares.json (jetons de partage), le code du serveur, les modèles
+// d'équipe (templates/*.local.json) et un vidage mémoire « core » (2026-12-01).
+const PUBLIC_DIRS = ['css', 'js'];
+for (const dir of PUBLIC_DIRS) {
+    app.use(`/${dir}`, express.static(path.join(ROOT_DIR, dir)));
+}
 
-// SPA fallback
+// SPA fallback (navigation par hash) : une adresse de fichier inconnue répond 404.
 app.get('*', (req, res) => {
+    if (path.extname(req.path)) return res.status(404).end();
     res.sendFile(path.join(ROOT_DIR, 'index.html'));
 });
 

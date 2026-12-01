@@ -200,7 +200,8 @@ skills-matrix/
 ├── ecosystem.config.cjs      # Configuration PM2 (Node.js + PocketBase)
 ├── bdd/
 │   ├── pocketbase            # Binaire PocketBase (port 8140)
-│   ├── server.js             # Mini serveur Express (proxy /pb + fichiers statiques)
+│   ├── server.js             # Mini serveur Express (proxy /pb + index.html, css/, js/ — liste blanche)
+│   ├── shares.json           # Jetons des liens de partage (créé au premier partage, hors git)
 │   ├── pb_data/              # données PocketBase (gitignore)
 │   └── pb_migrations/        # Migrations JS (schema + seed)
 │       ├── 1741737600_init_skills_matrix.js   # Schema des collections

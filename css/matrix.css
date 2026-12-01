@@ -833,6 +833,7 @@ th:hover .pin-btn,
    ============================================ */
 .matrix-layout-toggle {
   display: flex;
+  flex-wrap: wrap; /* au téléphone, les trois commandes passent à la ligne au lieu d'élargir la page (422 px pour 390) */
   gap: var(--space-1);
   align-items: center;
 }

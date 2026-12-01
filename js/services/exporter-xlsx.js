@@ -3,8 +3,8 @@
  * Requires xlsx-js-style (drop-in SheetJS with cell style support).
  */
 
-import { getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.01.2';
-import { getOrderedSkills, computeTrainingPrioritiesForExport } from './exporter.js?v=2026.12.01.2';
+import { getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.01.3';
+import { getOrderedSkills, computeTrainingPrioritiesForExport } from './exporter.js?v=2026.12.01.3';
 
 // ═══════════════════════════════════════════════
 // Palette & styles

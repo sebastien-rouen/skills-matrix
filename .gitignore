@@ -29,3 +29,7 @@ shares.json
 # PocketBase data (base de donnees locale)
 bdd/pb_data/
 bdd/pocketbase
+
+# Vidages mémoire de node (core_pattern = core, dans le dossier du processus)
+/core
+/core.[0-9]*

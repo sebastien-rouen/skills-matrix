@@ -26,7 +26,7 @@
 
 @media (max-width: 640px) {
   .criticality-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr); /* 1fr seul garde la largeur du contenu : 3 px de trop à 390 */
   }
 }
 
@@ -84,6 +84,30 @@
 .criticality-item__badge {
   flex-shrink: 0;
   margin-left: var(--space-2);
+}
+
+/* Au téléphone : nom et badge sur une ligne, la barre de niveaux dessous en pleine largeur (côte à côte, elle tombait
+   à 0 px). Placé APRÈS les règles de base : à spécificité égale, la dernière gagne. */
+@media (max-width: 640px) {
+  .criticality-item {
+    flex-wrap: wrap;
+    row-gap: var(--space-2);
+  }
+
+  .criticality-item__name {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  .criticality-item__badge {
+    margin-left: 0;
+  }
+
+  .criticality-item__bar {
+    order: 1;
+    flex: 1 0 100%;
+  }
 }
 
 /* --- Alerts Section (grouped) --- */
@@ -833,6 +857,7 @@
   flex-direction: column;
   align-items: center;
   flex: 1;
+  min-width: 0; /* sinon la marche prend la largeur du nom entier et pousse la 3e hors de l'écran */
   max-width: 160px;
 }
 
