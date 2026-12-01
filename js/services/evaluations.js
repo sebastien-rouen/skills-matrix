@@ -7,7 +7,7 @@
  * Realtime : subscribe() retourne une fonction de désabonnement.
  */
 
-import { getPb } from './pb-client.js';
+import { getPb } from './pb-client.js?v=2026.12.01';
 
 // Cache local : eviteId → competenceId pour les upserts rapides
 // Clé : `${membreId}:${competenceId}`, valeur : id PocketBase de l'évaluation

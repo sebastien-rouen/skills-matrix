@@ -3,12 +3,12 @@
  * Manages view switching and active state.
  */
 
-import { emit, getState, updateState, on, isShareMode } from '../state.js';
-import { updateCustomTemplate } from '../services/templates.js';
-import { createShareLink, listShareLinks, revokeShareLink } from '../services/share.js';
-import { escapeHtml } from '../utils/helpers.js';
-import { toastSuccess, toastError, toastInfo } from './toast.js';
-import { openPalette } from './command-palette.js';
+import { emit, getState, updateState, on, isShareMode } from '../state.js?v=2026.12.01';
+import { updateCustomTemplate } from '../services/templates.js?v=2026.12.01';
+import { createShareLink, listShareLinks, revokeShareLink } from '../services/share.js?v=2026.12.01';
+import { escapeHtml } from '../utils/helpers.js?v=2026.12.01';
+import { toastSuccess, toastError, toastInfo } from './toast.js?v=2026.12.01';
+import { openPalette } from './command-palette.js?v=2026.12.01';
 
 /** @type {number|null} Debounce timer for auto-save */
 let autoSaveTimer = null;

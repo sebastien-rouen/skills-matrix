@@ -3,15 +3,15 @@
  * Provides a textarea, preview, and import actions.
  */
 
-import { getState, addMembers, replaceMembers, updateCategories, updateState } from '../state.js';
-import { navigateTo } from '../components/sidebar.js';
-import { parseImportData, validateImport, generateTemplate } from '../services/importer.js';
-import { buildCategories, getAllSkillNames } from '../models/data.js';
-import { toastSuccess, toastWarning } from '../components/toast.js';
-import { confirm, promptCreateTemplate } from '../components/modal.js';
-import { downloadFile, escapeHtml, SKILL_LEVELS, APPETENCE_LEVELS } from '../utils/helpers.js';
-import { getDemoScenarios } from '../services/demos.js';
-import { getCustomTemplates, loadCustomTemplate, deleteCustomTemplate, saveCustomTemplate, exportTemplateAsFile, importTemplateFromFile } from '../services/templates.js';
+import { getState, addMembers, replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.01';
+import { navigateTo } from '../components/sidebar.js?v=2026.12.01';
+import { parseImportData, validateImport, generateTemplate } from '../services/importer.js?v=2026.12.01';
+import { buildCategories, getAllSkillNames } from '../models/data.js?v=2026.12.01';
+import { toastSuccess, toastWarning } from '../components/toast.js?v=2026.12.01';
+import { confirm, promptCreateTemplate } from '../components/modal.js?v=2026.12.01';
+import { downloadFile, escapeHtml, SKILL_LEVELS, APPETENCE_LEVELS } from '../utils/helpers.js?v=2026.12.01';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.01';
+import { getCustomTemplates, loadCustomTemplate, deleteCustomTemplate, saveCustomTemplate, exportTemplateAsFile, importTemplateFromFile } from '../services/templates.js?v=2026.12.01';
 
 
 /** @type {Object|null} Last parse result for preview */

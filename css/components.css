@@ -56,7 +56,7 @@
   font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.7); /* 5,9:1 sur la barre (0.4 = 2,99:1, sous AA) */
   padding: var(--space-4) var(--space-3) var(--space-2);
 }
 
@@ -101,7 +101,7 @@
   border-radius: var(--radius-lg);
   border: 1px solid rgba(255, 255, 255, 0.15);
   background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.7); /* 5,3:1 (0.5 = 3,5:1, sous AA) */
   font-size: var(--font-size-xs);
   font-family: var(--font-family);
   cursor: pointer;
@@ -125,7 +125,7 @@
   border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.75); /* 4,9:1 (0.4 = 2,55:1, sous AA) */
   font-family: var(--font-family);
 }
 

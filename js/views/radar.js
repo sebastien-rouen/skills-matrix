@@ -4,14 +4,14 @@
  * and critical skill indicators.
  */
 
-import { getState } from '../state.js';
-import { getCategorizedSkillNames, isSkillCritical, getSkillStats, getAllGroups } from '../models/data.js';
-import { toastWarning, toastSuccess } from '../components/toast.js';
+import { getState } from '../state.js?v=2026.12.01';
+import { getCategorizedSkillNames, isSkillCritical, getSkillStats, getAllGroups } from '../models/data.js?v=2026.12.01';
+import { toastWarning, toastSuccess } from '../components/toast.js?v=2026.12.01';
 import {
   getInitials, escapeHtml, getSkillLabel, getAppetenceIcon, average,
   SKILL_LEVELS, APPETENCE_LEVELS, MEMBER_COLORS,
-} from '../utils/helpers.js';
-import { buildMatrixHash } from './matrix.js';
+} from '../utils/helpers.js?v=2026.12.01';
+import { buildMatrixHash } from './matrix.js?v=2026.12.01';
 
 /** Max number of simultaneously selected members */
 const MAX_SELECTED = 5;
