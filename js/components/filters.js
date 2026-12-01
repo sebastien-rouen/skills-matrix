@@ -3,9 +3,9 @@
  * Provides search, category, role, and level filtering.
  */
 
-import { getState, updateFilters } from '../state.js?v=2026.12.01.3';
-import { getAllRoles, getAllGroups } from '../models/data.js?v=2026.12.01.3';
-import { debounce } from '../utils/helpers.js?v=2026.12.01.3';
+import { getState, updateFilters } from '../state.js?v=2026.12.01.4';
+import { getAllRoles, getAllGroups } from '../models/data.js?v=2026.12.01.4';
+import { debounce } from '../utils/helpers.js?v=2026.12.01.4';
 
 /**
  * Render the filters bar into the given container.

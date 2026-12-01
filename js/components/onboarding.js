@@ -3,13 +3,13 @@
  * Provides quick-start demos and a simple form to create a first matrix.
  */
 
-import { createMember, createSkillEntry } from '../models/data.js?v=2026.12.01.3';
-import { replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.01.3';
-import { navigateTo } from './sidebar.js?v=2026.12.01.3';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.01.3';
-import { toastSuccess } from './toast.js?v=2026.12.01.3';
-import { confirm } from './modal.js?v=2026.12.01.3';
-import { escapeHtml } from '../utils/helpers.js?v=2026.12.01.3';
+import { createMember, createSkillEntry } from '../models/data.js?v=2026.12.01.4';
+import { replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.01.4';
+import { navigateTo } from './sidebar.js?v=2026.12.01.4';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.01.4';
+import { toastSuccess } from './toast.js?v=2026.12.01.4';
+import { confirm } from './modal.js?v=2026.12.01.4';
+import { escapeHtml } from '../utils/helpers.js?v=2026.12.01.4';
 
 /** Pre-built skill packs for quick setup */
 const SKILL_TEMPLATES = {

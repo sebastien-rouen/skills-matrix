@@ -3,7 +3,7 @@
  * Provides factory functions and schema validation.
  */
 
-import { generateId, clamp } from '../utils/helpers.js?v=2026.12.01.3';
+import { generateId, clamp } from '../utils/helpers.js?v=2026.12.01.4';
 
 /**
  * Create a new member object with default values.

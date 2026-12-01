@@ -4,19 +4,19 @@
  * Supports share mode via ?share=TOKEN and équipe mode via ?equipe=CODE.
  */
 
-import { initState, initFromPocketBase, on, getState, updateState, replaceMembers, updateCategories, isShareMode } from './state.js?v=2026.12.01.3';
-import { renderSidebar, navigateTo, setAutoSavePaused } from './components/sidebar.js?v=2026.12.01.3';
-import { initToasts, toastError } from './components/toast.js?v=2026.12.01.3';
-import { renderMatrixView, cleanupMatrixView } from './views/matrix.js?v=2026.12.01.3';
-import { renderDashboardView } from './views/dashboard.js?v=2026.12.01.3';
-import { renderRadarView, destroyRadarChart } from './views/radar.js?v=2026.12.01.3';
-import { renderImportView } from './views/import.js?v=2026.12.01.3';
-import { renderSettingsView } from './views/settings.js?v=2026.12.01.3';
-import { renderMyProfileView } from './views/my-profile.js?v=2026.12.01.3';
-import { loadCustomTemplate, applyOrderedCategories } from './services/templates.js?v=2026.12.01.3';
-import { getShareTokenFromURL, loadSharedTemplate, clearShareSession } from './services/share.js?v=2026.12.01.3';
-import { showMemberSelectModal, initShareAutoSave } from './components/share-bar.js?v=2026.12.01.3';
-import { initCommandPalette } from './components/command-palette.js?v=2026.12.01.3';
+import { initState, initFromPocketBase, on, getState, updateState, replaceMembers, updateCategories, isShareMode, isEquipeMode } from './state.js?v=2026.12.01.4';
+import { renderSidebar, navigateTo, setAutoSavePaused } from './components/sidebar.js?v=2026.12.01.4';
+import { initToasts, toastError } from './components/toast.js?v=2026.12.01.4';
+import { renderMatrixView, cleanupMatrixView } from './views/matrix.js?v=2026.12.01.4';
+import { renderDashboardView } from './views/dashboard.js?v=2026.12.01.4';
+import { renderRadarView, destroyRadarChart } from './views/radar.js?v=2026.12.01.4';
+import { renderImportView } from './views/import.js?v=2026.12.01.4';
+import { renderSettingsView } from './views/settings.js?v=2026.12.01.4';
+import { renderMyProfileView } from './views/my-profile.js?v=2026.12.01.4';
+import { loadCustomTemplate, applyOrderedCategories } from './services/templates.js?v=2026.12.01.4';
+import { getShareTokenFromURL, loadSharedTemplate, clearShareSession } from './services/share.js?v=2026.12.01.4';
+import { showMemberSelectModal, initShareAutoSave } from './components/share-bar.js?v=2026.12.01.4';
+import { initCommandPalette } from './components/command-palette.js?v=2026.12.01.4';
 
 /** @type {Object<string, Function>} View renderers mapped by view ID */
 const VIEW_RENDERERS = {
@@ -108,7 +108,7 @@ async function initShareMode() {
   }
 
   // Créer les membres avec les données du template partagé
-  const { createMember } = await import('./models/data.js?v=2026.12.01.3');
+  const { createMember } = await import('./models/data.js?v=2026.12.01.4');
   const members = data.members.map(m => createMember({
     name: m.name,
     role: m.role,
@@ -200,8 +200,9 @@ async function init() {
     initShareAutoSave();
     // Afficher la modale de selection du membre
     showMemberSelectModal();
-  } else {
-    // Mode normal : recharger le template actif (await pour eviter le cache localStorage)
+  } else if (!equipeMode) {
+    // Mode normal : recharger le template actif (await pour eviter le cache localStorage).
+    // Jamais en mode équipe : le modèle actif gardé en local remplaçait les membres de l'équipe (2026-12-01).
     await reloadActiveTemplate();
   }
 
@@ -209,7 +210,7 @@ async function init() {
   on('view:changed', (viewId) => {
     switchView(viewId);
     // Rafraîchir depuis le serveur à chaque ouverture des paramètres (données potentiellement obsolètes)
-    if (viewId === 'settings' && !isShareMode()) {
+    if (viewId === 'settings' && !isShareMode() && !isEquipeMode()) {
       reloadActiveTemplate();
     }
   });

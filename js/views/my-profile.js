@@ -4,12 +4,12 @@
  * plan de developpement, competences de mentorat, forces et lacunes.
  */
 
-import { getState, isShareMode, getShareMemberName } from '../state.js?v=2026.12.01.3';
-import { getCategorizedSkillNames, getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.01.3';
+import { getState, isShareMode, getShareMemberName } from '../state.js?v=2026.12.01.4';
+import { getCategorizedSkillNames, getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.01.4';
 import {
   escapeHtml, getInitials, getSkillLabel, getAppetenceIcon,
   SKILL_LEVELS, APPETENCE_LEVELS,
-} from '../utils/helpers.js?v=2026.12.01.3';
+} from '../utils/helpers.js?v=2026.12.01.4';
 
 /**
  * Render the "Mon profil" view.
