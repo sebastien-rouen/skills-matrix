@@ -4,12 +4,13 @@
  * plan de developpement, competences de mentorat, forces et lacunes.
  */
 
-import { getState, isShareMode, getShareMemberName } from '../state.js?v=2026.12.10';
-import { getCategorizedSkillNames, getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10';
+import { getState, isShareMode, getShareMemberName } from '../state.js?v=2026.12.10.2';
+import { getCategorizedSkillNames, getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.2';
+import { mySheetSectionHtml, wireMySheetSection } from '../components/my-sheet.js?v=2026.12.10.2';
 import {
   escapeHtml, getInitials, getSkillLabel, getAppetenceIcon,
   SKILL_LEVELS, APPETENCE_LEVELS,
-} from '../utils/helpers.js?v=2026.12.10';
+} from '../utils/helpers.js?v=2026.12.10.2';
 
 /**
  * Render the "Mon profil" view.
@@ -77,11 +78,14 @@ export function renderMyProfileView(container) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <h1 class="page-header__title">Mon profil</h1>
-        <p class="page-header__subtitle">Votre bilan de compétences personnel</p>
+        <h1 class="page-header__title">${escapeHtml(member.name)}</h1>
+        <p class="page-header__subtitle">Votre fiche de compétences, puis votre bilan</p>
       </div>
     </div>
 
+    ${mySheetSectionHtml(member, state.categories)}
+
+    <h2 class="my-profile__section-title">Mon bilan</h2>
     ${renderProfileHeader(member, avgLevel, expertCount, confirmedCount, highAppCount, filledPct, totalSkills, filledCount)}
     ${renderLevelDistribution(expertCount, confirmedCount, intermediateCount, beginnerCount, noneCount, totalSkills)}
     ${renderCategoryBreakdown(categoryBreakdown)}
@@ -94,6 +98,7 @@ export function renderMyProfileView(container) {
     ${renderGaps(gaps, state.members, member)}
     ${renderDevPlanSection(devPlan)}
   `;
+  wireMySheetSection(container, member);
 }
 
 // ── Sections de rendu ────────────────────────────────────────────────────────

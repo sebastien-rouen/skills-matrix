@@ -144,7 +144,7 @@
 
 .my-profile-categories__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: var(--space-2);
   padding: 0 var(--space-4) var(--space-4);
 }
@@ -206,7 +206,7 @@
 /* --- Grille forces / mentorat --- */
 .my-profile-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
   margin-top: var(--space-4);
 }
@@ -276,7 +276,7 @@
 
 .my-profile-gaps__body {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: var(--space-3);
   padding: 0 var(--space-5) var(--space-5);
 }
@@ -351,14 +351,16 @@
 }
 
 .my-profile-devplan__body {
+  min-width: 0;
   flex: 1;
   min-width: 0;
 }
 
 .my-profile-devplan__row1 {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-1) var(--space-3);
 }
 
 .my-profile-devplan__skill {
@@ -439,10 +441,200 @@
   }
 
   .my-profile-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .my-profile-categories__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================
+   Ma fiche — saisie de l'invité (critique F30)
+   Une compétence par ligne ; cibles de 44 px ; le choix se lit au trait et à la graisse, pas à la seule couleur
+   ============================================ */
+.my-sheet {
+  margin-bottom: var(--space-8);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+}
+
+.my-sheet__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.my-sheet__title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.my-sheet__progress {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.my-sheet__help {
+  max-width: 70ch;
+  margin: var(--space-3) 0 var(--space-6);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-secondary);
+}
+
+.my-sheet__category {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.my-sheet__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.my-sheet__row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.my-sheet__skill {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.my-sheet__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}
+
+.my-sheet__choices {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.my-sheet__legend {
+  float: left;
+  margin-right: var(--space-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+/* Radio réel, masqué visuellement mais présent pour le clavier et les lecteurs d'écran */
+.my-sheet__radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.my-sheet__option {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.my-sheet__option:hover {
+  border-color: var(--color-primary-300);
+}
+
+.my-sheet__option-value {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.my-sheet__option-label {
+  margin-top: 2px;
+  font-size: var(--font-size-xs);
+  line-height: 1.1;
+}
+
+.my-sheet__radio:checked + .my-sheet__option {
+  border: 2px solid var(--color-primary-600);
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+}
+
+.my-sheet__radio:checked + .my-sheet__option .my-sheet__option-value {
+  font-weight: var(--font-weight-bold);
+}
+
+.my-sheet__radio:focus-visible + .my-sheet__option {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+.my-profile__section-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+/* Téléphone : nom au-dessus, puis les deux rangées de choix ; libellés courts masqués (le chiffre reste) */
+@media (max-width: 768px) {
+  .my-sheet {
+    padding: var(--space-4);
+  }
+
+  .my-sheet__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .my-sheet__controls {
+    flex-direction: column;
+  }
+
+  .my-sheet__choices {
+    flex-wrap: wrap;
+  }
+
+  .my-sheet__legend {
+    width: 100%;
+    margin: 0 0 var(--space-1);
+  }
+
+  .my-sheet__option {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .my-sheet__option-label {
+    display: none;
   }
 }

@@ -3,7 +3,7 @@
  * Supports auto-detection of delimiter and flexible cell formats.
  */
 
-import { createMember, createSkillEntry } from '../models/data.js?v=2026.12.10';
+import { createMember, createSkillEntry } from '../models/data.js?v=2026.12.10.2';
 
 /**
  * Detect the delimiter used in the raw input text.
@@ -141,7 +141,7 @@ export function generateTemplate(skillNames = []) {
   return [
     '# Format: Niveau(0-4)/Appétence(0-3)',
     '# Niveaux: 0=Aucun, 1=Débutant, 2=Intermédiaire, 3=Confirmé, 4=Expert',
-    '# Appétence: 0=Aucune, 1=Faible, 2=Moyen, 3=Fort',
+    '# Appétence : 0=Aucune, 1=Faible, 2=Moyenne, 3=Forte',
     '#',
     header,
     example1,

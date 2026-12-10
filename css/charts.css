@@ -5,29 +5,13 @@
 /* --- Dashboard Grid --- */
 
 /* --- Criticality Section --- */
+/* Autant de colonnes que la largeur en tient : une ligne (nom, barre, badge) demande ~19rem. Avant : 4 colonnes
+   fixes à 1440 px débordaient de 200 px (la page entière défilait de côté, critique F27). */
 .criticality-list {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
   gap: var(--space-3);
   padding: 0 var(--space-5) var(--space-5);
-}
-
-@media (max-width: 1400px) {
-  .criticality-list {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 1000px) {
-  .criticality-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .criticality-list {
-    grid-template-columns: minmax(0, 1fr); /* 1fr seul garde la largeur du contenu : 3 px de trop à 390 */
-  }
 }
 
 .criticality-item {
@@ -1682,6 +1666,24 @@
   right: 24px;
 }
 
+/* Indicateurs par deux au téléphone : la bulle s'aligne sur le bord extérieur de sa colonne */
+@media (max-width: 768px) {
+  .kpi-grid-v2 > .dashboard-popin:nth-child(odd) .dashboard-popin__content {
+    left: 0;
+    transform: translateY(4px);
+  }
+
+  .kpi-grid-v2 > .dashboard-popin:nth-child(even) .dashboard-popin__content {
+    left: auto;
+    right: 0;
+    transform: translateY(4px);
+  }
+
+  .dashboard-popin__content {
+    min-width: min(260px, calc(100vw - 2 * var(--space-4)));
+  }
+}
+
 .dashboard-popin__title {
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
@@ -2771,24 +2773,28 @@
 /* --- KPI Grid v2 --- */
 .kpi-grid-v2 {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); /* fit : 4 cartes occupent la ligne */
   gap: var(--space-3);
   margin-bottom: var(--space-6);
 }
 
+/* minmax(0, 1fr) : un détail long (« 1 Tech Lead, 1 Développeuse… ») élargissait la tuile à 521 px et toute la page
+   au téléphone (critique F5) ; il se coupe maintenant en points de suspension dans sa colonne */
 @media (max-width: 640px) {
   .kpi-grid-v2 {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 400px) {
+/* Deux par ligne jusqu'à 360 px : quatre cartes empilées prenaient un écran entier */
+@media (max-width: 359px) {
   .kpi-grid-v2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 .kpi-v2 {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -2854,8 +2860,8 @@
 }
 
 .kpi-v2__detail {
-  font-size: 0.65rem;
-  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
   margin-top: 4px;
   line-height: var(--line-height-tight);
   white-space: nowrap;
@@ -2894,8 +2900,30 @@
 
 @media (max-width: 640px) {
   .action-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* « Voir les N autres actions » : un <details> natif, le texte du bouton dit combien */
+.action-list__more {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.action-list__more-toggle {
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary-700);
+  cursor: pointer;
+}
+
+.action-list__more-toggle:hover {
+  background: var(--color-bg-secondary);
+}
+
+.action-list__more-toggle:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: -2px;
 }
 
 .action-card {
@@ -3138,6 +3166,16 @@
 
 .dash-section__toggle:hover {
   background: var(--color-bg-secondary);
+}
+
+/* Section repliée : l'en-tête seul, sans la marge qui annonçait le contenu */
+.dash-section__toggle:has(+ .dash-section__body[hidden]) {
+  margin-bottom: 0;
+}
+
+.dash-section__toggle:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: -2px;
 }
 
 .dash-section__chevron {

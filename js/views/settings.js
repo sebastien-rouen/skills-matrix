@@ -4,21 +4,21 @@
  * multiple API sources, display settings, and backup/restore.
  */
 
-import { getState, updateState, updateCategories, updateSettings, updateMember, removeMember, replaceMembers, addMembers, removeSkill, renameGroup, removeGroup, isEquipeMode, isShareMode } from '../state.js?v=2026.12.10';
-import { getAllSkillNames, getCategorizedSkillNames, getAllGroups, getAllRoles, getAllAppetences, createMember, getSkillStats } from '../models/data.js?v=2026.12.10';
-import { exportJSON, parseJSON, exportMarkdown } from '../services/exporter.js?v=2026.12.10';
-import { exportXLSX, loadXlsxLibrary } from '../services/exporter-xlsx.js?v=2026.12.10';
+import { getState, updateState, updateCategories, updateSettings, updateMember, removeMember, replaceMembers, addMembers, removeSkill, renameGroup, removeGroup, isEquipeMode, isShareMode } from '../state.js?v=2026.12.10.2';
+import { getAllSkillNames, getCategorizedSkillNames, getAllGroups, getAllRoles, getAllAppetences, createMember, getSkillStats } from '../models/data.js?v=2026.12.10.2';
+import { exportJSON, parseJSON, exportMarkdown } from '../services/exporter.js?v=2026.12.10.2';
+import { exportXLSX, loadXlsxLibrary } from '../services/exporter-xlsx.js?v=2026.12.10.2';
 import {
   loadApiSources, addApiSource, removeApiSource,
   testConnection, convertApiDataToMembers, convertApiDataToSkills,
   applyGroupsToMembers, SOURCE_TYPES, getSourceTypeLabel,
-} from '../services/api-source.js?v=2026.12.10';
-import { toastSuccess, toastError, toastWarning, toastInfo } from '../components/toast.js?v=2026.12.10';
-import { updateCustomTemplate } from '../services/templates.js?v=2026.12.10';
-import { saveSharedCategories } from '../services/share.js?v=2026.12.10';
-import { confirm, showModal, closeModal } from '../components/modal.js?v=2026.12.10';
-import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10';
-import { downloadFile, escapeHtml, debounce, generateId } from '../utils/helpers.js?v=2026.12.10';
+} from '../services/api-source.js?v=2026.12.10.2';
+import { toastSuccess, toastError, toastWarning, toastInfo } from '../components/toast.js?v=2026.12.10.2';
+import { updateCustomTemplate } from '../services/templates.js?v=2026.12.10.2';
+import { saveSharedCategories } from '../services/share.js?v=2026.12.10.2';
+import { confirm, showModal, closeModal } from '../components/modal.js?v=2026.12.10.2';
+import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.2';
+import { downloadFile, escapeHtml, debounce, generateId } from '../utils/helpers.js?v=2026.12.10.2';
 
 // ============================================================
 // Helpers
@@ -32,7 +32,7 @@ import { downloadFile, escapeHtml, debounce, generateId } from '../utils/helpers
 function syncObjectivesToPb(objectives) {
   const state = getState();
   if (!isEquipeMode() || !state.equipeId) return;
-  import('../services/equipes.js?v=2026.12.10').then(({ updateObjectives }) => {
+  import('../services/equipes.js?v=2026.12.10.2').then(({ updateObjectives }) => {
     updateObjectives(state.equipeId, objectives)
       .catch(err => console.warn('[Settings] Sync objectifs PB echoue :', err));
   });
@@ -1409,7 +1409,7 @@ function bindSettingsEvents(container) {
       );
       if (!confirmed) return;
 
-      const { setState } = await import('../state.js?v=2026.12.10');
+      const { setState } = await import('../state.js?v=2026.12.10.2');
       setState(data);
       toastSuccess(`Sauvegarde importée : ${n} membre${n > 1 ? 's' : ''}.`);
     } catch (err) {
@@ -1426,7 +1426,7 @@ function bindSettingsEvents(container) {
     );
     if (!confirmed) return;
 
-    const { resetState } = await import('../state.js?v=2026.12.10');
+    const { resetState } = await import('../state.js?v=2026.12.10.2');
     resetState();
     toastWarning('Toutes les données ont été effacées.');
   });

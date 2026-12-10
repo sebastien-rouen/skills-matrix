@@ -1276,23 +1276,54 @@ th:hover .pin-btn,
 }
 
 /* ============================================
+   Panneau « Filtres et affichage »
+   Au bureau : toujours déplié, le bouton n'existe pas. Au téléphone : replié, pour que la première
+   cellule soit visible sans défiler (580 px de commandes avant, critique F6).
+   ============================================ */
+.matrix-tools-toggle,
+.matrix-tools__exports {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .matrix-tools-toggle {
+    display: inline-flex;
+    margin-bottom: var(--space-3);
+  }
+
+  .matrix-tools {
+    display: none;
+  }
+
+  .matrix-tools--open {
+    display: block;
+  }
+
+  /* Les exports passent dans le panneau */
+  .page-header:has(~ .matrix-tools-toggle) .page-header__actions {
+    display: none;
+  }
+
+  .matrix-tools__exports {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  /* Rôle et Groupes : masqués, le nom suffit pour saisir (les groupes restent dans les onglets) */
+  .matrix-col--meta {
+    display: none;
+  }
+}
+
+/* ============================================
    Mobile - colonnes sticky
    ============================================ */
 @media (max-width: 768px) {
   /* Réduire la largeur de la colonne Nom */
   :root {
     --matrix-col1-width: 120px;
-  }
-
-  /* Colonne Rôle : retire le sticky horizontal, laisse défiler avec le contenu */
-  .matrix-table thead th:nth-child(2) {
-    left: auto;
-  }
-
-  .matrix-table tbody td:nth-child(2) {
-    position: static;
-    left: auto;
-    border-right: 1px solid var(--color-border-light);
   }
 
   /* Filtres : scroll horizontal au lieu de retour à la ligne */

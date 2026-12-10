@@ -3,17 +3,17 @@
  * Supports inline editing, sorting, and filtering.
  */
 
-import { getState, updateState, updateSkill, updateMember, renameSkill, updateFilters, isShareMode, isEquipeMode, getShareMemberName, on, togglePinnedSkill, togglePinnedMember } from '../state.js?v=2026.12.10';
-import { getCategorizedSkillNames, getAllRoles, getAllGroups, isSkillCritical, getSkillStats } from '../models/data.js?v=2026.12.10';
-import { renderFilters, applyFilters } from '../components/filters.js?v=2026.12.10';
-import { toastSuccess } from '../components/toast.js?v=2026.12.10';
+import { getState, updateState, updateSkill, updateMember, renameSkill, updateFilters, isShareMode, isEquipeMode, getShareMemberName, on, togglePinnedSkill, togglePinnedMember } from '../state.js?v=2026.12.10.2';
+import { getCategorizedSkillNames, getAllRoles, getAllGroups, isSkillCritical, getSkillStats } from '../models/data.js?v=2026.12.10.2';
+import { renderFilters, applyFilters } from '../components/filters.js?v=2026.12.10.2';
+import { toastSuccess } from '../components/toast.js?v=2026.12.10.2';
 import {
   getInitials, getSkillLabel, getAppetenceIcon, escapeHtml,
   SKILL_LEVELS, APPETENCE_LEVELS, downloadFile, timeAgo,
-} from '../utils/helpers.js?v=2026.12.10';
-import { exportCSV, exportDetailedCSV } from '../services/exporter.js?v=2026.12.10';
-import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10';
-import { renderShareMemberBanner } from '../components/share-bar.js?v=2026.12.10';
+} from '../utils/helpers.js?v=2026.12.10.2';
+import { exportCSV, exportDetailedCSV } from '../services/exporter.js?v=2026.12.10.2';
+import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.2';
+import { renderShareMemberBanner } from '../components/share-bar.js?v=2026.12.10.2';
 
 /** @type {Object|null} Current sort configuration */
 let sortConfig = { key: null, ascending: true };
@@ -26,6 +26,9 @@ let matrixLayout = 'default';
 
 /** @type {boolean} Mode compact (cellules réduites) */
 let compactMode = false;
+
+/** @type {boolean} Panneau « Filtres et affichage » ouvert (téléphone seulement ; toujours visible au bureau) */
+let toolsOpen = false;
 
 /** @type {{memberId: string, skill: string}|null} Cellule à focus après re-render */
 let _pendingFocusCell = null;
@@ -204,13 +207,18 @@ export function renderMatrixView(container) {
       </div>
       ${inShareMode ? '' : `
         <div class="page-header__actions">
-          <button class="btn btn--secondary btn--sm" id="matrix-export-csv">📥 Export CSV</button>
-          <button class="btn btn--secondary btn--sm" id="matrix-export-detailed">📥 Export détaillé</button>
-          <button class="btn btn--secondary btn--sm" id="matrix-print">🖨️ Imprimer</button>
+          <button class="btn btn--secondary btn--sm" data-matrix-export="csv">📥 Export CSV</button>
+          <button class="btn btn--secondary btn--sm" data-matrix-export="detailed">📥 Export détaillé</button>
+          <button class="btn btn--secondary btn--sm" data-matrix-export="print">🖨️ Imprimer</button>
         </div>
       `}
     </div>
 
+    <button type="button" class="btn btn--secondary btn--sm matrix-tools-toggle" id="matrix-tools-toggle"
+            aria-expanded="${toolsOpen}" aria-controls="matrix-tools">
+      Filtres et affichage${hasActiveFilters ? ' · filtres actifs' : ''}
+    </button>
+    <div class="matrix-tools ${toolsOpen ? 'matrix-tools--open' : ''}" id="matrix-tools">
     <div id="matrix-filters"></div>
 
     <!-- Legend + Toggle de vue -->
@@ -244,6 +252,13 @@ export function renderMatrixView(container) {
           ⊟ Compétences × Membres
         </button>
       </div>
+    </div>
+
+    ${inShareMode ? '' : `<div class="matrix-tools__exports">
+          <button class="btn btn--secondary btn--sm" data-matrix-export="csv">📥 Export CSV</button>
+          <button class="btn btn--secondary btn--sm" data-matrix-export="detailed">📥 Export détaillé</button>
+          <button class="btn btn--secondary btn--sm" data-matrix-export="print">🖨️ Imprimer</button>
+        </div>`}
     </div>
 
     <!-- Group Tabs -->
@@ -377,7 +392,7 @@ function renderTable(members, groupedSkills, state) {
   const catEntries = Object.entries(groupedSkills);
   if (catEntries.length > 1 || (catEntries.length === 1 && catEntries[0][0] !== 'Autres')) {
     html += '<thead><tr class="category-row">';
-    html += '<th></th><th></th><th></th>';
+    html += '<th></th><th class="matrix-col--meta"></th><th class="matrix-col--meta"></th>';
     for (const [catName, skills] of catEntries) {
       html += `<th class="category-group" colspan="${skills.length}">${escapeHtml(catName)}</th>`;
     }
@@ -393,12 +408,12 @@ function renderTable(members, groupedSkills, state) {
       Membre ${getSortIndicator('name')}
     </span>
   </th>`;
-  html += `<th>
+  html += `<th class="matrix-col--meta">
     <span class="sort-header" data-sort="role" style="cursor: pointer;">
       Rôle ${getSortIndicator('role')}
     </span>
   </th>`;
-  html += `<th>
+  html += `<th class="matrix-col--meta">
     <span class="sort-header" data-sort="groups" style="cursor: pointer;">
       Groupes ${getSortIndicator('groups')}
     </span>
@@ -434,11 +449,12 @@ function renderTable(members, groupedSkills, state) {
   const shareTarget = getShareMemberName();
   html += '<tbody>';
 
-  // Objectives row (first row of tbody - always shown to allow adding objectives)
+  // Ligne des objectifs : seulement s'il y en a (ils se règlent dans Paramètres → Objectifs, critique F41)
   const objectives = state.objectives || {};
-  if (!shareMode) {
+  const hasObjectives = Object.values(objectives).some(o => o?.minExperts > 0);
+  if (!shareMode && hasObjectives) {
     html += '<tr class="objectives-row">';
-    html += '<td colspan="3" class="objectives-row__label">Objectifs</td>';
+    html += '<td class="objectives-row__label">Objectifs</td><td class="matrix-col--meta"></td><td class="matrix-col--meta"></td>';
     for (const skill of flatSkills) {
       const obj = objectives[skill];
       const catStart = categoryStartSkills.has(skill) ? ' category-start' : '';
@@ -480,7 +496,7 @@ function renderTable(members, groupedSkills, state) {
         <button class="pin-btn pin-btn--member ${isMemberPinned ? 'pin-btn--active' : ''}" data-pin-member="${member.id}" title="${isMemberPinned ? 'Retirer des epingles' : 'Epingler sur le dashboard'}">📌</button>
       </div>
     </td>`;
-    html += `<td>
+    html += `<td class="matrix-col--meta">
       <div class="editable-cell editable-cell--chips" data-member-id="${member.id}" data-field="role">
         ${member.role
           ? member.role.split(',').map(r => r.trim()).filter(Boolean).map(r => `<span class="cell-chip">${escapeHtml(r)}</span>`).join('')
@@ -489,7 +505,7 @@ function renderTable(members, groupedSkills, state) {
       </div>
     </td>`;
     const groups = Array.isArray(member.groups) ? member.groups : [];
-    html += `<td>
+    html += `<td class="matrix-col--meta">
       <div class="editable-cell editable-cell--chips" data-member-id="${member.id}" data-field="groups">
         ${groups.length > 0
           ? groups.map(g => `<span class="cell-chip cell-chip--group">${escapeHtml(g)}</span>`).join('')
@@ -525,7 +541,7 @@ function renderTable(members, groupedSkills, state) {
 
   // Summary footer row
   html += '<tfoot><tr class="summary-row">';
-  html += '<td colspan="3" class="summary-row__label" title="Nombre de Confirmés + Experts par compétence">Confirmés + Experts</td>';
+  html += '<td class="summary-row__label" title="Nombre de Confirmés + Experts par compétence">Confirmés + Experts</td><td class="matrix-col--meta"></td><td class="matrix-col--meta"></td>';
   for (const skill of flatSkills) {
     const stats = getSkillStats(members, skill);
     const ce = stats.levels[3] + stats.levels[4];
@@ -778,6 +794,13 @@ function bindMatrixEvents(container, state) {
     if (matrixLayout !== 'transposed') { setLayoutInHash('transposed'); renderMatrixView(container); }
   });
 
+  // Panneau « Filtres et affichage » (téléphone)
+  container.querySelector('#matrix-tools-toggle')?.addEventListener('click', (e) => {
+    toolsOpen = !toolsOpen;
+    e.currentTarget.setAttribute('aria-expanded', String(toolsOpen));
+    container.querySelector('#matrix-tools')?.classList.toggle('matrix-tools--open', toolsOpen);
+  });
+
   // Compact mode toggle
   container.querySelector('#matrix-compact-check')?.addEventListener('change', (e) => {
     compactMode = e.target.checked;
@@ -898,22 +921,22 @@ function bindMatrixEvents(container, state) {
   // Export buttons (masques en mode partage)
   if (!inShareMode) {
     const delimiter = state.settings?.csvDelimiter || ';';
-    container.querySelector('#matrix-export-csv')?.addEventListener('click', () => {
+    const onExport = (kind, handler) => container.querySelectorAll(`[data-matrix-export="${kind}"]`)
+      .forEach(btn => btn.addEventListener('click', handler));
+    onExport('csv', () => {
       const csv = exportCSV(state.members, state.categories, delimiter);
       downloadFile(csv, 'skills-matrix.csv');
       toastSuccess('CSV exporté.');
     });
 
-    container.querySelector('#matrix-export-detailed')?.addEventListener('click', () => {
+    onExport('detailed', () => {
       const threshold = state.settings?.criticalThreshold ?? 2;
       const csv = exportDetailedCSV(state.members, state.categories, delimiter, threshold);
       downloadFile(csv, 'skills-matrix-detailed.csv');
       toastSuccess('CSV détaillé exporté.');
     });
 
-    container.querySelector('#matrix-print')?.addEventListener('click', () => {
-      window.print();
-    });
+    onExport('print', () => window.print());
   }
 
   // Keyboard shortcuts help
@@ -1382,7 +1405,7 @@ function openGroupsEditor(cell, memberId, state, viewContainer) {
 function persistObjectives(objectives) {
   updateState({ objectives });
   if (isEquipeMode()) {
-    import('../services/equipes.js?v=2026.12.10').then(({ updateObjectives }) => {
+    import('../services/equipes.js?v=2026.12.10.2').then(({ updateObjectives }) => {
       const state = getState();
       if (state.equipeId) {
         updateObjectives(state.equipeId, objectives)
@@ -1392,7 +1415,7 @@ function persistObjectives(objectives) {
   }
   const state = getState();
   if (state.activeTemplate && !isShareMode()) {
-    import('../services/templates.js?v=2026.12.10').then(({ updateCustomTemplate }) => {
+    import('../services/templates.js?v=2026.12.10.2').then(({ updateCustomTemplate }) => {
       updateCustomTemplate(state.activeTemplate.id, {
         members: state.members,
         categories: state.categories || {},

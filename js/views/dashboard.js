@@ -7,12 +7,12 @@
  *   5. Détail : Répartition par catégorie (collapsible) + Plan individuel
  */
 
-import { getState, togglePinnedSkill, togglePinnedMember } from '../state.js?v=2026.12.10';
-import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10';
-import { escapeHtml, average, getSkillLabel, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10';
-import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10';
-import { buildMatrixHash } from './matrix.js?v=2026.12.10';
+import { getState, togglePinnedSkill, togglePinnedMember } from '../state.js?v=2026.12.10.2';
+import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.2';
+import { escapeHtml, average, getSkillLabel, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.2';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.2';
+import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.2';
+import { buildMatrixHash } from './matrix.js?v=2026.12.10.2';
 
 // ── Memoization getSkillStats ────────────────────────────────────────────────
 let _statsCacheRef = null;
@@ -77,7 +77,7 @@ export function renderDashboardView(container) {
     <div class="page-header">
       <div>
         <h1 class="page-header__title">Tableau de bord</h1>
-        <p class="page-header__subtitle">Vue d'ensemble des compétences de l'équipe</p>
+        <p class="page-header__subtitle">${state.members.length} membre${state.members.length > 1 ? 's' : ''} · ${allSkills.length} compétence${allSkills.length > 1 ? 's' : ''}${groups.length ? ` · ${groups.length} groupe${groups.length > 1 ? 's' : ''}` : ''}</p>
       </div>
     </div>
 
@@ -493,18 +493,6 @@ function renderHealthBanner(members, allSkills, criticalSkills, globals, state) 
  * + une mini-visualisation (ring, barre) intégrée.
  */
 function renderEnrichedKpis(members, allSkills, criticalSkills, avgCoverage, categories, threshold, groups, globals) {
-  // Roles breakdown pour la card Membres
-  const roleCounts = {};
-  for (const m of members) {
-    const role = m.role || 'Non défini';
-    roleCounts[role] = (roleCounts[role] || 0) + 1;
-  }
-  const roleBreakdown = Object.entries(roleCounts)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 4)
-    .map(([role, count]) => `${count} ${escapeHtml(role)}`)
-    .join(', ');
-
   // Categories breakdown
   const catEntries = Object.entries(categories);
   const catBreakdown = catEntries.length > 0
@@ -533,21 +521,6 @@ function renderEnrichedKpis(members, allSkills, criticalSkills, avgCoverage, cat
 
   return `
     <div class="kpi-grid-v2">
-
-      <!-- Membres -->
-      <div class="kpi-v2 dashboard-popin">
-        <div class="kpi-v2__icon kpi-card__icon--blue">👥</div>
-        <div class="kpi-v2__body">
-          <div class="kpi-v2__value">${members.length}</div>
-          <div class="kpi-v2__label">Membres</div>
-          <div class="kpi-v2__detail">${roleBreakdown}</div>
-        </div>
-        ${renderKpiPopin('Composition de l\'équipe', `
-          ${Object.entries(roleCounts).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([role, count]) =>
-            `<div class="dashboard-popin__row"><span class="dashboard-popin__row-label">${escapeHtml(role)}</span><span class="dashboard-popin__row-value">${count}</span></div>`
-          ).join('')}
-        `)}
-      </div>
 
       <!-- Couverture (avec mini-ring) -->
       <div class="kpi-v2 kpi-v2--ring dashboard-popin">
@@ -613,8 +586,8 @@ function renderEnrichedKpis(members, allSkills, criticalSkills, avgCoverage, cat
         `)}
       </div>
 
-      <!-- Bus Factor -->
-      <div class="kpi-v2 dashboard-popin">
+      <!-- Bus Factor : seulement quand tout va bien (sinon la carte dédiée, juste dessous, le détaille) -->
+      ${globals.singlePoints.length > 0 ? '' : `<div class="kpi-v2 dashboard-popin">
         <div class="kpi-v2__icon" style="background: ${riskColor}22; color: ${riskColor};">🚌</div>
         <div class="kpi-v2__body">
           <div class="kpi-v2__value">${globals.singlePoints.length}</div>
@@ -635,7 +608,7 @@ function renderEnrichedKpis(members, allSkills, criticalSkills, avgCoverage, cat
             ${globals.singlePoints.length > 6 ? `<div style="font-size: var(--font-size-xs); color: var(--color-text-tertiary); margin-top: var(--space-2);">+ ${globals.singlePoints.length - 6} autre${(globals.singlePoints.length - 6) > 1 ? 's' : ''}…</div>` : ''}
           ` : `<div class="dashboard-popin__highlight dashboard-popin__highlight--success">Aucun risque de dépendance individuelle</div>`}
         `)}
-      </div>
+      </div>`}
 
       <!-- Appétence (avec mini-ring) -->
       <div class="kpi-v2 kpi-v2--ring dashboard-popin">
@@ -655,7 +628,6 @@ function renderEnrichedKpis(members, allSkills, criticalSkills, avgCoverage, cat
         `)}
       </div>
 
-      ${groups.length > 0 ? renderGroupsKpi(members, groups) : ''}
     </div>
   `;
 }
@@ -688,37 +660,6 @@ function renderKpiPopin(title, contentHtml) {
   `;
 }
 
-/**
- * KPI card Groupes.
- */
-function renderGroupsKpi(members, groups) {
-  const groupCounts = {};
-  for (const g of groups) {
-    groupCounts[g] = members.filter(m => (m.groups || []).includes(g)).length;
-  }
-  const sortedGroups = Object.entries(groupCounts).sort((a, b) => b[1] - a[1]);
-  const topGroups = sortedGroups.slice(0, 3).map(([name, count]) => `${count} ${escapeHtml(name)}`).join(', ');
-
-  return `
-    <div class="kpi-v2 dashboard-popin">
-      <div class="kpi-v2__icon" style="background: #E0E7FF; color: #4338CA;">🏷</div>
-      <div class="kpi-v2__body">
-        <div class="kpi-v2__value">${groups.length}</div>
-        <div class="kpi-v2__label">Groupes</div>
-        <div class="kpi-v2__detail">${topGroups}</div>
-      </div>
-      ${renderKpiPopin('Répartition par groupe', `
-        ${sortedGroups.slice(0, 6).map(([name, count]) => `
-          <div class="dashboard-popin__row">
-            <span class="dashboard-popin__row-label">${escapeHtml(name)}</span>
-            <span class="dashboard-popin__row-value">${count} pers.</span>
-          </div>
-        `).join('')}
-      `)}
-    </div>
-  `;
-}
-
 // ── 3. Actions prioritaires (fusion formation + mentorat + objectifs) ─────
 
 /**
@@ -727,6 +668,9 @@ function renderGroupsKpi(members, groups) {
  * - Cards fusionnées formation/mentorat
  * - Alertes appétence
  */
+/** Nombre d'actions affichées d'emblée ; les suivantes se déplient (critique F24). */
+const ACTIONS_SHOWN = 6;
+
 function renderActionsSection(members, allSkills, threshold, objectives, categories) {
   const criticalSkills = allSkills.filter(s => isSkillCritical(members, s, threshold));
   const actionItems = computeActionItems(members, allSkills, threshold);
@@ -750,8 +694,13 @@ function renderActionsSection(members, allSkills, threshold, objectives, categor
           Compétences à risque : formation et mentorat recommandés
         </div>
         <div class="action-list">
-          ${actionItems.map(item => renderActionCard(item)).join('')}
+          ${actionItems.slice(0, ACTIONS_SHOWN).map(item => renderActionCard(item)).join('')}
         </div>
+        ${actionItems.length > ACTIONS_SHOWN ? `
+          <details class="action-list__more">
+            <summary class="action-list__more-toggle">Voir les ${actionItems.length - ACTIONS_SHOWN} autres actions</summary>
+            <div class="action-list">${actionItems.slice(ACTIONS_SHOWN).map(item => renderActionCard(item)).join('')}</div>
+          </details>` : ''}
       ` : `
         <p style="padding: var(--space-4); color: var(--color-text-secondary); text-align: center;">Aucune action prioritaire - couverture suffisante.</p>
       `}
@@ -1563,20 +1512,44 @@ function bindDashboardEvents(container, members, allSkills, threshold) {
 }
 
 /**
- * Bind collapsible sections (card-level toggle).
+ * Sections repliées : les analyses de fond le sont d'emblée, pour que la page commence par les décisions
+ * (indicateurs, bus factor, actions — critique F24). Gardé entre deux rendus.
+ * @type {Set<string>}
+ */
+const collapsedSections = new Set(['appetence-content', 'groups-content', 'breakdown-content', 'plans-content']);
+
+/**
+ * Open or close a card-level section and reflect it on its toggle.
+ * @param {HTMLElement} toggle - Header carrying data-collapse
+ * @param {boolean} open
+ */
+function setSectionOpen(toggle, open) {
+  const targetId = toggle.dataset.collapse;
+  const body = document.getElementById(targetId);
+  if (!body) return;
+  body.hidden = !open;
+  toggle.setAttribute('aria-expanded', String(open));
+  const chevron = toggle.querySelector('.dash-section__chevron');
+  if (chevron) chevron.textContent = open ? '▾' : '▸';
+  if (open) collapsedSections.delete(targetId);
+  else collapsedSections.add(targetId);
+}
+
+/**
+ * Bind collapsible sections (card-level toggle), operable with the keyboard.
  */
 function bindCollapsibleSections(container) {
   container.querySelectorAll('.dash-section__toggle').forEach(toggle => {
-    toggle.style.cursor = 'pointer';
-    toggle.addEventListener('click', () => {
-      const targetId = toggle.dataset.collapse;
-      const body = document.getElementById(targetId);
-      const chevron = toggle.querySelector('.dash-section__chevron');
-      if (body) {
-        const isOpen = body.style.display !== 'none';
-        body.style.display = isOpen ? 'none' : '';
-        if (chevron) chevron.textContent = isOpen ? '▸' : '▾';
-      }
+    toggle.setAttribute('role', 'button');
+    toggle.setAttribute('tabindex', '0');
+    toggle.setAttribute('aria-controls', toggle.dataset.collapse);
+    setSectionOpen(toggle, !collapsedSections.has(toggle.dataset.collapse));
+    const flip = () => setSectionOpen(toggle, toggle.getAttribute('aria-expanded') !== 'true');
+    toggle.addEventListener('click', flip);
+    toggle.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      flip();
     });
   });
 }
@@ -1597,6 +1570,8 @@ function bindDashboardNav(container) {
       e.preventDefault();
       setActive(link.dataset.target);
       const target = document.getElementById(link.dataset.target);
+      const toggle = target?.querySelector('.dash-section__toggle');
+      if (toggle) setSectionOpen(toggle, true);
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });

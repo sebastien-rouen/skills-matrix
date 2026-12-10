@@ -313,6 +313,11 @@ table {
     transform: translateX(0);
   }
 
+  /* La barre du haut porte déjà le nom : pas de seconde marque dans le tiroir (critique F40) */
+  .app__sidebar .sidebar__brand {
+    display: none;
+  }
+
   .app__main {
     margin-left: 0;
     padding-top: var(--header-height);

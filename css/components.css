@@ -343,6 +343,41 @@
   background: #FEE2E2;
 }
 
+/* Titre de carte qui replie sa section : le bouton prend tout le titre, le chevron dit l'état */
+.section-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.section-toggle__chevron::before {
+  content: '▸';
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+}
+
+.section-toggle[aria-expanded='true'] .section-toggle__chevron::before {
+  content: '▾';
+}
+
+/* Section repliée : la carte se réduit à son titre */
+.card__header:has(.section-toggle[aria-expanded='false']) {
+  margin-bottom: 0;
+}
+
+.section-toggle:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
 .btn--ghost {
   background: transparent;
   color: var(--color-text-secondary);
@@ -588,6 +623,9 @@
   color: var(--color-text-primary);
   cursor: pointer;
   appearance: none;
+  /* Une liste se règle sur son option la plus longue : bornée, pour tenir sur une ligne à 1440 px (F38) */
+  max-width: 9rem;
+  text-overflow: ellipsis;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748B' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
@@ -800,6 +838,30 @@
   animation: toastSlideIn var(--transition-base) ease;
 }
 
+/* Critique F28 : au bureau, sous l'en-tête de page (les boutons d'export restent cliquables) ;
+   au téléphone, en bas et dans la largeur de l'écran */
+@media (min-width: 769px) {
+  .toast-container {
+    top: auto;
+    bottom: var(--space-6);
+  }
+}
+
+@media (max-width: 768px) {
+  .toast-container {
+    top: auto;
+    bottom: var(--space-4);
+    left: var(--space-4);
+    right: var(--space-4);
+    align-items: stretch;
+  }
+
+  .toast {
+    min-width: 0;
+    max-width: none;
+  }
+}
+
 .toast--success {
   background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(34, 197, 94, 0.05));
   border: 1px solid rgba(34, 197, 94, 0.3);
@@ -945,8 +1007,8 @@
 }
 
 .filters-bar__search {
-  flex: 1;
-  min-width: 200px;
+  flex: 1 1 10rem;
+  min-width: 10rem;
   border: none;
   background: transparent;
   padding: var(--space-1) var(--space-2);
@@ -956,6 +1018,12 @@
 
 .filters-bar__search:focus {
   outline: none;
+}
+
+/* Le champ n'a pas de cadre : c'est la barre qui montre où l'on tape (critique F18) */
+.filters-bar:has(.filters-bar__search:focus-visible) {
+  border-color: var(--color-primary-600);
+  box-shadow: 0 0 0 1px var(--color-primary-600);
 }
 
 .filters-bar__divider {
@@ -980,6 +1048,12 @@
 .filters-bar__select:focus {
   outline: none;
   color: var(--color-primary-600);
+}
+
+.filters-bar__select:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
 /* --- Legend --- */
@@ -2307,6 +2381,7 @@
 .settings-backup__reset-btn {
   color: var(--color-danger) !important;
   font-size: var(--font-size-xs);
+  white-space: normal; /* au téléphone, le libellé passe à la ligne plutôt qu'élargir la page */
 }
 
 /* --- Export Format Cards --- */

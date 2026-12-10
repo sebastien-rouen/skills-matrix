@@ -4,11 +4,11 @@
  * la sauvegarde JSON complète, réimportable (critique F14).
  */
 
-import { getState } from '../state.js?v=2026.12.10';
-import { exportJSON } from '../services/exporter.js?v=2026.12.10';
-import { downloadFile } from '../utils/helpers.js?v=2026.12.10';
-import { confirm } from './modal.js?v=2026.12.10';
-import { toastSuccess } from './toast.js?v=2026.12.10';
+import { getState } from '../state.js?v=2026.12.10.2';
+import { exportJSON } from '../services/exporter.js?v=2026.12.10.2';
+import { downloadFile } from '../utils/helpers.js?v=2026.12.10.2';
+import { confirm } from './modal.js?v=2026.12.10.2';
+import { toastSuccess } from './toast.js?v=2026.12.10.2';
 
 /** Download a full JSON backup of the current state. */
 function downloadBackup() {

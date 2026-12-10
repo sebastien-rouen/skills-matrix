@@ -3,16 +3,16 @@
  * Provides a textarea, preview, and import actions.
  */
 
-import { getState, addMembers, replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10';
-import { navigateTo } from '../components/sidebar.js?v=2026.12.10';
-import { parseImportData, validateImport, generateTemplate } from '../services/importer.js?v=2026.12.10';
-import { buildCategories, getAllSkillNames } from '../models/data.js?v=2026.12.10';
-import { toastSuccess, toastWarning } from '../components/toast.js?v=2026.12.10';
-import { confirm, promptCreateTemplate } from '../components/modal.js?v=2026.12.10';
-import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10';
-import { downloadFile, escapeHtml, SKILL_LEVELS, APPETENCE_LEVELS } from '../utils/helpers.js?v=2026.12.10';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10';
-import { getCustomTemplates, loadCustomTemplate, deleteCustomTemplate, saveCustomTemplate, exportTemplateAsFile, importTemplateFromFile } from '../services/templates.js?v=2026.12.10';
+import { getState, addMembers, replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.2';
+import { navigateTo } from '../components/sidebar.js?v=2026.12.10.2';
+import { parseImportData, validateImport, generateTemplate } from '../services/importer.js?v=2026.12.10.2';
+import { buildCategories, getAllSkillNames } from '../models/data.js?v=2026.12.10.2';
+import { toastSuccess, toastWarning } from '../components/toast.js?v=2026.12.10.2';
+import { confirm, promptCreateTemplate } from '../components/modal.js?v=2026.12.10.2';
+import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.2';
+import { downloadFile, escapeHtml, SKILL_LEVELS, APPETENCE_LEVELS } from '../utils/helpers.js?v=2026.12.10.2';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.2';
+import { getCustomTemplates, loadCustomTemplate, deleteCustomTemplate, saveCustomTemplate, exportTemplateAsFile, importTemplateFromFile } from '../services/templates.js?v=2026.12.10.2';
 
 
 /** @type {Object|null} Last parse result for preview */
@@ -29,72 +29,66 @@ export function renderImportView(container) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <h1 class="page-header__title">Import de données</h1>
-        <p class="page-header__subtitle">Collez vos données depuis Excel, Google Sheets ou un fichier CSV</p>
+        <h1 class="page-header__title">Données</h1>
+        <p class="page-header__subtitle">Collez un tableur, ou chargez un modèle d’équipe ou une démo</p>
       </div>
       <div class="page-header__actions">
         <button class="btn btn--secondary btn--sm" id="import-template-btn">
-          📄 Télécharger le template
+          📄 Télécharger un exemple CSV
         </button>
       </div>
     </div>
 
-    <!-- Demo Scenarios -->
+    <!-- Paste Area -->
     <div class="card" style="margin-bottom: var(--space-6);">
       <div class="card__header">
-        <h3 class="card__title" id="toggle-demos-btn" style="cursor: pointer;">🎮 Jeux de données de démonstration</h3>
+        <h3 class="card__title">Collez vos données ici</h3>
+        <button class="btn btn--ghost btn--icon" id="paste-data-btn" aria-label="Coller depuis le presse-papiers" title="Coller depuis le presse-papiers">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+        </button>
       </div>
-      <div id="demo-scenarios" style="display: block;">
-        <p style="margin-bottom: var(--space-4); font-size: var(--font-size-xs); color: var(--color-text-secondary);">
-          Chargez un scénario pré-construit pour explorer l'application.
-        </p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-3);">
-          ${getDemoScenarios().map(demo => `
-            <div class="card card--flat import-card--hoverable" style="padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2);">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);">
-                <h4 style="font-size: var(--font-size-sm); margin: 0;">${demo.title}</h4>
-                <button class="btn btn--primary btn--sm" data-demo-id="${demo.id}" style="flex-shrink: 0;">
-                  Charger
-                </button>
-              </div>
-              <p style="font-size: var(--font-size-xs); color: var(--color-text-secondary); margin: 0; line-height: 1.4;">
-                ${demo.description}
-              </p>
-            </div>
-          `).join('')}
+      <textarea
+        class="form-textarea"
+        id="import-textarea"
+        placeholder="Collez ici le contenu copié depuis Excel, Google Sheets ou un fichier CSV...
+
+Nom;Rôle;Centres d’intérêt;Groupes;JavaScript;React;Python
+Jean Dupont;Développeur;IA, Cloud;Mission X, Tribu Data;4/3;3/2;1/1
+Marie Martin;Tech Lead;Architecture, DevOps;Mission Y;3/2;4/3;2/0"
+        rows="12"
+      ></textarea>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-3);">
+        <span id="import-status" style="font-size: var(--font-size-sm); color: var(--color-text-secondary);"></span>
+        <div style="display: flex; gap: var(--space-2);">
+          <button class="btn btn--secondary" id="import-preview-btn">Prévisualiser</button>
+          <button class="btn btn--primary" id="import-add-btn" disabled>Ajouter aux données</button>
+          <button class="btn btn--danger" id="import-replace-btn" disabled>Remplacer les données</button>
         </div>
       </div>
     </div>
 
-    <!-- Custom Templates -->
-    <div class="card" style="margin-bottom: var(--space-6);">
-      <div class="card__header">
-        <h3 class="card__title" id="toggle-templates-btn" style="cursor: pointer;">💾 Modèles d’équipe</h3>
-        <div style="display: flex; gap: var(--space-2);">
-          <button class="btn btn--secondary btn--sm" id="import-json-template-btn" title="Importer un fichier .json">
-            ⬆ Importer .json
-          </button>
-          <button class="btn btn--secondary btn--sm" id="save-template-btn" title="Enregistrer les données actuelles comme modèle d’équipe">
-            💾 Sauvegarder
-          </button>
-          <input type="file" id="import-json-file" accept=".json" style="display: none;">
+    <!-- Preview Area -->
+    <div id="import-preview" style="display: none;">
+      <div class="card">
+        <div class="card__header">
+          <h3 class="card__title">Prévisualisation</h3>
+          <span id="preview-summary" class="badge badge--info"></span>
         </div>
-      </div>
-      <div id="custom-templates" style="display: block;">
-        <p style="font-size: var(--font-size-xs); color: var(--color-text-tertiary);">Chargement...</p>
+        <div id="preview-content" style="overflow-x: auto; max-height: 400px;"></div>
+        <div id="preview-errors" style="margin-top: var(--space-3);"></div>
       </div>
     </div>
 
     <!-- Format Guide -->
     <div class="card" style="margin-bottom: var(--space-6);">
       <div class="card__header">
-        <h3 class="card__title" id="toggle-guide-btn" style="cursor: pointer;">📋 Format attendu</h3>
+        <h3 class="card__title"><button type="button" class="section-toggle" id="toggle-guide-btn" aria-expanded="false" aria-controls="format-guide">📋 Format attendu<span class="section-toggle__chevron" aria-hidden="true"></span></button></h3>
         <button class="btn btn--ghost btn--icon" id="copy-template-btn" aria-label="Copier le gabarit CSV" title="Copier le gabarit CSV">
           <span id="copy-template-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
           <span id="copy-template-check" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
         </button>
       </div>
-      <div id="format-guide" style="display: block;">
+      <div id="format-guide" hidden>
         <p style="margin-bottom: var(--space-3); font-size: var(--font-size-sm);">
           La première ligne contient les en-têtes. Les trois premières colonnes sont <strong>Nom</strong>, <strong>Rôle</strong> et <strong>Centres d’intérêt</strong> (texte libre : « IA, Cloud »).<br>
           La 4e colonne <strong>Groupes</strong> est facultative (missions, tribus…). Les colonnes suivantes sont les compétences ; chaque cellule contient <code>niveau/appétence</code> (niveau 0 à 4, appétence 0 à 3).
@@ -158,46 +152,51 @@ export function renderImportView(container) {
       </div>
     </div>
 
-    <!-- Paste Area -->
+    <!-- Custom Templates -->
     <div class="card" style="margin-bottom: var(--space-6);">
       <div class="card__header">
-        <h3 class="card__title">Collez vos données ici</h3>
-        <button class="btn btn--ghost btn--icon" id="paste-data-btn" aria-label="Coller depuis le presse-papiers" title="Coller depuis le presse-papiers">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
-        </button>
-      </div>
-      <textarea
-        class="form-textarea"
-        id="import-textarea"
-        placeholder="Collez ici le contenu copié depuis Excel, Google Sheets ou un fichier CSV...
-
-Nom;Rôle;Centres d’intérêt;Groupes;JavaScript;React;Python
-Jean Dupont;Développeur;IA, Cloud;Mission X, Tribu Data;4/3;3/2;1/1
-Marie Martin;Tech Lead;Architecture, DevOps;Mission Y;3/2;4/3;2/0"
-        rows="12"
-      ></textarea>
-      <div style="display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-3);">
-        <span id="import-status" style="font-size: var(--font-size-sm); color: var(--color-text-secondary);"></span>
+        <h3 class="card__title"><button type="button" class="section-toggle" id="toggle-templates-btn" aria-expanded="true" aria-controls="custom-templates">💾 Modèles d’équipe<span class="section-toggle__chevron" aria-hidden="true"></span></button></h3>
         <div style="display: flex; gap: var(--space-2);">
-          <button class="btn btn--secondary" id="import-preview-btn">Prévisualiser</button>
-          <button class="btn btn--primary" id="import-add-btn" disabled>Ajouter aux données</button>
-          <button class="btn btn--primary" id="import-replace-btn" disabled>Remplacer les données</button>
+          <button class="btn btn--secondary btn--sm" id="import-json-template-btn" title="Importer un fichier .json">
+            ⬆ Importer .json
+          </button>
+          <button class="btn btn--secondary btn--sm" id="save-template-btn" title="Enregistrer les données actuelles comme modèle d’équipe">
+            💾 Sauvegarder
+          </button>
+          <input type="file" id="import-json-file" accept=".json" style="display: none;">
         </div>
+      </div>
+      <div id="custom-templates">
+        <p style="font-size: var(--font-size-xs); color: var(--color-text-tertiary);">Chargement...</p>
       </div>
     </div>
 
-    <!-- Preview Area -->
-    <div id="import-preview" style="display: none;">
-      <div class="card">
-        <div class="card__header">
-          <h3 class="card__title">Prévisualisation</h3>
-          <span id="preview-summary" class="badge badge--info"></span>
+    <!-- Demo Scenarios -->
+    <div class="card" style="margin-bottom: var(--space-6);">
+      <div class="card__header">
+        <h3 class="card__title"><button type="button" class="section-toggle" id="toggle-demos-btn" aria-expanded="false" aria-controls="demo-scenarios">🎮 Démos<span class="section-toggle__chevron" aria-hidden="true"></span></button></h3>
+      </div>
+      <div id="demo-scenarios" hidden>
+        <p style="margin-bottom: var(--space-4); font-size: var(--font-size-xs); color: var(--color-text-secondary);">
+          Chargez un scénario pré-construit pour explorer l'application.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-3);">
+          ${getDemoScenarios().map(demo => `
+            <div class="card card--flat import-card--hoverable" style="padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2);">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);">
+                <h4 style="font-size: var(--font-size-sm); margin: 0;">${demo.title}</h4>
+                <button class="btn btn--secondary btn--sm" data-demo-id="${demo.id}" style="flex-shrink: 0;">
+                  Charger
+                </button>
+              </div>
+              <p style="font-size: var(--font-size-xs); color: var(--color-text-secondary); margin: 0; line-height: 1.4;">
+                ${demo.description}
+              </p>
+            </div>
+          `).join('')}
         </div>
-        <div id="preview-content" style="overflow-x: auto; max-height: 400px;"></div>
-        <div id="preview-errors" style="margin-top: var(--space-3);"></div>
       </div>
     </div>
-
   `;
 
   bindImportEvents(container);
@@ -219,10 +218,10 @@ function renderCustomTemplatesHTML(templates) {
           <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);">
             <h4 style="font-size: var(--font-size-sm); margin: 0;">${tpl.builtIn ? '📦' : '💾'} ${escapeHtml(tpl.title)}</h4>
             <div style="display: flex; gap: var(--space-1); flex-shrink: 0;">
-              <button class="btn btn--primary btn--sm" data-template-id="${escapeHtml(tpl.id)}">Charger</button>
+              <button class="btn btn--secondary btn--sm" data-template-id="${escapeHtml(tpl.id)}">Charger</button>
               ${tpl.builtIn ? '' : `
                 <button class="btn btn--secondary btn--sm" data-template-export="${escapeHtml(tpl.id)}" aria-label="Exporter en fichier JSON" title="Exporter en fichier JSON">📤</button>
-                <button class="btn btn--danger btn--sm" data-template-delete="${escapeHtml(tpl.id)}" aria-label="Supprimer le template" title="Supprimer">✕</button>
+                <button class="btn btn--danger btn--sm" data-template-delete="${escapeHtml(tpl.id)}" aria-label="Supprimer le modèle" title="Supprimer le modèle">✕</button>
               `}
             </div>
           </div>
@@ -332,23 +331,15 @@ function bindImportEvents(container) {
   const addBtn = container.querySelector('#import-add-btn');
   const replaceBtn = container.querySelector('#import-replace-btn');
   const templateBtn = container.querySelector('#import-template-btn');
-  const toggleGuideBtn = container.querySelector('#toggle-guide-btn');
-  const toggleDemosBtn = container.querySelector('#toggle-demos-btn');
   const copyTemplateBtn = container.querySelector('#copy-template-btn');
   const pasteDataBtn = container.querySelector('#paste-data-btn');
 
-  toggleGuideBtn?.addEventListener('click', () => {
-    const guide = container.querySelector('#format-guide');
-    const isHidden = guide.style.display === 'none';
-    guide.style.display = isHidden ? 'block' : 'none';
-    toggleGuideBtn.title = isHidden ? 'Cliquer pour masquer' : 'Cliquer pour afficher';
-  });
-
-  toggleDemosBtn?.addEventListener('click', () => {
-    const demos = container.querySelector('#demo-scenarios');
-    const isHidden = demos.style.display === 'none';
-    demos.style.display = isHidden ? 'block' : 'none';
-    toggleDemosBtn.title = isHidden ? 'Cliquer pour masquer' : 'Cliquer pour afficher';
+  container.querySelectorAll('.section-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      container.querySelector(`#${btn.getAttribute('aria-controls')}`).hidden = !open;
+    });
   });
 
   // Demo scenario buttons
@@ -378,14 +369,6 @@ function bindImportEvents(container) {
       // Redirect to dashboard to see the results
       navigateTo('dashboard');
     });
-  });
-
-  // Toggle custom templates section
-  const toggleTemplatesBtn = container.querySelector('#toggle-templates-btn');
-  toggleTemplatesBtn?.addEventListener('click', () => {
-    const section = container.querySelector('#custom-templates');
-    const isHidden = section.style.display === 'none';
-    section.style.display = isHidden ? 'block' : 'none';
   });
 
   // Creer un template via la modale (API ou fallback localStorage)

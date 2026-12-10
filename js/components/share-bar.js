@@ -5,10 +5,12 @@
  * Handles auto-save of skills to the server.
  */
 
-import { getState, updateState, on, isShareMode, getShareMemberName } from '../state.js?v=2026.12.10';
-import { toastInfo, toastError } from './toast.js?v=2026.12.10';
-import { saveSharedSkills } from '../services/share.js?v=2026.12.10';
-import { escapeHtml, getInitials } from '../utils/helpers.js?v=2026.12.10';
+import { getState, updateState, on, isShareMode, getShareMemberName } from '../state.js?v=2026.12.10.2';
+import { toastInfo, toastError } from './toast.js?v=2026.12.10.2';
+import { confirm } from './modal.js?v=2026.12.10.2';
+import { navigateTo } from './sidebar.js?v=2026.12.10.2';
+import { saveSharedSkills } from '../services/share.js?v=2026.12.10.2';
+import { escapeHtml, getInitials } from '../utils/helpers.js?v=2026.12.10.2';
 
 /** @type {number|null} Debounce timer for auto-save in share mode */
 let shareSaveTimer = null;
@@ -72,7 +74,9 @@ export function showMemberSelectModal() {
     if (!name) return;
     updateState({ shareMemberName: name });
     backdrop.remove();
-    toastInfo(`Bienvenue ${name} ! Vous pouvez maintenant remplir vos compétences.`);
+    // Atterrir sur SA fiche, pas sur la grille de toute l'équipe (critique F30)
+    navigateTo('my-profile');
+    toastInfo(`Bienvenue ${name} : remplissez votre fiche, elle s’enregistre toute seule.`);
   });
 
   // Focus le select
@@ -99,7 +103,7 @@ export function renderShareMemberBanner(container) {
       <div class="share-member-banner__avatar">${getInitials(memberName)}</div>
       <div>
         <div class="share-member-banner__name">${escapeHtml(memberName)}</div>
-        <div class="share-member-banner__hint">Cliquez sur vos cellules pour renseigner vos compétences</div>
+        <div class="share-member-banner__hint">Votre ligne est surlignée ; « Ma fiche » est plus simple au téléphone</div>
       </div>
     </div>
     <button class="btn btn--ghost btn--sm" id="share-change-member">Changer de membre</button>
@@ -107,7 +111,14 @@ export function renderShareMemberBanner(container) {
 
   container.insertBefore(banner, container.firstChild);
 
-  banner.querySelector('#share-change-member')?.addEventListener('click', () => {
+  banner.querySelector('#share-change-member')?.addEventListener('click', async () => {
+    const ok = await confirm(
+      'Changer de membre',
+      'Vous allez pouvoir modifier la fiche d’une autre personne. Ne le faites qu’à sa demande.',
+      'Changer de membre',
+      { danger: false }
+    );
+    if (!ok) return;
     updateState({ shareMemberName: null });
     showMemberSelectModal();
   });

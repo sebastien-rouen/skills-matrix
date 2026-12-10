@@ -57,8 +57,8 @@ export const SKILL_LEVELS = [
 export const APPETENCE_LEVELS = [
   { value: 0, label: 'Aucune',  icon: '' },
   { value: 1, label: 'Faible',  icon: '♡' },
-  { value: 2, label: 'Moyen',   icon: '♥' },
-  { value: 3, label: 'Fort',    icon: '🔥' },
+  { value: 2, label: 'Moyenne', icon: '♥' },
+  { value: 3, label: 'Forte',   icon: '🔥' },
 ];
 
 /**
