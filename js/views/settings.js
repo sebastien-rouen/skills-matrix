@@ -3,14 +3,14 @@
  * Exporter, sauvegarder et les sources externes vivent dans la page Données (views/data-transfer.js) depuis le 2026-12-10.
  */
 
-import { getState, updateState, updateCategories, updateSettings, updateMember, removeMember, replaceMembers, addMembers, removeSkill, renameGroup, removeGroup, isEquipeMode, isShareMode } from '../state.js?v=2026.12.10.9';
-import { getAllSkillNames, getCategorizedSkillNames, getAllGroups, getAllRoles, getAllAppetences, createMember, getSkillStats } from '../models/data.js?v=2026.12.10.9';
-import { toastSuccess, toastError, toastWarning, toastInfo, toastUndo } from '../components/toast.js?v=2026.12.10.9';
-import { updateCustomTemplate } from '../services/templates.js?v=2026.12.10.9';
-import { saveSharedCategories } from '../services/share.js?v=2026.12.10.9';
-import { showModal, closeModal } from '../components/modal.js?v=2026.12.10.9';
-import { escapeHtml, debounce } from '../utils/helpers.js?v=2026.12.10.9';
-import { ICONS } from '../components/icons.js?v=2026.12.10.9';
+import { getState, updateState, updateCategories, updateSettings, updateMember, removeMember, replaceMembers, addMembers, removeSkill, renameGroup, removeGroup, isEquipeMode, isShareMode } from '../state.js?v=2026.12.10.10';
+import { getAllSkillNames, getCategorizedSkillNames, getAllGroups, getAllRoles, getAllAppetences, createMember, getSkillStats } from '../models/data.js?v=2026.12.10.10';
+import { toastSuccess, toastError, toastWarning, toastInfo, toastUndo } from '../components/toast.js?v=2026.12.10.10';
+import { updateCustomTemplate } from '../services/templates.js?v=2026.12.10.10';
+import { saveSharedCategories } from '../services/share.js?v=2026.12.10.10';
+import { showModal, closeModal } from '../components/modal.js?v=2026.12.10.10';
+import { escapeHtml, debounce, roleTokens, teamTagHues } from '../utils/helpers.js?v=2026.12.10.10';
+import { ICONS } from '../components/icons.js?v=2026.12.10.10';
 
 // ============================================================
 // Helpers
@@ -42,7 +42,7 @@ function deleteWithUndo(message, mutate) {
 function syncObjectivesToPb(objectives) {
   const state = getState();
   if (!isEquipeMode() || !state.equipeId) return;
-  import('../services/equipes.js?v=2026.12.10.9').then(({ updateObjectives }) => {
+  import('../services/equipes.js?v=2026.12.10.10').then(({ updateObjectives }) => {
     updateObjectives(state.equipeId, objectives)
       .catch(err => console.warn('[Settings] Sync objectifs PB echoue :', err));
   });
@@ -343,6 +343,7 @@ function renderCategoryCard(state) {
  * Render the member management card as a 2-column grid of cards.
  */
 function renderMemberCard(state) {
+  const hues = teamTagHues(state.members);
   const membersHtml = state.members.map(m => {
     const groupsStr = (m.groups || []).join(', ');
     return `
@@ -353,7 +354,7 @@ function renderMemberCard(state) {
             <span class="member-display settings-member-card__name" data-field="name">${escapeHtml(m.name)}</span>
             <input class="form-input member-edit-input" data-field="name" type="text"
                    value="${escapeHtml(m.name)}" style="display: none;" />
-            <span class="member-display settings-member-card__role" data-field="role">${escapeHtml(m.role)}</span>
+            <span class="member-display settings-member-card__role" data-field="role">${roleTokens(m.role).map(r => `<span class="cell-chip ${hues.role(r)}">${escapeHtml(r)}</span>`).join('')}</span>
             <input class="form-input member-edit-input" data-field="role" type="text"
                    value="${escapeHtml(m.role)}" style="display: none;" />
           </div>
@@ -374,7 +375,7 @@ function renderMemberCard(state) {
           <div class="settings-member-card__field">
             <span class="settings-member-card__label">Groupes</span>
             <span class="member-display" data-field="groups">
-              ${(m.groups || []).map(g => `<span class="badge badge--neutral" style="margin: 1px;">${escapeHtml(g)}</span>`).join(' ') || '<span style="color: var(--color-text-tertiary);">-</span>'}
+              ${(m.groups || []).map(g => `<span class="cell-chip cell-chip--group ${hues.group(g)}">${escapeHtml(g)}</span>`).join(' ') || '<span style="color: var(--color-text-tertiary);">-</span>'}
             </span>
             <input class="form-input member-edit-input" data-field="groups" type="text"
                    value="${escapeHtml(groupsStr)}" placeholder="Groupe1, Groupe2"
@@ -434,6 +435,7 @@ function renderGroupsCard(state) {
   }
   const ungrouped = state.members.filter(m => !m.groups || m.groups.length === 0);
 
+  const groupHue = teamTagHues(state.members).group;
   const groupRowsHtml = groups.map(g => {
     const members = membersByGroup[g];
     const avatars = members.slice(0, 6).map(m =>
@@ -443,7 +445,7 @@ function renderGroupsCard(state) {
     return `
       <div class="group-row" data-group="${escapeHtml(g)}">
         <div class="group-row__info">
-          <span class="group-row__name">${escapeHtml(g)}</span>
+          <span class="group-row__name"><span class="tag-dot ${groupHue(g)}" aria-hidden="true"></span>${escapeHtml(g)}</span>
           <span class="group-row__count">${members.length} membre${members.length > 1 ? 's' : ''}</span>
         </div>
         <div class="group-row__avatars">${avatars}${extra}</div>
@@ -472,7 +474,7 @@ function renderGroupsCard(state) {
   // Bulk assignment : liste de tous les membres avec checkboxes
   const bulkMembersHtml = state.members.map(m => {
     const groupBadges = (m.groups || []).map(g =>
-      `<span class="badge badge--neutral" style="font-size: var(--font-size-xs);">${escapeHtml(g)}</span>`
+      `<span class="cell-chip cell-chip--group ${groupHue(g)}">${escapeHtml(g)}</span>`
     ).join(' ');
     return `
       <label class="bulk-member-row">

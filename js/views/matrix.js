@@ -3,19 +3,19 @@
  * Supports inline editing, sorting, and filtering.
  */
 
-import { inviteTeam } from '../components/invite.js?v=2026.12.10.9';
-import { ICONS } from '../components/icons.js?v=2026.12.10.9';
-import { getState, updateState, updateSkill, updateMember, renameSkill, updateFilters, isShareMode, isEquipeMode, getShareMemberName, on, togglePinnedSkill, togglePinnedMember } from '../state.js?v=2026.12.10.9';
-import { getCategorizedSkillNames, getAllRoles, getAllGroups, isSkillCritical, getSkillStats } from '../models/data.js?v=2026.12.10.9';
-import { renderFilters, applyFilters } from '../components/filters.js?v=2026.12.10.9';
-import { toastSuccess } from '../components/toast.js?v=2026.12.10.9';
+import { inviteTeam } from '../components/invite.js?v=2026.12.10.10';
+import { ICONS } from '../components/icons.js?v=2026.12.10.10';
+import { getState, updateState, updateSkill, updateMember, renameSkill, updateFilters, isShareMode, isEquipeMode, getShareMemberName, on, togglePinnedSkill, togglePinnedMember } from '../state.js?v=2026.12.10.10';
+import { getCategorizedSkillNames, getAllRoles, getAllGroups, isSkillCritical, getSkillStats } from '../models/data.js?v=2026.12.10.10';
+import { renderFilters, applyFilters } from '../components/filters.js?v=2026.12.10.10';
+import { toastSuccess } from '../components/toast.js?v=2026.12.10.10';
 import {
   getInitials, getSkillLabel, getAppetenceIcon, escapeHtml,
-  SKILL_LEVELS, APPETENCE_LEVELS, downloadFile, timeAgo,
-} from '../utils/helpers.js?v=2026.12.10.9';
-import { exportCSV, exportDetailedCSV } from '../services/exporter.js?v=2026.12.10.9';
-import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.9';
-import { renderShareMemberBanner } from '../components/share-bar.js?v=2026.12.10.9';
+  SKILL_LEVELS, APPETENCE_LEVELS, downloadFile, timeAgo, roleTokens, teamTagHues,
+} from '../utils/helpers.js?v=2026.12.10.10';
+import { exportCSV, exportDetailedCSV } from '../services/exporter.js?v=2026.12.10.10';
+import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.10';
+import { renderShareMemberBanner } from '../components/share-bar.js?v=2026.12.10.10';
 
 /** @type {Object|null} Current sort configuration */
 let sortConfig = { key: null, ascending: true };
@@ -356,6 +356,7 @@ function renderGroupTabs(state) {
   if (groups.length === 0) return '';
 
   const active = state.filters?.group || '';
+  const hue = teamTagHues(state.members).group;
   const tabClass = (g) => `matrix-group-tab${g === active ? ' matrix-group-tab--active' : ''}`;
   const memberCount = (g) => {
     if (!g) return state.members.length;
@@ -366,7 +367,7 @@ function renderGroupTabs(state) {
     <div class="matrix-group-tabs" id="matrix-group-tabs">
       <button class="${tabClass('')}" data-group="">Tous <span class="matrix-group-tab__count">${memberCount('')}</span></button>
       ${groups.map(g => `
-        <button class="${tabClass(g)}" data-group="${escapeHtml(g)}">${escapeHtml(g)} <span class="matrix-group-tab__count">${memberCount(g)}</span></button>
+        <button class="${tabClass(g)}" data-group="${escapeHtml(g)}"><span class="tag-dot ${hue(g)}" aria-hidden="true"></span>${escapeHtml(g)} <span class="matrix-group-tab__count">${memberCount(g)}</span></button>
       `).join('')}
     </div>
   `;
@@ -484,6 +485,7 @@ function renderTable(members, groupedSkills, state) {
     }
     html += '</tr>';
   }
+  const hues = teamTagHues(state.members); // une couleur par rôle et par groupe, la même partout
   for (const member of members) {
     const isShareTarget = shareMode && member.name === shareTarget;
     const isShareLocked = shareMode && member.name !== shareTarget;
@@ -503,7 +505,7 @@ function renderTable(members, groupedSkills, state) {
     html += `<td class="matrix-col--meta">
       <div class="editable-cell editable-cell--chips" data-member-id="${member.id}" data-field="role">
         ${member.role
-          ? member.role.split(',').map(r => r.trim()).filter(Boolean).map(r => `<span class="cell-chip">${escapeHtml(r)}</span>`).join('')
+          ? roleTokens(member.role).map(r => `<span class="cell-chip ${hues.role(r)}">${escapeHtml(r)}</span>`).join('')
           : '<span class="cell-chip cell-chip--empty">-</span>'
         }
       </div>
@@ -512,7 +514,7 @@ function renderTable(members, groupedSkills, state) {
     html += `<td class="matrix-col--meta">
       <div class="editable-cell editable-cell--chips" data-member-id="${member.id}" data-field="groups">
         ${groups.length > 0
-          ? groups.map(g => `<span class="cell-chip cell-chip--group">${escapeHtml(g)}</span>`).join('')
+          ? groups.map(g => `<span class="cell-chip cell-chip--group ${hues.group(g)}">${escapeHtml(g)}</span>`).join('')
           : '<span class="cell-chip cell-chip--empty">-</span>'
         }
       </div>
@@ -595,6 +597,7 @@ function renderTransposedTable(members, groupedSkills, state) {
 
   // En-tête : une colonne par membre
   html += '<thead><tr><th class="transposed-skill-col">Compétence</th>';
+  const hues = teamTagHues(state.members); // une couleur par rôle et par groupe, la même partout
   for (const member of members) {
     const isShareTarget = shareMode && member.name === shareTarget;
     const firstRole = member.role ? member.role.split(',')[0].trim() : '';
@@ -636,7 +639,8 @@ function renderTransposedTable(members, groupedSkills, state) {
       </button>
     </th>`;
 
-    for (const member of members) {
+    const hues = teamTagHues(state.members); // une couleur par rôle et par groupe, la même partout
+  for (const member of members) {
       const isShareLocked = shareMode && member.name !== shareTarget;
       const entry = member.skills[skill];
       const level = entry?.level ?? 0;
@@ -1440,7 +1444,7 @@ function openGroupsEditor(cell, memberId, state, viewContainer) {
 function persistObjectives(objectives) {
   updateState({ objectives });
   if (isEquipeMode()) {
-    import('../services/equipes.js?v=2026.12.10.9').then(({ updateObjectives }) => {
+    import('../services/equipes.js?v=2026.12.10.10').then(({ updateObjectives }) => {
       const state = getState();
       if (state.equipeId) {
         updateObjectives(state.equipeId, objectives)
@@ -1450,7 +1454,7 @@ function persistObjectives(objectives) {
   }
   const state = getState();
   if (state.activeTemplate && !isShareMode()) {
-    import('../services/templates.js?v=2026.12.10.9').then(({ updateCustomTemplate }) => {
+    import('../services/templates.js?v=2026.12.10.10').then(({ updateCustomTemplate }) => {
       updateCustomTemplate(state.activeTemplate.id, {
         members: state.members,
         categories: state.categories || {},

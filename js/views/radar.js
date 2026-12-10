@@ -4,15 +4,15 @@
  * and critical skill indicators.
  */
 
-import { getState } from '../state.js?v=2026.12.10.9';
-import { ICONS } from '../components/icons.js?v=2026.12.10.9';
-import { getCategorizedSkillNames, isSkillCritical, getSkillStats, getAllGroups } from '../models/data.js?v=2026.12.10.9';
-import { toastWarning, toastSuccess } from '../components/toast.js?v=2026.12.10.9';
+import { getState } from '../state.js?v=2026.12.10.10';
+import { ICONS } from '../components/icons.js?v=2026.12.10.10';
+import { getCategorizedSkillNames, isSkillCritical, getSkillStats, getAllGroups } from '../models/data.js?v=2026.12.10.10';
+import { toastWarning, toastSuccess } from '../components/toast.js?v=2026.12.10.10';
 import {
   getInitials, escapeHtml, getSkillLabel, getAppetenceIcon, average,
-  SKILL_LEVELS, APPETENCE_LEVELS, MEMBER_COLORS,
-} from '../utils/helpers.js?v=2026.12.10.9';
-import { buildMatrixHash } from './matrix.js?v=2026.12.10.9';
+  SKILL_LEVELS, APPETENCE_LEVELS, MEMBER_COLORS, teamTagHues,
+} from '../utils/helpers.js?v=2026.12.10.10';
+import { buildMatrixHash } from './matrix.js?v=2026.12.10.10';
 
 /** Max number of simultaneously selected members */
 const MAX_SELECTED = 5;
@@ -109,6 +109,8 @@ export function renderRadarView(container) {
     ? state.members.filter(m => (m.groups || []).includes(groupFilter))
     : state.members;
 
+  const groupHue = teamTagHues(state.members).group;
+
   // Objectives data for the radar
   const objectives = state.objectives || {};
   const hasObjectives = radarSkills.some(s => objectives[s]?.minExperts);
@@ -172,7 +174,7 @@ export function renderRadarView(container) {
                ${color ? `style="border-color: ${color.point}; background: ${color.point};"` : ''}>
             ${isSelected ? `<span class="radar-chip__dot"></span>` : ''}
             ${escapeHtml(m.name)}
-            ${firstGroup ? `<span class="radar-chip__group">${escapeHtml(firstGroup)}</span>` : ''}
+            ${firstGroup ? `<span class="radar-chip__group ${groupHue(firstGroup)}">${escapeHtml(firstGroup)}</span>` : ''}
           </div>
         `;
       }).join('')}

@@ -182,6 +182,9 @@ flèche (`clip-path`) et pointe vers la compétence à travailler.
 - **Marque** : la balise à deux traits (blanc sur jaune), dessinée en SVG (`baliseMark()`), et en bloc sur l'accueil.
 - **Matrice** : en-têtes sapin profond en capitales condensées ; case active en cadre sapin profond avec un liseré
   jaune balise (visible sur toutes les couleurs de niveau, jaune compris).
+- **Étiquettes de rôle et de groupe** : une teinte par valeur, la même sur tous les écrans (`teamTagHues`) ; rôle en
+  étiquette pleine, groupe en contour coloré, pastille de couleur devant les noms de groupe. Dix teintes hors de la
+  rampe des niveaux (jamais rouge, orange, jaune ni vert).
 - **Lame d'action (signature)** : en-tête de la carte d'action en flèche jaune ; « Urgente » = balise pleine,
   « Moyenne » = balise pâle, le mot reste écrit. Au survol ou au focus, la lame glisse de 2 px (coupé avec
   `prefers-reduced-motion`).

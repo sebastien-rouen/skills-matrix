@@ -2979,3 +2979,48 @@
     padding-top: var(--space-1);
   }
 }
+
+/* --- Étiquettes de rôle et de groupe : une teinte par valeur (helpers.js, teamTagHues), la même partout.
+   Rôle = étiquette pleine, groupe = contour coloré sur blanc. Teintes choisies hors de la rampe des niveaux
+   (ni rouge, ni orange, ni jaune, ni vert) ; texte ≥ 6:1 sur son fond. --- */
+/* Ordre choisi pour que deux valeurs voisines dans l'alphabet aient des teintes éloignées */
+.tag-hue-0 { --tag-bg: #DBEAFE; --tag-ink: #1E40AF; --tag-line: #60A5FA; } /* bleu */
+.tag-hue-1 { --tag-bg: #FCE7F3; --tag-ink: #9D174D; --tag-line: #F472B6; } /* rose */
+.tag-hue-2 { --tag-bg: #CCFBF1; --tag-ink: #115E59; --tag-line: #2DD4BF; } /* lagon */
+.tag-hue-3 { --tag-bg: #EDE9FE; --tag-ink: #5B21B6; --tag-line: #A78BFA; } /* violet */
+.tag-hue-4 { --tag-bg: #F3E8DC; --tag-ink: #6B4423; --tag-line: #C8A27C; } /* écorce */
+.tag-hue-5 { --tag-bg: #CFFAFE; --tag-ink: #155E75; --tag-line: #22D3EE; } /* cyan */
+.tag-hue-6 { --tag-bg: #F5D0FE; --tag-ink: #86198F; --tag-line: #E879F9; } /* fuchsia */
+.tag-hue-7 { --tag-bg: #E2E8F0; --tag-ink: #334155; --tag-line: #94A3B8; } /* ardoise */
+.tag-hue-8 { --tag-bg: #E0E7FF; --tag-ink: #3730A3; --tag-line: #818CF8; } /* indigo */
+.tag-hue-9 { --tag-bg: #ECE7E1; --tag-ink: #57534E; --tag-line: #A8A29E; } /* pierre */
+
+.cell-chip[class*='tag-hue-'],
+.radar-chip__group[class*='tag-hue-'] {
+  background: var(--tag-bg);
+  color: var(--tag-ink);
+}
+
+.cell-chip--group[class*='tag-hue-'] {
+  background: var(--color-surface);
+  color: var(--tag-ink);
+  box-shadow: inset 0 0 0 1.5px var(--tag-line);
+}
+
+/* Pastille de couleur devant un nom de groupe (onglets de la matrice, liste des groupes) */
+.tag-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--tag-line);
+  vertical-align: 1px;
+}
+
+.settings-member-card__role {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 2px;
+}

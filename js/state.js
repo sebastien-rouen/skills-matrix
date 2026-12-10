@@ -7,8 +7,8 @@
  * - Mode équipe (URL ?equipe=CODE) : PocketBase, écriture atomique, realtime SSE
  */
 
-import { createDefaultState } from './models/data.js?v=2026.12.10.9';
-import { save, load } from './services/storage.js?v=2026.12.10.9';
+import { createDefaultState } from './models/data.js?v=2026.12.10.10';
+import { save, load } from './services/storage.js?v=2026.12.10.10';
 
 /** @type {Object} The application state */
 let state = createDefaultState();
@@ -125,10 +125,10 @@ export function initState() {
  * @returns {Promise<boolean>} true si l'équipe a été trouvée et chargée
  */
 export async function initFromPocketBase(equipeCode) {
-    const { getEquipe, getMembres } = await import('./services/equipes.js?v=2026.12.10.9');
+    const { getEquipe, getMembres } = await import('./services/equipes.js?v=2026.12.10.10');
     const { getCategories, getCompetencesForEquipe, buildCategoriesMap, buildCompetenceMap } =
-        await import('./services/referentiel.js?v=2026.12.10.9');
-    const { getEvaluations, clearEvalCache } = await import('./services/evaluations.js?v=2026.12.10.9');
+        await import('./services/referentiel.js?v=2026.12.10.10');
+    const { getEvaluations, clearEvalCache } = await import('./services/evaluations.js?v=2026.12.10.10');
 
     const equipe = await getEquipe(equipeCode);
     if (!equipe) return false;
@@ -198,7 +198,7 @@ async function setupRealtimeSync(equipeId, membres, compById) {
         _unsubscribeRealtime = null;
     }
 
-    const { subscribeToEvaluations } = await import('./services/evaluations.js?v=2026.12.10.9');
+    const { subscribeToEvaluations } = await import('./services/evaluations.js?v=2026.12.10.10');
 
     _unsubscribeRealtime = await subscribeToEvaluations(equipeId, (action, record) => {
         const current = getState();
@@ -311,7 +311,7 @@ export function updateSkill(memberId, skillName, skillEntry) {
   // 2. Si mode équipe PB : persistance atomique en arrière-plan
   const competenceId = current.competenceMap?.[skillName];
   if (current.equipeId && competenceId) {
-    import('./services/evaluations.js?v=2026.12.10.9').then(({ upsertEvaluation }) => {
+    import('./services/evaluations.js?v=2026.12.10.10').then(({ upsertEvaluation }) => {
       upsertEvaluation(memberId, competenceId, skillEntry.level, skillEntry.appetence ?? 0)
         .catch(err => console.warn('[State] Sync PB échoué :', err));
     });

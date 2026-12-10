@@ -53,6 +53,39 @@ export const SKILL_LEVELS = [
   { value: 4, label: 'Expert',         labelEn: 'Expert',       color: '#43A866', textColor: '#0A2A1C', ink: '#1F7A45' },
 ];
 
+/** Nombre de teintes d'étiquette (rôles, groupes) : css/components.css, classes .tag-hue-0 à .tag-hue-9. */
+export const TAG_HUE_COUNT = 10;
+
+/**
+ * Split a role field (« Tech Lead, Accessibilité ») into its tokens.
+ * @param {string} [role]
+ * @returns {string[]}
+ */
+export function roleTokens(role) {
+  return (role || '').split(',').map(r => r.trim()).filter(Boolean);
+}
+
+/**
+ * Give each distinct value a hue, by alphabetical rank: a role or a group keeps the same colour everywhere
+ * (matrix, tabs, settings, radar), and two values of a small team never share one (up to TAG_HUE_COUNT).
+ * @param {string[]} values - Every occurrence (duplicates allowed)
+ * @param {number} [offset=0] - Shift, so the first group does not take the first role's hue
+ * @returns {(value: string) => string} value → CSS class « tag-hue-N »
+ */
+export function tagHueClass(values, offset = 0) {
+  const sorted = [...new Set(values)].sort((a, b) => a.localeCompare(b, 'fr'));
+  const rank = new Map(sorted.map((v, i) => [v, (i + offset) % TAG_HUE_COUNT]));
+  return (value) => `tag-hue-${rank.get(value) ?? 0}`;
+}
+
+/** Hue classes for roles and groups of a team (groups start four hues further). */
+export function teamTagHues(members) {
+  return {
+    role: tagHueClass(members.flatMap(m => roleTokens(m.role))),
+    group: tagHueClass(members.flatMap(m => m.groups || []), 4),
+  };
+}
+
 /**
  * Appetence level definitions.
  */
