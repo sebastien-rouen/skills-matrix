@@ -36,3 +36,13 @@ bdd/pocketbase
 # Vidages mémoire de node (core_pattern = core, dans le dossier du processus)
 /core
 /core.[0-9]*
+
+# ── Fichiers propres à l'instance BastaVerse de l'auteur : sur le disque, jamais publiés ──
+# (consignes de l'assistant, journal interne, exploitation pm2, banc relié au parc)
+CLAUDE.md
+DECISIONS.md
+BACKLOG.md
+CHANGELOG.md
+ecosystem.config.cjs
+docs/
+tests/banc/
