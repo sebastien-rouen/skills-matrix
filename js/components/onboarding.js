@@ -3,13 +3,13 @@
  * Provides quick-start demos and a simple form to create a first matrix.
  */
 
-import { createMember, createSkillEntry } from '../models/data.js?v=2026.12.10.4';
-import { replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.4';
-import { navigateTo } from './sidebar.js?v=2026.12.10.4';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.4';
-import { toastSuccess } from './toast.js?v=2026.12.10.4';
-import { confirm } from './modal.js?v=2026.12.10.4';
-import { escapeHtml } from '../utils/helpers.js?v=2026.12.10.4';
+import { createMember, createSkillEntry } from '../models/data.js?v=2026.12.10.5';
+import { replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.5';
+import { navigateTo } from './sidebar.js?v=2026.12.10.5';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.5';
+import { toastSuccess } from './toast.js?v=2026.12.10.5';
+import { confirm } from './modal.js?v=2026.12.10.5';
+import { escapeHtml } from '../utils/helpers.js?v=2026.12.10.5';
 
 /** Pre-built skill packs for quick setup */
 const SKILL_TEMPLATES = {
@@ -64,7 +64,8 @@ function buildHTML(memberNames, selectedSkills, activeTemplates) {
       <div class="onboarding__hero">
         <div class="onboarding__hero-icon">📊</div>
         <h1 class="onboarding__hero-title">Bienvenue dans Skills Matrix</h1>
-        <p class="onboarding__hero-subtitle">Créez votre matrice de compétences en quelques clics</p>
+        <p class="onboarding__hero-subtitle">Qui sait quoi dans votre équipe, ce qui repose sur une seule personne, qui former en priorité.</p>
+        <button type="button" class="btn btn--primary onboarding__tour-btn" id="onboarding-tour">▶ Voir la démo guidée <span class="onboarding__tour-time">2 min</span></button>
       </div>
 
       <!-- Quick-start Demos -->
@@ -184,6 +185,11 @@ function bindEvents(container, memberNames, selectedSkills, customSkills, active
       toastSuccess(`Démo « ${scenario.title} » chargée !`);
       navigateTo('dashboard');
     });
+  });
+
+  container.querySelector('#onboarding-tour')?.addEventListener('click', async () => {
+    const { startTour } = await import('./tour.js?v=2026.12.10.5');
+    startTour();
   });
 
   container.querySelector('#onboarding-all-demos')?.addEventListener('click', () => {

@@ -1,0 +1,315 @@
+/* ============================================
+   Démo jouée (js/components/tour.js)
+   Un voile percé autour de la zone éclairée, un dock en bas : personnage, bulle, « Pourquoi » / « Comment faire »,
+   commandes. La géométrie du projecteur arrive en variables (--spot-x/y/w/h), posées par le script.
+   ============================================ */
+
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+}
+
+.tour[hidden] {
+  display: none;
+}
+
+/* Bloque les clics sur l'application pendant la démo (elle est aussi rendue inerte) */
+.tour__blocker {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+}
+
+/* Sans zone à éclairer (dernière étape), tout le fond s'assombrit */
+.tour:has(.tour__spot[hidden]) .tour__blocker {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.tour__spot {
+  position: fixed;
+  left: calc(var(--spot-x, 0px) - 6px);
+  top: calc(var(--spot-y, 0px) - 6px);
+  width: calc(var(--spot-w, 0px) + 12px);
+  height: calc(var(--spot-h, 0px) + 12px);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 3px var(--color-primary-500), 0 0 0 9999px rgba(15, 23, 42, 0.55);
+  transition: left 0.3s ease, top 0.3s ease, width 0.3s ease, height 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour__spot {
+    transition: none;
+  }
+}
+
+/* Défilement immédiat pendant la démo : le projecteur se mesure juste après (smooth le ferait viser l'ancienne place) */
+html.tour-playing {
+  scroll-behavior: auto;
+}
+
+/* Place pour faire défiler une zone basse au-dessus du dock */
+.tour-playing .app__content {
+  padding-bottom: 60vh;
+}
+
+/* --- Le dock --- */
+.tour__dock {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-4);
+  transform: translateX(-50%);
+  width: min(1040px, calc(100vw - 2 * var(--space-4)));
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-3) var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+}
+
+.tour__dock--end {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tour__talk {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.tour__face {
+  flex-shrink: 0;
+  width: 80px;
+  height: auto;
+}
+
+.tour__bubble {
+  position: relative;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-primary-50);
+  border-radius: var(--radius-lg);
+}
+
+.tour__bubble::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 8px solid transparent;
+  border-left: 0;
+  border-right-color: var(--color-primary-50);
+}
+
+.tour__name {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.tour__say {
+  margin: 0;
+  font-size: var(--font-size-base);
+  line-height: 1.45;
+  color: var(--color-text-primary);
+}
+
+.tour__tips {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  align-content: center;
+}
+
+.tour__tips[hidden] {
+  display: none;
+}
+
+.tour__tip dt {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-primary-700);
+}
+
+.tour__tip dd {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+/* --- Commandes --- */
+.tour__bar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.tour__dots {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.tour__dots[hidden],
+.tour__end[hidden],
+.tour__bar [hidden] {
+  display: none;
+}
+
+.tour__dot {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.tour__dot::before {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: auto;
+  border: 2px solid var(--color-primary-600);
+  border-radius: 50%;
+}
+
+.tour__dot--past::before,
+.tour__dot--current::before {
+  background: var(--color-primary-600);
+}
+
+.tour__dot--current::before {
+  width: 22px;
+  border-radius: 6px;
+}
+
+.tour__dot:focus-visible,
+.tour__auto:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.tour__auto[aria-pressed='true'] {
+  color: var(--color-primary-700);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tour__tips-toggle {
+  display: none;
+}
+
+.tour__count {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.tour__end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+/* --- Téléphone : le dock prend la largeur, le personnage rapetisse, les conseils passent dessous --- */
+@media (max-width: 768px) {
+  .tour__dock {
+    bottom: 0;
+    width: 100vw;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    max-height: 62vh;
+    overflow-y: auto;
+  }
+
+  .tour__face {
+    width: 48px;
+  }
+
+  .tour__tips {
+    display: none;
+  }
+
+  .tour--tips .tour__tips:not([hidden]) {
+    display: grid;
+  }
+
+  .tour__tips-toggle {
+    display: inline-flex;
+  }
+
+  .tour__tips-toggle[aria-expanded='true'] {
+    color: var(--color-primary-700);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .tour__say {
+    font-size: var(--font-size-sm);
+  }
+
+  .tour__dots {
+    display: none;
+  }
+
+  .tour__count {
+    margin-right: auto;
+  }
+}
+
+/* --- Points d'entrée : accueil et barre latérale --- */
+.onboarding__tour-btn {
+  margin-top: var(--space-5);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-5);
+  font-size: var(--font-size-base);
+}
+
+.onboarding__tour-time,
+.sidebar__tour-time {
+  font-weight: var(--font-weight-normal, 400);
+  opacity: 0.8;
+}
+
+.sidebar__tour-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: calc(100% - 2 * var(--space-3));
+  margin: var(--space-2) var(--space-3) 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.sidebar__tour-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.sidebar__tour-btn:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}

@@ -7,8 +7,8 @@
  * - Mode équipe (URL ?equipe=CODE) : PocketBase, écriture atomique, realtime SSE
  */
 
-import { createDefaultState } from './models/data.js?v=2026.12.10.4';
-import { save, load } from './services/storage.js?v=2026.12.10.4';
+import { createDefaultState } from './models/data.js?v=2026.12.10.5';
+import { save, load } from './services/storage.js?v=2026.12.10.5';
 
 /** @type {Object} The application state */
 let state = createDefaultState();
@@ -24,6 +24,25 @@ export function getState() {
   return structuredClone(state);
 }
 
+/** @type {boolean} Démo jouée : l'état change à l'écran, mais rien n'est enregistré (ni navigateur, ni modèle en base) */
+let sandbox = false;
+
+/**
+ * Turn the demo sandbox on or off (components/tour.js).
+ * @param {boolean} on
+ */
+export function setSandbox(on) {
+  sandbox = on;
+}
+
+/**
+ * Whether the guided demo is playing (nothing is persisted).
+ * @returns {boolean}
+ */
+export function isSandbox() {
+  return sandbox;
+}
+
 /**
  * Replace the entire state and persist it.
  * @param {Object} newState - New state object
@@ -31,7 +50,7 @@ export function getState() {
  */
 export function setState(newState, silent = false) {
   state = structuredClone(newState);
-  save(state);
+  if (!sandbox) save(state);
   if (!silent) emit('state:changed', state);
 }
 
@@ -41,7 +60,7 @@ export function setState(newState, silent = false) {
  */
 export function updateState(partial) {
   state = { ...structuredClone(state), ...structuredClone(partial) };
-  save(state);
+  if (!sandbox) save(state);
   emit('state:changed', state);
 }
 
@@ -106,10 +125,10 @@ export function initState() {
  * @returns {Promise<boolean>} true si l'équipe a été trouvée et chargée
  */
 export async function initFromPocketBase(equipeCode) {
-    const { getEquipe, getMembres } = await import('./services/equipes.js?v=2026.12.10.4');
+    const { getEquipe, getMembres } = await import('./services/equipes.js?v=2026.12.10.5');
     const { getCategories, getCompetencesForEquipe, buildCategoriesMap, buildCompetenceMap } =
-        await import('./services/referentiel.js?v=2026.12.10.4');
-    const { getEvaluations, clearEvalCache } = await import('./services/evaluations.js?v=2026.12.10.4');
+        await import('./services/referentiel.js?v=2026.12.10.5');
+    const { getEvaluations, clearEvalCache } = await import('./services/evaluations.js?v=2026.12.10.5');
 
     const equipe = await getEquipe(equipeCode);
     if (!equipe) return false;
@@ -152,7 +171,7 @@ export async function initFromPocketBase(equipeCode) {
         competenceMap,
         objectives: equipe.objectives || {},
     };
-    save(state);
+    if (!sandbox) save(state);
     emit('state:initialized', state);
     emit('state:changed', state);
 
@@ -179,7 +198,7 @@ async function setupRealtimeSync(equipeId, membres, compById) {
         _unsubscribeRealtime = null;
     }
 
-    const { subscribeToEvaluations } = await import('./services/evaluations.js?v=2026.12.10.4');
+    const { subscribeToEvaluations } = await import('./services/evaluations.js?v=2026.12.10.5');
 
     _unsubscribeRealtime = await subscribeToEvaluations(equipeId, (action, record) => {
         const current = getState();
@@ -292,7 +311,7 @@ export function updateSkill(memberId, skillName, skillEntry) {
   // 2. Si mode équipe PB : persistance atomique en arrière-plan
   const competenceId = current.competenceMap?.[skillName];
   if (current.equipeId && competenceId) {
-    import('./services/evaluations.js?v=2026.12.10.4').then(({ upsertEvaluation }) => {
+    import('./services/evaluations.js?v=2026.12.10.5').then(({ upsertEvaluation }) => {
       upsertEvaluation(memberId, competenceId, skillEntry.level, skillEntry.appetence ?? 0)
         .catch(err => console.warn('[State] Sync PB échoué :', err));
     });
@@ -482,7 +501,7 @@ export function togglePinnedMember(memberId) {
  */
 export function resetState() {
   state = createDefaultState();
-  save(state);
+  if (!sandbox) save(state);
   emit('state:changed', state);
   emit('state:reset');
 }
