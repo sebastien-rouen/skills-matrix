@@ -9,7 +9,7 @@
  * Les textes disent ce que l'on voit à l'écran : si l'interface change, relire ce fichier.
  */
 
-import { showDashTab } from '../views/dashboard-tabs.js?v=2026.12.10.13';
+import { showDashTab } from '../views/dashboard-tabs.js?v=2026.12.11';
 
 /** Au téléphone, une liste haute de plusieurs écrans s'éclaire par son premier élément. */
 const narrow = () => window.innerWidth <= 768;

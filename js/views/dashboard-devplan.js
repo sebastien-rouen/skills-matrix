@@ -5,10 +5,10 @@
  * Le calcul reste dans dashboard.js (computeDevPlan) ; ici, le rendu seul.
  */
 
-import { escapeHtml, SKILL_LEVELS, getSkillLabel } from '../utils/helpers.js?v=2026.12.10.13';
-import { ICONS } from '../components/icons.js?v=2026.12.10.13';
-import { personPillHtml, initialsOf } from '../components/person-pill.js?v=2026.12.10.13';
-import { buildMatrixHash } from './matrix.js?v=2026.12.10.13';
+import { escapeHtml, SKILL_LEVELS, getSkillLabel } from '../utils/helpers.js?v=2026.12.11';
+import { ICONS } from '../components/icons.js?v=2026.12.11';
+import { personPillHtml, initialsOf } from '../components/person-pill.js?v=2026.12.11';
+import { buildMatrixHash } from './matrix.js?v=2026.12.11';
 
 const PRIORITY = {
   3: { label: 'Priorité haute', cls: 'high' },

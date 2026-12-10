@@ -157,9 +157,9 @@ tableau de bord SaaS générique (bleu roi, dégradés décoratifs, emoji en gui
   sur les en-têtes sombres.
 - **Appétence** : orange brûlé `#C2410C` (personnes motivées, anneau d'appétence) ; pastille « a envie d'apprendre »
   en fond `#FFF4EA`, filet `#F3B98A`, texte `#8A3A06` (`--color-appetence-*`).
-- **Encres des niveaux** (`--color-level-*-ink`) : la couleur d'un niveau quand elle remplit une jauge fine sur fond
-  blanc (rouge `#B42318`, orange `#B45309`, ocre `#8A6A00`, vert `#1F7A45`). Le chiffre s'écrit à côté de la jauge,
-  jamais dessus : pas de texte sombre sur un remplissage foncé.
+- **Encres des niveaux** (`--color-level-*-ink`) : la couleur d'un niveau quand elle remplit un petit signe sur fond
+  blanc (les marches d'altitude : rouge `#B42318`, orange `#B45309`, ocre `#8A6A00`, vert `#1F7A45`). Le chiffre
+  s'écrit à côté, jamais dessus : pas de texte sombre sur un remplissage foncé.
 
 ## Typography
 
@@ -237,8 +237,17 @@ flèche (`clip-path`) et pointe vers la compétence à travailler.
 
   Entre qui sait et qui a envie, un sentier pointillé fléché (« peut former » pour les lecteurs d'écran). Un nom trop
   long se coupe en « … », le nom entier reste dans l'infobulle.
-- **Jauge de niveau** (risques et forces de l'appétence) : libellé, jauge fine teintée à l'encre du niveau, valeur
-  « x/4 » à côté.
+- **Marches d'altitude** : quatre barres qui montent, pleines jusqu'au niveau atteint, à l'encre du niveau ; la valeur
+  « x/4 » à côté quand c'est une moyenne.
+- **Onglet Appétence** (`css/dashboard-appetence.css`) : regroupé par personne et par cordée, jamais une carte par
+  couple personne × compétence :
+  - **Cordées à former** : la compétence, puis les personnes très motivées reliées par une corde qui pend (courbe
+    orange d'appétence) ;
+  - **Sommets visés** : une ligne par personne, ses envies en étiquettes à contour orange, la très forte envie remplie
+    et marquée d'une flamme dessinée (`ICONS.flame`) ;
+  - **Sentiers sans envie** : étiquettes en pointillés, comme un balisage qui s'efface ;
+  - **Relève à préparer** : une ligne par personne, le niveau en étiquette de sa couleur, pointillés quand il n'y a
+    plus aucune envie.
 - **Détail d'un groupe** (onglet Groupes) : un clic sur la ligne déplie une carte (membres, barre empilée des niveaux
   avec sa légende chiffrée, trois points forts, compétences à risque en deux lignes nommées « Personne ne sait » et
   « Trop peu de personnes savent »). Au téléphone, la carte reste dans la partie visible du tableau qui défile.

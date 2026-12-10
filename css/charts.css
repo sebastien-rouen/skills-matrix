@@ -94,98 +94,6 @@
 
 /* --- Alerts Section (grouped) --- */
 /* Alert group (appetence risk) */
-.alert-group {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-
-.alert-group__header {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-}
-
-.alert-group__icon {
-  font-size: var(--font-size-base);
-  flex-shrink: 0;
-}
-
-.alert-group__title {
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.alert-group__count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: var(--radius-full);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
-  margin-left: auto;
-}
-
-.alert-group__desc {
-  font-size: var(--font-size-xs);
-  padding: 0 var(--space-3) var(--space-2);
-}
-
-.alert-group--info .alert-group__header { background: var(--color-bg-tertiary); }
-.alert-group--info .alert-group__title { color: var(--color-primary-900); }
-.alert-group--info .alert-group__count { background: var(--color-primary-700); color: #fff; }
-.alert-group--info .alert-group__desc { color: var(--color-text-secondary); }
-
-.alert-group--success .alert-group__header { background: var(--color-primary-100); }
-.alert-group--success .alert-group__title { color: var(--color-primary-800); }
-.alert-group--success .alert-group__count { background: var(--color-primary-500); color: #fff; }
-.alert-group--success .alert-group__desc { color: var(--color-primary-700); }
-
-.alert-group__items {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-2);
-  padding: 0 var(--space-2) var(--space-2);
-}
-
-@media (max-width: 1100px) {
-  .alert-group__items {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .alert-group__items {
-    grid-template-columns: 1fr;
-  }
-}
-
-.alert-card {
-  padding: var(--space-3);
-  border-radius: var(--radius-md);
-  background: white;
-  border: 1px solid transparent;
-  transition: box-shadow var(--transition-fast);
-}
-
-.alert-card:hover {
-  box-shadow: var(--shadow-sm);
-}
-
-.alert-card--info { border-color: var(--color-border); background: var(--color-surface); }
-.alert-card--success { border-color: var(--color-primary-200); background: var(--color-primary-50); }
-
-.alert-card__people {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  flex-wrap: wrap;
-  margin: var(--space-1) 0;
-}
 
 .alert-card__chip {
   display: inline-flex;
@@ -212,24 +120,6 @@
   color: #fff;
   font-size: 8px;
   font-weight: var(--font-weight-bold);
-  flex-shrink: 0;
-}
-
-.alert-card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  margin-bottom: var(--space-1);
-}
-
-.alert-card__skill {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-primary);
-}
-
-.alert-card__badge {
   flex-shrink: 0;
 }
 
@@ -531,8 +421,6 @@
   flex-shrink: 0;
 }
 
-/* --- Team Overview Section --- */
-
 /* --- Pinned Section (Dashboard) --- */
 .pinned-section {
   display: flex;
@@ -604,64 +492,6 @@
   gap: var(--space-2);
   font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
-}
-
-/* --- Appetence Heatmap --- */
-.appetence-section__title {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.appetence-section__title--opportunity { color: var(--color-primary-600); }
-.appetence-section__title--underused { color: var(--color-warning); }
-
-.appetence-section__desc {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-secondary);
-  margin: var(--space-1) 0 var(--space-3);
-}
-
-.appetence-heatmap-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: var(--space-2);
-}
-
-.appetence-heatmap-card {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-}
-
-.appetence-heatmap-card--opportunity {
-  background: rgba(99, 102, 241, 0.05);
-  border-color: rgba(99, 102, 241, 0.15);
-}
-
-.appetence-heatmap-card--underused {
-  background: rgba(245, 158, 11, 0.05);
-  border-color: rgba(245, 158, 11, 0.15);
-}
-
-.appetence-heatmap-card__skill {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-}
-
-.appetence-heatmap-card__member {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-secondary);
-}
-
-.appetence-heatmap-card__detail {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
 }
 
 /* --- Bus Factor Alerts --- */
@@ -863,8 +693,6 @@
     padding-top: var(--space-3);
   }
 }
-
-/* --- Growth Potential Section --- */
 
 /* --- Dashboard Popins (hover detail) --- */
 .dashboard-popin {
@@ -1245,8 +1073,6 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
-
-/* --- Mentoring Opportunities Section --- */
 
 /* --- Objectifs d'équipe --- */
 .objectives-list {

@@ -1,0 +1,297 @@
+/* ============================================
+   Onglet Appétence du tableau de bord (js/views/dashboard-appetence.js)
+   Leviers : cordées à former, sommets visés par personne.
+   À surveiller : sentiers sans envie, relève à préparer par personne.
+   ============================================ */
+
+.dash-appetence {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(34rem, 100%), 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+/* --- Bloc titré d'une colonne --- */
+.appet-block + .appet-block {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.appet-block__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.appet-block__count {
+  min-width: 1.75rem;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  font-family: var(--font-family);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0;
+  line-height: 1.5rem;
+  text-align: center;
+}
+
+.dash-appetence__col--levers .appet-block__count {
+  background: var(--color-appetence-bg);
+  color: var(--color-appetence-text);
+}
+
+.dash-appetence__col--watch .appet-block__count {
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+
+.appet-block__lead {
+  max-width: 70ch;
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* --- Altitude : quatre marches qui montent, pleines jusqu'au niveau atteint --- */
+.altitude {
+  display: inline-flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 13px;
+}
+
+.altitude__step {
+  width: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-200);
+}
+
+.altitude__step:nth-child(1) { height: 4px; }
+.altitude__step:nth-child(2) { height: 7px; }
+.altitude__step:nth-child(3) { height: 10px; }
+.altitude__step:nth-child(4) { height: 13px; }
+
+.altitude__step--l1 { background: var(--color-level-beginner-ink); }
+.altitude__step--l2 { background: var(--color-level-intermediate-ink); }
+.altitude__step--l3 { background: var(--color-level-confirmed-ink); }
+.altitude__step--l4 { background: var(--color-level-expert-ink); }
+
+/* --- Cordées : la compétence, les personnes reliées par une corde, le niveau moyen --- */
+.cordees {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cordee {
+  display: grid;
+  grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.cordee:last-child {
+  border-bottom: 0;
+}
+
+.cordee__skill {
+  font-weight: var(--font-weight-semibold);
+}
+
+.cordee__party {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: var(--space-1);
+  min-width: 0;
+}
+
+/* La corde pend entre deux personnes et touche leurs pastilles */
+.cordee__rope {
+  flex: none;
+  width: 28px;
+  height: 14px;
+  margin: 0 -3px;
+  fill: none;
+  stroke: var(--color-appetence);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+}
+
+.cordee__level {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cordee__max {
+  color: var(--color-text-tertiary);
+}
+
+/* --- Une ligne par personne (sommets visés, relève) --- */
+.appet-people {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.appet-person {
+  display: grid;
+  grid-template-columns: minmax(7rem, 9rem) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.appet-person:last-child {
+  border-bottom: 0;
+}
+
+.appet-person__who {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 28px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.appet-person__avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.appet-person--summit .appet-person__avatar {
+  background: var(--color-appetence);
+  color: var(--color-text-inverse);
+}
+
+.appet-person--relief .appet-person__avatar {
+  background: var(--color-primary-700);
+  color: var(--color-text-inverse);
+}
+
+.appet-person__chips,
+.fadings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Une étiquette de compétence : nom, puis ce qui la qualifie */
+.summit,
+.fading,
+.relief {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 2px var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  font-size: var(--font-size-sm);
+}
+
+/* Sommets : contour d'appétence ; la très forte envie se remplit et porte la flamme */
+.summit {
+  border-color: var(--color-appetence-border);
+}
+
+.summit--eager {
+  background: var(--color-appetence-bg);
+}
+
+.summit__flame {
+  display: inline-flex;
+  color: var(--color-appetence);
+}
+
+.summit__flame .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.summit__skill,
+.fading__skill,
+.relief__skill {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Sentiers sans envie : un trait en pointillés, comme un balisage qui s'efface */
+.fading {
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+  background: transparent;
+}
+
+.fading__avg {
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Relève : le niveau en étiquette de sa couleur ; plus aucune envie = pointillés */
+.relief__level {
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.relief--l3 .relief__level {
+  background: var(--color-level-confirmed);
+  color: var(--color-level-confirmed-text);
+}
+
+.relief--l4 .relief__level {
+  background: var(--color-level-expert);
+  color: var(--color-level-expert-text);
+}
+
+.relief--none {
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+}
+
+/* Téléphone : la personne (ou la compétence) au-dessus, ses étiquettes en dessous */
+@media (max-width: 560px) {
+  .appet-person {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+
+  /* La compétence sur sa ligne, la cordée et son niveau côte à côte en dessous */
+  .cordee {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: var(--space-1);
+  }
+
+  .cordee__skill {
+    grid-column: 1 / -1;
+  }
+}

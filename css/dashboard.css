@@ -379,23 +379,7 @@
   color: var(--color-text-tertiary);
 }
 
-/* --- Onglet Appétence : les leviers d'un côté, ce qui est à surveiller de l'autre --- */
-.dash-appetence {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(34rem, 100%), 1fr));
-  gap: var(--space-5);
-  align-items: start;
-}
-
-.dash-appetence__col > .alert-group + .appetence-section,
-.dash-appetence__col > .appetence-section + .appetence-section {
-  margin-top: var(--space-5);
-}
-
-/* Dans une demi-largeur, deux cartes par ligne au plus */
-.dash-appetence .alert-group__items {
-  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
-}
+/* --- Onglet Appétence : css/dashboard-appetence.css --- */
 
 /* Bureau étroit et téléphone : onglets resserrés ; au téléphone, la barre défile seule */
 @media (max-width: 1200px) {
@@ -477,53 +461,6 @@
   color: var(--color-primary-800);
 }
 
-/* --- Jauge de niveau moyen : la barre à l'encre du niveau, le chiffre à côté (jamais posé sur la couleur) --- */
-.level-meter {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--space-2);
-  margin-top: var(--space-2);
-  font-size: var(--font-size-xs);
-}
-
-.level-meter__label {
-  color: var(--color-text-secondary);
-}
-
-.level-meter__track {
-  height: 8px;
-  overflow: hidden;
-  border-radius: var(--radius-full);
-  background: var(--color-neutral-100);
-  box-shadow: inset 0 0 0 1px var(--color-neutral-200);
-}
-
-.level-meter__fill {
-  display: block;
-  height: 100%;
-  min-width: 4px;
-  border-radius: inherit;
-}
-
-.level-meter__fill--l0 { background: var(--color-level-none-ink); }
-.level-meter__fill--l1 { background: var(--color-level-beginner-ink); }
-.level-meter__fill--l2 { background: var(--color-level-intermediate-ink); }
-.level-meter__fill--l3 { background: var(--color-level-confirmed-ink); }
-.level-meter__fill--l4 { background: var(--color-level-expert-ink); }
-
-.level-meter__value {
-  color: var(--color-text-primary);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
-  font-variant-numeric: tabular-nums;
-}
-
-.level-meter__max {
-  color: var(--color-text-tertiary);
-  font-weight: var(--font-weight-normal);
-}
-
 /* --- Liens et listes dépliables communs au tableau de bord --- */
 .action-card__link {
   color: inherit;
@@ -537,23 +474,3 @@
   border-bottom-color: currentColor;
 }
 
-.action-list__more {
-  border-top: 1px solid var(--color-border-light);
-}
-
-.action-list__more-toggle {
-  padding: var(--space-3) var(--space-5);
-  color: var(--color-primary-700);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  cursor: pointer;
-}
-
-.action-list__more-toggle:hover {
-  background: var(--color-bg-secondary);
-}
-
-.action-list__more-toggle:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: -2px;
-}

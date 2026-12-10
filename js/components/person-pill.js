@@ -6,7 +6,7 @@
  * Styles : css/dashboard.css (`.person-pill`).
  */
 
-import { escapeHtml } from '../utils/helpers.js?v=2026.12.10.13';
+import { escapeHtml } from '../utils/helpers.js?v=2026.12.11';
 
 /** Initiales (deux lettres au plus). */
 export const initialsOf = (name) => name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);

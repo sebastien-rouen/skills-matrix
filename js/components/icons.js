@@ -29,8 +29,8 @@ export const ICONS = {
   print: svg('<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 14h10v6H7z"/>'),
   // Alerte : un panneau triangulaire
   alert: svg('<path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.5v.01"/>'),
-  // Alerte : un panneau triangulaire
-  alert: svg('<path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.5v.01"/>'),
+  // Appétence : une flamme (très forte envie d'apprendre)
+  flame: svg('<path d="M12 21.5c-3.4 0-6-2.5-6-5.9 0-3.1 2.2-4.9 3.4-7.3.6 1.5 1.5 2.5 2.6 3 .2-3.2 1.2-5.9 3.6-7.8-.2 2.6.6 4.6 1.8 6.4 1.2 1.8 2.6 3.4 2.6 5.8 0 3.3-2.6 5.8-6 5.8z"/><path d="M12 21.5c-1.5 0-2.6-1.1-2.6-2.6 0-1.6 1.2-2.5 2.6-4 1.4 1.5 2.6 2.4 2.6 4 0 1.5-1.1 2.6-2.6 2.6z"/>'),
   // Modifier : un crayon
   edit: svg('<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M13.5 7l3 3"/>'),
   // Valider

@@ -5,18 +5,19 @@
  *   Répartition · Plans. Onglets : ./dashboard-tabs.js.
  */
 
-import { getState, togglePinnedSkill, togglePinnedMember, isShareMode } from '../state.js?v=2026.12.10.13';
-import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.13';
-import { escapeHtml, average, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.13';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.13';
-import { ICONS } from '../components/icons.js?v=2026.12.10.13';
-import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.13';
-import { buildMatrixHash } from './matrix.js?v=2026.12.10.13';
-import { dashTabsHtml, dashPanelHtml, wireDashTabs } from './dashboard-tabs.js?v=2026.12.10.13';
-import { actionBoardHtml } from './dashboard-actions.js?v=2026.12.10.13';
-import { groupComparisonHtml, wireGroupComparison } from './dashboard-groups.js?v=2026.12.10.13';
-import { renderDevPlanContent } from './dashboard-devplan.js?v=2026.12.10.13';
-import { initialsOf } from '../components/person-pill.js?v=2026.12.10.13';
+import { getState, togglePinnedSkill, togglePinnedMember, isShareMode } from '../state.js?v=2026.12.11';
+import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.11';
+import { escapeHtml, average, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.11';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.11';
+import { ICONS } from '../components/icons.js?v=2026.12.11';
+import { renderOnboarding } from '../components/onboarding.js?v=2026.12.11';
+import { buildMatrixHash } from './matrix.js?v=2026.12.11';
+import { dashTabsHtml, dashPanelHtml, wireDashTabs } from './dashboard-tabs.js?v=2026.12.11';
+import { actionBoardHtml } from './dashboard-actions.js?v=2026.12.11';
+import { groupComparisonHtml, wireGroupComparison } from './dashboard-groups.js?v=2026.12.11';
+import { renderDevPlanContent } from './dashboard-devplan.js?v=2026.12.11';
+import { appetencePanelHtml } from './dashboard-appetence.js?v=2026.12.11';
+import { initialsOf } from '../components/person-pill.js?v=2026.12.11';
 
 // ── Memoization getSkillStats ────────────────────────────────────────────────
 let _statsCacheRef = null;
@@ -160,17 +161,6 @@ function leverRowHtml(a) {
     </li>`;
 }
 
-/** Onglet Appétence : les leviers d'un côté, ce qui est à surveiller de l'autre. */
-function appetencePanelHtml(members, allSkills, appetence) {
-  const alerts = renderAppetenceAlerts(appetence);
-  const heat = renderAppetenceHeatmap(members, allSkills);
-  const col = (title, body) => `<section class="card dash-appetence__col"><div class="card__header"><h3 class="card__title">${title}</h3></div>${body || '<p class="dash-empty">Rien à signaler.</p>'}</section>`;
-  return `<div class="dash-appetence" id="dash-appetence">
-    ${col('Leviers', alerts.strengths + heat.opportunities)}
-    ${col('À surveiller', alerts.risks + heat.underused)}
-  </div>`;
-}
-
 /** Onglet Ressources : qui peut aider sur quoi, sans rang (masqué en mode partage). */
 function resourcesPanelHtml(state, allSkills) {
   return `<div class="card" id="dash-experts">
@@ -305,88 +295,6 @@ function renderPinnedSection(state, allSkills, threshold) {
 }
 
 // ── Heatmap Appétence ────────────────────────────────────────────────────────
-
-/**
- * Render une heatmap croisant niveau vs appétence.
- * Identifie les potentiels (niveau bas + appétence forte) et les sous-exploités (niveau haut + appétence basse).
- * @param {Object[]} members
- * @param {string[]} allSkills
- * @param {Object} categories
- * @returns {string} HTML
- */
-function renderAppetenceHeatmap(members, allSkills) {
-  // Construire la matrice : pour chaque compétence, compter les membres dans chaque case niveau×appétence
-  // Puis identifier les opportunités de formation (niveau 0-2, appétence 2-3)
-  const opportunities = [];
-  const underused = [];
-
-  for (const skill of allSkills) {
-    for (const member of members) {
-      const entry = member.skills[skill];
-      if (!entry) continue;
-      const { level, appetence } = entry;
-      // Opportunité : niveau bas (0-2) + appétence forte (2-3)
-      if (level <= 2 && appetence >= 2) {
-        opportunities.push({ skill, member: member.name, level, appetence });
-      }
-      // Sous-exploité : niveau haut (3-4) + appétence basse (0-1)
-      if (level >= 3 && appetence <= 1) {
-        underused.push({ skill, member: member.name, level, appetence });
-      }
-    }
-  }
-
-  // Trier : opportunités par appétence desc puis niveau asc, sous-exploités par niveau desc
-  opportunities.sort((a, b) => b.appetence - a.appetence || a.level - b.level);
-  underused.sort((a, b) => b.level - a.level || a.appetence - b.appetence);
-
-  const appLabels = ['', '▪', '▪▪', '🔥'];
-
-  const oppCard = o => `
-    <div class="appetence-heatmap-card appetence-heatmap-card--opportunity">
-      <a class="appetence-heatmap-card__skill action-card__link" href="${buildMatrixHash('default', { search: o.skill })}">${escapeHtml(o.skill)}</a>
-      <span class="appetence-heatmap-card__member">${escapeHtml(o.member)}</span>
-      <span class="appetence-heatmap-card__detail">Niv. ${o.level} · App. ${appLabels[o.appetence]}</span>
-    </div>
-  `;
-  const oppHtml = opportunities.slice(0, 12).map(oppCard).join('');
-
-  const underCard = u => `
-    <div class="appetence-heatmap-card appetence-heatmap-card--underused">
-      <a class="appetence-heatmap-card__skill action-card__link" href="${buildMatrixHash('default', { search: u.skill })}">${escapeHtml(u.skill)}</a>
-      <span class="appetence-heatmap-card__member">${escapeHtml(u.member)}</span>
-      <span class="appetence-heatmap-card__detail">Niv. ${u.level} · App. ${u.appetence === 0 ? 'Aucune' : 'Faible'}</span>
-    </div>
-  `;
-  const underHtml = underused.slice(0, 8).map(underCard).join('');
-  const moreHtml = (rest, card) => rest.length === 0 ? '' : `<details class="action-list__more">
-    <summary class="action-list__more-toggle">Voir les ${rest.length} autres</summary>
-    <div class="appetence-heatmap-grid">${rest.map(card).join('')}</div>
-  </details>`;
-
-  return {
-    opportunities: opportunities.length === 0 ? '' : `
-      <div class="appetence-section">
-        <h4 class="appetence-section__title appetence-section__title--opportunity">
-          Potentiels de montée en compétence
-          <span class="badge badge--info">${opportunities.length}</span>
-        </h4>
-        <p class="appetence-section__desc">Niveau bas + appétence forte = candidats idéaux pour formation.</p>
-        <div class="appetence-heatmap-grid">${oppHtml}</div>
-        ${moreHtml(opportunities.slice(12), oppCard)}
-      </div>`,
-    underused: underused.length === 0 ? '' : `
-      <div class="appetence-section">
-        <h4 class="appetence-section__title appetence-section__title--underused">
-          Experts peu motivés
-          <span class="badge badge--warning">${underused.length}</span>
-        </h4>
-        <p class="appetence-section__desc">Niveau haut + appétence basse = risque de désengagement.</p>
-        <div class="appetence-heatmap-grid">${underHtml}</div>
-        ${moreHtml(underused.slice(8), underCard)}
-      </div>`,
-  };
-}
 
 // ── Bus Factor Alerts ────────────────────────────────────────────────────────
 
@@ -688,28 +596,6 @@ function renderKpiPopin(title, contentHtml) {
  * - Cards fusionnées formation/mentorat
  * - Alertes appétence
  */
-/** Nombre d'actions et de cartes d'appétence affichées d'emblée ; les suivantes se déplient (critique F24).
- *  Au téléphone, trois : une carte prend toute la largeur. */
-const ACTIONS_SHOWN = 6;
-const shownCount = () => (window.matchMedia('(max-width: 768px)').matches ? 3 : ACTIONS_SHOWN);
-
-/**
- * Une liste dont la suite se déplie (`<details>` natif) : le texte du bouton dit combien.
- * @param {string[]} cards - Cartes déjà rendues
- * @param {string} listClass - Classe de la grille
- * @param {string} noun - « actions », « compétences »…
- * @returns {string}
- */
-function foldedList(cards, listClass, noun) {
-  const n = shownCount();
-  const rest = cards.slice(n);
-  return `<div class="${listClass}">${cards.slice(0, n).join('')}</div>
-    ${rest.length > 0 ? `<details class="action-list__more">
-      <summary class="action-list__more-toggle">Voir les ${rest.length} autres ${noun}</summary>
-      <div class="${listClass}">${rest.join('')}</div>
-    </details>` : ''}`;
-}
-
 function renderActionsSection(members, allSkills, threshold, objectives, categories) {
   const criticalSkills = allSkills.filter(s => isSkillCritical(members, s, threshold));
   const actionItems = computeActionItems(members, allSkills, threshold);
@@ -846,14 +732,6 @@ function renderObjectivesBlock(members, allSkills, entries, threshold) {
 }
 
 /**
- * Alertes appétence (info level).
- */
-/** Recoupe une suite de cartes `<div class="alert-card…">` rendue d'un bloc, pour en replier la fin. */
-function splitCards(html) {
-  return html.split(/(?=<div class="alert-card[ "])/).map(c => c.trim()).filter(Boolean);
-}
-
-/**
  * Appétences : leviers (au moins deux personnes très motivées) et risques (quelqu'un sait, personne n'a envie).
  * @returns {{risks: Object[], strengths: Object[]}} leviers triés du plus motivé au moins motivé
  */
@@ -875,78 +753,6 @@ function computeAppetence(members, skills) {
 
   strengths.sort((a, b) => b.count - a.count);
   return { risks, strengths };
-}
-
-/** Rendu des deux groupes d'appétence (leviers, risques). */
-function renderAppetenceAlerts({ risks, strengths }) {
-  const renderRiskCards = (items) => items.map(a => {
-    const pct = (a.avgLevel / 4) * 100;
-    return `
-      <div class="alert-card alert-card--info">
-        <div class="alert-card__header">
-          <a class="alert-card__skill action-card__link" href="${buildMatrixHash('default', { search: a.skill })}">${escapeHtml(a.skill)}</a>
-          <span class="alert-card__badge badge badge--info">Couv. ${a.coverage.toFixed(0)}%</span>
-        </div>
-        <div class="level-meter" title="Niveau moyen de l’équipe : ${a.avgLevel.toFixed(1)} sur 4">
-          <span class="level-meter__label">Niveau moy.</span>
-          <span class="level-meter__track" aria-hidden="true"><span class="level-meter__fill level-meter__fill--l${Math.round(a.avgLevel)}" style="width: ${pct.toFixed(0)}%;"></span></span>
-          <span class="level-meter__value">${a.avgLevel.toFixed(1)}<span class="level-meter__max">/4</span></span>
-        </div>
-      </div>`;
-  }).join('');
-
-  const renderStrengthCards = (items) => items.map(a => {
-    const pct = (a.avgLevel / 4) * 100;
-    const chips = a.motivated.map(p =>
-      `<span class="alert-card__chip"><span class="alert-card__chip-avatar">${p.initials}</span>${escapeHtml(p.name)}</span>`
-    ).join('');
-    return `
-      <div class="alert-card alert-card--success">
-        <div class="alert-card__header">
-          <a class="alert-card__skill action-card__link" href="${buildMatrixHash('default', { search: a.skill })}">${escapeHtml(a.skill)}</a>
-          <span class="alert-card__badge badge badge--success">${a.count} motivé${a.count > 1 ? 's' : ''}</span>
-        </div>
-        <div class="alert-card__people">${chips}</div>
-        <div class="level-meter" title="Niveau moyen de l’équipe : ${a.avgLevel.toFixed(1)} sur 4">
-          <span class="level-meter__label">Niveau moy.</span>
-          <span class="level-meter__track" aria-hidden="true"><span class="level-meter__fill level-meter__fill--l${Math.round(a.avgLevel)}" style="width: ${pct.toFixed(0)}%;"></span></span>
-          <span class="level-meter__value">${a.avgLevel.toFixed(1)}<span class="level-meter__max">/4</span></span>
-        </div>
-      </div>`;
-  }).join('');
-
-  let strengthsHtml = '';
-  let risksHtml = '';
-
-  if (strengths.length > 0) {
-    strengthsHtml = `
-      <div class="alert-group alert-group--success">
-        <div class="alert-group__header">
-          <span class="alert-group__icon">🔥</span>
-          <span class="alert-group__title">Appétences fortes</span>
-          <span class="alert-group__count">${strengths.length}</span>
-        </div>
-        <div class="alert-group__desc">Compétences avec au moins 2 membres très motivés - levier de montée en compétence</div>
-        ${foldedList(splitCards(renderStrengthCards(strengths)), 'alert-group__items', 'compétences')}
-      </div>
-    `;
-  }
-
-  if (risks.length > 0) {
-    risksHtml = `
-      <div class="alert-group alert-group--info">
-        <div class="alert-group__header">
-          <span class="alert-group__icon">${ICONS.alert}</span>
-          <span class="alert-group__title">Risque appétence</span>
-          <span class="alert-group__count">${risks.length}</span>
-        </div>
-        <div class="alert-group__desc">Aucune appétence forte - risque de perte de compétence</div>
-        ${foldedList(splitCards(renderRiskCards(risks)), 'alert-group__items', 'compétences')}
-      </div>
-    `;
-  }
-
-  return { strengths: strengthsHtml, risks: risksHtml };
 }
 
 // ── 4. Personnes ressources ───────────────────────────────────────────────────────────

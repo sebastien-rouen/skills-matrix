@@ -1,6 +1,6 @@
 {
   "name": "skills-matrix",
-  "version": "2026.12.10",
+  "version": "2026.12.11",
   "private": true,
   "description": "Matrice de compétences d'équipe : heatmap, tableau de bord, radar, liens de partage",
   "license": "MIT",
