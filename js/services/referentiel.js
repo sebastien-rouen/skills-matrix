@@ -6,7 +6,7 @@
  * Une équipe choisit ses compétences via skills_equipe_competences.
  */
 
-import { getPb } from './pb-client.js?v=2026.12.10.3';
+import { getPb } from './pb-client.js?v=2026.12.10.4';
 
 // ── Catégories ────────────────────────────────────────────────────────────────
 

@@ -3,17 +3,35 @@
  * Exporter, sauvegarder et les sources externes vivent dans la page Données (views/data-transfer.js) depuis le 2026-12-10.
  */
 
-import { getState, updateState, updateCategories, updateSettings, updateMember, removeMember, replaceMembers, addMembers, removeSkill, renameGroup, removeGroup, isEquipeMode, isShareMode } from '../state.js?v=2026.12.10.3';
-import { getAllSkillNames, getCategorizedSkillNames, getAllGroups, getAllRoles, getAllAppetences, createMember, getSkillStats } from '../models/data.js?v=2026.12.10.3';
-import { toastSuccess, toastError, toastWarning, toastInfo } from '../components/toast.js?v=2026.12.10.3';
-import { updateCustomTemplate } from '../services/templates.js?v=2026.12.10.3';
-import { saveSharedCategories } from '../services/share.js?v=2026.12.10.3';
-import { confirm, showModal, closeModal } from '../components/modal.js?v=2026.12.10.3';
-import { escapeHtml, debounce } from '../utils/helpers.js?v=2026.12.10.3';
+import { getState, updateState, updateCategories, updateSettings, updateMember, removeMember, replaceMembers, addMembers, removeSkill, renameGroup, removeGroup, isEquipeMode, isShareMode } from '../state.js?v=2026.12.10.4';
+import { getAllSkillNames, getCategorizedSkillNames, getAllGroups, getAllRoles, getAllAppetences, createMember, getSkillStats } from '../models/data.js?v=2026.12.10.4';
+import { toastSuccess, toastError, toastWarning, toastInfo, toastUndo } from '../components/toast.js?v=2026.12.10.4';
+import { updateCustomTemplate } from '../services/templates.js?v=2026.12.10.4';
+import { saveSharedCategories } from '../services/share.js?v=2026.12.10.4';
+import { showModal, closeModal } from '../components/modal.js?v=2026.12.10.4';
+import { escapeHtml, debounce } from '../utils/helpers.js?v=2026.12.10.4';
 
 // ============================================================
 // Helpers
 // ============================================================
+
+/**
+ * Run a deletion, then offer to undo it for a few seconds (no confirmation dialog first, critique F15).
+ * @param {string} message - What was deleted, in plain words
+ * @param {Function} mutate - The deletion
+ */
+function deleteWithUndo(message, mutate) {
+  const { members, categories, objectives } = getState();
+  const snapshot = structuredClone({ members, categories: categories || {}, objectives: objectives || {} });
+  mutate();
+  saveActiveTemplate();
+  toastUndo(message, () => {
+    replaceMembers(snapshot.members);
+    updateCategories(snapshot.categories);
+    updateState({ objectives: snapshot.objectives });
+    saveActiveTemplate();
+  });
+}
 
 /**
  * Persiste les objectifs dans PocketBase si on est en mode equipe.
@@ -23,7 +41,7 @@ import { escapeHtml, debounce } from '../utils/helpers.js?v=2026.12.10.3';
 function syncObjectivesToPb(objectives) {
   const state = getState();
   if (!isEquipeMode() || !state.equipeId) return;
-  import('../services/equipes.js?v=2026.12.10.3').then(({ updateObjectives }) => {
+  import('../services/equipes.js?v=2026.12.10.4').then(({ updateObjectives }) => {
     updateObjectives(state.equipeId, objectives)
       .catch(err => console.warn('[Settings] Sync objectifs PB echoue :', err));
   });
@@ -453,13 +471,13 @@ function renderGroupsCard(state) {
   // Bulk assignment : liste de tous les membres avec checkboxes
   const bulkMembersHtml = state.members.map(m => {
     const groupBadges = (m.groups || []).map(g =>
-      `<span class="badge badge--neutral" style="font-size: 10px;">${escapeHtml(g)}</span>`
+      `<span class="badge badge--neutral" style="font-size: var(--font-size-xs);">${escapeHtml(g)}</span>`
     ).join(' ');
     return `
       <label class="bulk-member-row">
         <input type="checkbox" class="bulk-member-check" data-member-id="${m.id}" />
         <span class="bulk-member-row__name">${escapeHtml(m.name)}</span>
-        <span class="bulk-member-row__groups">${groupBadges || '<span style="color: var(--color-text-tertiary); font-size: 10px;">-</span>'}</span>
+        <span class="bulk-member-row__groups">${groupBadges || '<span style="color: var(--color-text-tertiary); font-size: var(--font-size-xs);">-</span>'}</span>
       </label>
     `;
   }).join('');
@@ -930,14 +948,7 @@ function bindSettingsEvents(container) {
     btn.addEventListener('click', async (e) => {
       e.stopPropagation();
       const skillName = btn.dataset.skill;
-      const confirmed = await confirm(
-        'Supprimer la compétence',
-        `Supprimer « ${skillName} » de tous les membres ? Cette action est irréversible.`
-      );
-      if (!confirmed) return;
-      removeSkill(skillName);
-      saveActiveTemplate();
-      toastSuccess(`Compétence « ${skillName} » supprimée.`);
+      deleteWithUndo(`Compétence « ${skillName} » supprimée.`, () => removeSkill(skillName));
     });
   });
 
@@ -985,15 +996,7 @@ function bindSettingsEvents(container) {
       const memberId = card.dataset.memberId;
       const name = card.querySelector('.member-display[data-field="name"]').textContent;
 
-      const confirmed = await confirm(
-        'Supprimer le membre',
-        `Supprimer définitivement « ${name} » et toutes ses compétences ?`
-      );
-      if (!confirmed) return;
-
-      removeMember(memberId);
-      saveActiveTemplate();
-      toastSuccess(`Membre "${name}" supprime.`);
+      deleteWithUndo(`« ${name} » retiré de l’équipe.`, () => removeMember(memberId));
     });
   });
 
@@ -1169,16 +1172,8 @@ function bindGroupsEvents(container) {
   container.querySelectorAll('.group-delete-btn').forEach(btn => {
     btn.addEventListener('click', async () => {
       const groupName = btn.dataset.group;
-      const state = getState();
-      const count = state.members.filter(m => (m.groups || []).includes(groupName)).length;
-      const confirmed = await confirm(
-        'Supprimer le groupe',
-        `Supprimer « ${groupName} » ? Il sera retire de ${count} membre${count > 1 ? 's' : ''}.`
-      );
-      if (!confirmed) return;
-      removeGroup(groupName);
-      saveActiveTemplate();
-      toastSuccess(`Groupe « ${groupName} » supprime.`);
+      const count = getState().members.filter(m => (m.groups || []).includes(groupName)).length;
+      deleteWithUndo(`Groupe « ${groupName} » supprimé (retiré de ${count} membre${count > 1 ? 's' : ''}).`, () => removeGroup(groupName));
     });
   });
 
@@ -1305,7 +1300,7 @@ function bindGroupsEvents(container) {
         ${parsedImport.map(p => {
           if (p.error) return `<div class="group-import-preview__row group-import-preview__row--error"><span>${escapeHtml(p.raw)}</span><span class="group-import-preview__msg">${escapeHtml(p.error)}</span></div>`;
           if (!p.matched) return `<div class="group-import-preview__row group-import-preview__row--warn"><span>${escapeHtml(p.memberName)}</span><span class="group-import-preview__msg">Membre non trouve</span></div>`;
-          return `<div class="group-import-preview__row group-import-preview__row--ok"><span>${escapeHtml(p.memberName)}</span><span>${p.groups.map(g => `<span class="badge badge--neutral" style="font-size: 10px;">${escapeHtml(g)}</span>`).join(' ')}</span></div>`;
+          return `<div class="group-import-preview__row group-import-preview__row--ok"><span>${escapeHtml(p.memberName)}</span><span>${p.groups.map(g => `<span class="badge badge--neutral" style="font-size: var(--font-size-xs);">${escapeHtml(g)}</span>`).join(' ')}</span></div>`;
         }).join('')}
       </div>
     `;

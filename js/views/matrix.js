@@ -3,18 +3,18 @@
  * Supports inline editing, sorting, and filtering.
  */
 
-import { inviteTeam } from '../components/invite.js?v=2026.12.10.3';
-import { getState, updateState, updateSkill, updateMember, renameSkill, updateFilters, isShareMode, isEquipeMode, getShareMemberName, on, togglePinnedSkill, togglePinnedMember } from '../state.js?v=2026.12.10.3';
-import { getCategorizedSkillNames, getAllRoles, getAllGroups, isSkillCritical, getSkillStats } from '../models/data.js?v=2026.12.10.3';
-import { renderFilters, applyFilters } from '../components/filters.js?v=2026.12.10.3';
-import { toastSuccess } from '../components/toast.js?v=2026.12.10.3';
+import { inviteTeam } from '../components/invite.js?v=2026.12.10.4';
+import { getState, updateState, updateSkill, updateMember, renameSkill, updateFilters, isShareMode, isEquipeMode, getShareMemberName, on, togglePinnedSkill, togglePinnedMember } from '../state.js?v=2026.12.10.4';
+import { getCategorizedSkillNames, getAllRoles, getAllGroups, isSkillCritical, getSkillStats } from '../models/data.js?v=2026.12.10.4';
+import { renderFilters, applyFilters } from '../components/filters.js?v=2026.12.10.4';
+import { toastSuccess } from '../components/toast.js?v=2026.12.10.4';
 import {
   getInitials, getSkillLabel, getAppetenceIcon, escapeHtml,
   SKILL_LEVELS, APPETENCE_LEVELS, downloadFile, timeAgo,
-} from '../utils/helpers.js?v=2026.12.10.3';
-import { exportCSV, exportDetailedCSV } from '../services/exporter.js?v=2026.12.10.3';
-import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.3';
-import { renderShareMemberBanner } from '../components/share-bar.js?v=2026.12.10.3';
+} from '../utils/helpers.js?v=2026.12.10.4';
+import { exportCSV, exportDetailedCSV } from '../services/exporter.js?v=2026.12.10.4';
+import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.4';
+import { renderShareMemberBanner } from '../components/share-bar.js?v=2026.12.10.4';
 
 /** @type {Object|null} Current sort configuration */
 let sortConfig = { key: null, ascending: true };
@@ -235,7 +235,7 @@ export function renderMatrixView(container) {
       `).join('')}
       <div class="legend__separator"></div>
       <div class="legend__item">
-        <span style="color: var(--color-level-beginner); font-size: var(--font-size-base);">&#9888;</span>
+        <span style="color: var(--color-danger-text); font-size: var(--font-size-base);" aria-hidden="true">&#9888;</span>
         <span>Critique (&lt; ${threshold} expert${threshold > 1 ? 's' : ''})</span>
       </div>
       <div class="matrix-layout-toggle" style="margin-left: auto;">
@@ -407,20 +407,20 @@ function renderTable(members, groupedSkills, state) {
 
   // Skill names header row
   html += '<tr>';
-  html += `<th>
-    <span class="sort-header" data-sort="name" style="cursor: pointer;">
+  html += `<th scope="col"${ariaSort('name')}>
+    <button type="button" class="sort-header" data-sort="name">
       Membre ${getSortIndicator('name')}
-    </span>
+    </button>
   </th>`;
-  html += `<th class="matrix-col--meta">
-    <span class="sort-header" data-sort="role" style="cursor: pointer;">
+  html += `<th scope="col" class="matrix-col--meta"${ariaSort('role')}>
+    <button type="button" class="sort-header" data-sort="role">
       Rôle ${getSortIndicator('role')}
-    </span>
+    </button>
   </th>`;
-  html += `<th class="matrix-col--meta">
-    <span class="sort-header" data-sort="groups" style="cursor: pointer;">
+  html += `<th scope="col" class="matrix-col--meta"${ariaSort('groups')}>
+    <button type="button" class="sort-header" data-sort="groups">
       Groupes ${getSortIndicator('groups')}
-    </span>
+    </button>
   </th>`;
 
   const maxLen = state.settings?.skillNameMaxLength || 0;
@@ -436,13 +436,12 @@ function renderTable(members, groupedSkills, state) {
     const isTruncated = maxLen > 0 && skill.length > maxLen;
     const tooltipAttr = isTruncated ? ` data-tooltip="${escapeHtml(skill)}"` : '';
     const isPinned = pinnedSkills.includes(skill);
-    html += `<th class="${catStart}" data-skill-header="${escapeHtml(skill)}" data-col-highlight="${escapeHtml(skill)}"${tooltipAttr}>
-      <span class="skill-name" data-rename-skill="${escapeHtml(skill)}" style="cursor: pointer;" title="Cliquer pour renommer">
-        ${escapeHtml(displayName)}${critical ? ' <span style="color: var(--color-level-beginner);" title="Compétence critique">⚠</span>' : ''}
-      </span>
-      <span class="sort-header" data-sort="skill:${skill}" style="cursor: pointer;" title="Trier">
+    html += `<th scope="col" class="${catStart}" data-skill-header="${escapeHtml(skill)}" data-col-highlight="${escapeHtml(skill)}"${tooltipAttr}${ariaSort('skill:' + skill)}>
+      <button type="button" class="sort-header sort-header--skill" data-sort="skill:${escapeHtml(skill)}" title="Trier par ${escapeHtml(skill)}">
+        <span class="skill-name">${escapeHtml(displayName)}</span>${critical ? ' <span class="critical-mark" title="Compétence critique" aria-label="critique">⚠</span>' : ''}
         ${getSortIndicator('skill:' + skill)}
-      </span>
+      </button>
+      ${isShareMode() ? '' : `<button type="button" class="skill-rename-btn" data-rename-skill="${escapeHtml(skill)}" aria-label="Renommer ${escapeHtml(skill)}" title="Renommer">✎</button>`}
       <button class="pin-btn ${isPinned ? 'pin-btn--active' : ''}" data-pin-skill="${escapeHtml(skill)}" title="${isPinned ? 'Retirer des epingles' : 'Epingler sur le dashboard'}">📌</button>
     </th>`;
   }
@@ -526,7 +525,8 @@ function renderTable(members, groupedSkills, state) {
 
       const tdCatClass = categoryStartSkills.has(skill) ? ' class="category-start"' : '';
       html += `<td${tdCatClass} data-col-highlight="${escapeHtml(skill)}">
-        <div class="skill-cell skill-cell--level-${level}"
+        <div class="skill-cell skill-cell--level-${level}" role="button" tabindex="-1"
+             aria-label="${escapeHtml(member.name)}, ${escapeHtml(skill)} : ${getSkillLabel(level)}${appetence > 0 ? ', appétence ' + (APPETENCE_LEVELS[appetence]?.label || '').toLowerCase() : ''}${comment ? ', note : ' + escapeHtml(comment) : ''}"
              data-member-id="${member.id}"
              data-skill="${escapeHtml(skill)}"
              data-level="${level}"
@@ -630,9 +630,9 @@ function renderTransposedTable(members, groupedSkills, state) {
 
     html += '<tr>';
     html += `<th class="transposed-skill-label">
-      <span class="skill-name" data-rename-skill="${escapeHtml(skill)}" style="cursor: pointer;" title="Cliquer pour renommer">
-        ${escapeHtml(skill)}${critical ? ' <span style="color: var(--color-level-beginner);" title="Compétence critique">⚠</span>' : ''}${objIndicator}
-      </span>
+      <button type="button" class="skill-name skill-name--button" data-rename-skill="${escapeHtml(skill)}" title="Renommer ${escapeHtml(skill)}">
+        ${escapeHtml(skill)}${critical ? ' <span class="critical-mark" title="Compétence critique" aria-label="critique">⚠</span>' : ''}${objIndicator}
+      </button>
     </th>`;
 
     for (const member of members) {
@@ -729,8 +729,32 @@ function applySorting(members, config) {
  * @returns {string} HTML for the indicator
  */
 function getSortIndicator(key) {
-  if (sortConfig.key !== key) return '<span class="sort-indicator">⇅</span>';
-  return `<span class="sort-indicator sort-indicator--active">${sortConfig.ascending ? '↑' : '↓'}</span>`;
+  if (sortConfig.key !== key) return '<span class="sort-indicator" aria-hidden="true">⇅</span>';
+  return `<span class="sort-indicator sort-indicator--active" aria-hidden="true">${sortConfig.ascending ? '↑' : '↓'}</span>`;
+}
+
+/**
+ * aria-sort attribute for a sortable header (only on the sorted column).
+ * @param {string} key - Sort key
+ * @returns {string}
+ */
+function ariaSort(key) {
+  return sortConfig.key === key ? ` aria-sort="${sortConfig.ascending ? 'ascending' : 'descending'}"` : '';
+}
+
+/**
+ * Move the keyboard focus to a skill cell (roving tabindex).
+ * @param {HTMLElement} container - View container
+ * @param {HTMLElement} cell - Target cell
+ * @param {boolean} [takeFocus=true] - false when the cell already has the browser focus
+ */
+function moveCellFocus(container, cell, takeFocus = true) {
+  container.querySelectorAll('.skill-cell--focused').forEach(c => { c.classList.remove('skill-cell--focused'); c.tabIndex = -1; });
+  container.querySelectorAll('.matrix-table .skill-cell[tabindex="0"]').forEach(c => { c.tabIndex = -1; });
+  cell.classList.add('skill-cell--focused');
+  cell.tabIndex = 0;
+  if (takeFocus) cell.focus({ preventScroll: true });
+  cell.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
 /**
@@ -911,15 +935,20 @@ function bindMatrixEvents(container, state) {
   // Navigation clavier (flèches, Entrée, Échap)
   setupKeyboardNavigation(container);
 
+  // Focus itinérant : Tab entre dans la grille par une seule cellule, les flèches font le reste
+  const firstCell = container.querySelector('.matrix-table td .skill-cell');
+  if (firstCell) firstCell.tabIndex = 0;
+  container.querySelector('.matrix-table')?.addEventListener('focusin', (e) => {
+    const cell = e.target.closest?.('.skill-cell');
+    if (cell && !cell.classList.contains('skill-cell--focused')) moveCellFocus(container, cell, false);
+  });
+
   // Restaurer le focus après re-render (saisie rapide clavier)
   if (_pendingFocusCell) {
     const { memberId, skill } = _pendingFocusCell;
     _pendingFocusCell = null;
     const cell = container.querySelector(`.skill-cell[data-member-id="${memberId}"][data-skill="${CSS.escape(skill)}"]`);
-    if (cell) {
-      cell.classList.add('skill-cell--focused');
-      cell.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    }
+    if (cell) moveCellFocus(container, cell);
   }
 
   // Export buttons (masques en mode partage)
@@ -1230,7 +1259,7 @@ function openChipEditor(cell, memberId, field, state, viewContainer) {
           <span class="inline-edit__chip inline-edit__chip--suggestion" data-value="${escapeHtml(s)}">
             + ${escapeHtml(s)}
           </span>
-        `).join('') || '<span style="font-size: 11px; color: var(--color-text-secondary);">-</span>'}
+        `).join('') || '<span style="font-size: var(--font-size-xs); color: var(--color-text-secondary);">-</span>'}
       </div>
       <div style="margin-top: 6px; display: flex; gap: 4px;">
         <input type="text" class="inline-edit__input" placeholder="Ajouter..." style="flex: 1;" />
@@ -1344,7 +1373,7 @@ function openGroupsEditor(cell, memberId, state, viewContainer) {
           <span class="inline-edit__chip inline-edit__chip--suggestion" data-value="${escapeHtml(s)}">
             + ${escapeHtml(s)}
           </span>
-        `).join('') || '<span style="font-size: 11px; color: var(--color-text-secondary);">-</span>'}
+        `).join('') || '<span style="font-size: var(--font-size-xs); color: var(--color-text-secondary);">-</span>'}
       </div>
       <div style="margin-top: 6px; display: flex; gap: 4px;">
         <input type="text" class="inline-edit__input" placeholder="Ajouter..." style="flex: 1;" />
@@ -1410,7 +1439,7 @@ function openGroupsEditor(cell, memberId, state, viewContainer) {
 function persistObjectives(objectives) {
   updateState({ objectives });
   if (isEquipeMode()) {
-    import('../services/equipes.js?v=2026.12.10.3').then(({ updateObjectives }) => {
+    import('../services/equipes.js?v=2026.12.10.4').then(({ updateObjectives }) => {
       const state = getState();
       if (state.equipeId) {
         updateObjectives(state.equipeId, objectives)
@@ -1420,7 +1449,7 @@ function persistObjectives(objectives) {
   }
   const state = getState();
   if (state.activeTemplate && !isShareMode()) {
-    import('../services/templates.js?v=2026.12.10.3').then(({ updateCustomTemplate }) => {
+    import('../services/templates.js?v=2026.12.10.4').then(({ updateCustomTemplate }) => {
       updateCustomTemplate(state.activeTemplate.id, {
         members: state.members,
         categories: state.categories || {},
@@ -1575,8 +1604,7 @@ function setupKeyboardNavigation(container) {
 
       if (!focused) {
         // Première pression : focaliser la première cellule
-        cells[0]?.classList.add('skill-cell--focused');
-        cells[0]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        moveCellFocus(container, cells[0]);
         return;
       }
 
@@ -1594,11 +1622,7 @@ function setupKeyboardNavigation(container) {
       else if (e.key === 'ArrowDown') nextIdx = Math.min(currentIdx + colsInRow, allCells.length - 1);
       else if (e.key === 'ArrowUp') nextIdx = Math.max(currentIdx - colsInRow, 0);
 
-      if (nextIdx !== currentIdx) {
-        focused.classList.remove('skill-cell--focused');
-        allCells[nextIdx].classList.add('skill-cell--focused');
-        allCells[nextIdx].scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      }
+      if (nextIdx !== currentIdx) moveCellFocus(container, allCells[nextIdx]);
       return;
     }
 
@@ -1635,7 +1659,9 @@ function setupKeyboardNavigation(container) {
       }
     }
 
-    if (e.key === 'Enter' && focused) {
+    // Entrée / Espace n'ouvrent la cellule que si le focus est sur elle (pas sur un bouton de la page)
+    const onCell = document.activeElement === focused || document.activeElement === document.body;
+    if ((e.key === 'Enter' || e.key === ' ') && focused && onCell) {
       e.preventDefault();
       focused.click();
       return;

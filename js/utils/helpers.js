@@ -43,12 +43,13 @@ export function getInitials(name) {
 /**
  * Skill level definitions with labels, colors, and numeric values.
  */
+// Rampe d’une seule teinte : mêmes valeurs que --color-level-* (variables.css) et que l’export Excel
 export const SKILL_LEVELS = [
-  { value: 0, label: 'Aucun',          labelEn: 'None',         color: '#E2E8F0', textColor: '#64748B' },
-  { value: 1, label: 'Débutant',       labelEn: 'Beginner',     color: '#FCA5A5', textColor: '#991B1B' },
-  { value: 2, label: 'Intermédiaire',  labelEn: 'Intermediate', color: '#FDE68A', textColor: '#92400E' },
-  { value: 3, label: 'Confirmé',       labelEn: 'Confirmed',    color: '#93C5FD', textColor: '#1E40AF' },
-  { value: 4, label: 'Expert',         labelEn: 'Expert',       color: '#6EE7B7', textColor: '#065F46' },
+  { value: 0, label: 'Aucun',          labelEn: 'None',         color: '#F1F5F9', textColor: '#475569' },
+  { value: 1, label: 'Débutant',       labelEn: 'Beginner',     color: '#CCFBF1', textColor: '#115E59' },
+  { value: 2, label: 'Intermédiaire',  labelEn: 'Intermediate', color: '#5EEAD4', textColor: '#134E4A' },
+  { value: 3, label: 'Confirmé',       labelEn: 'Confirmed',    color: '#0F766E', textColor: '#FFFFFF' },
+  { value: 4, label: 'Expert',         labelEn: 'Expert',       color: '#134E4A', textColor: '#FFFFFF' },
 ];
 
 /**

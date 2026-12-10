@@ -176,7 +176,7 @@
 }
 
 .sidebar__template-badge {
-  font-size: 10px;
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -623,9 +623,6 @@
   color: var(--color-text-primary);
   cursor: pointer;
   appearance: none;
-  /* Une liste se règle sur son option la plus longue : bornée, pour tenir sur une ligne à 1440 px (F38) */
-  max-width: 9rem;
-  text-overflow: ellipsis;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748B' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
@@ -926,6 +923,25 @@
   line-height: 1.4;
 }
 
+/* « Annuler » après une suppression */
+.toast__action {
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.toast__action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .toast__close {
   flex-shrink: 0;
   color: var(--color-text-tertiary);
@@ -1033,6 +1049,9 @@
 }
 
 .filters-bar__select {
+  /* Une liste se règle sur son option la plus longue : bornée, pour tenir sur une ligne à 1440 px (F38) */
+  max-width: 9rem;
+  text-overflow: ellipsis;
   border: none;
   background: transparent;
   padding: var(--space-1) var(--space-6) var(--space-1) var(--space-2);
@@ -2061,21 +2080,13 @@
    Command Palette (Ctrl+K)
    ============================================ */
 /* ============================================
-   Settings Cards - accents colores par section
+   Settings Cards
    ============================================ */
 .settings-card {
   margin-bottom: var(--space-6);
-  border-left: 3px solid transparent;
 }
 
-.settings-card--categories { border-left-color: var(--color-primary-400); }
-.settings-card--members { border-left-color: #8B5CF6; }
-.settings-card--objectives { border-left-color: var(--color-warning); }
-.settings-card--thresholds { border-left-color: var(--color-neutral-400); }
-.settings-card--export { border-left-color: #06B6D4; }
-.settings-card--sources { border-left-color: #F472B6; }
-.settings-card--groups { border-left-color: #A78BFA; }
-.settings-card--backup { border-left-color: var(--color-success); }
+/* Liserés de couleur par carte retirés (critique F36) : la couleur reste aux niveaux et aux alertes */
 
 .card__title-icon {
   margin-right: var(--space-1);
@@ -2155,7 +2166,7 @@
   border-radius: 50%;
   background: var(--color-primary-200);
   color: var(--color-primary-700);
-  font-size: 10px;
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   display: flex;
   align-items: center;

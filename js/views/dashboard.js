@@ -3,16 +3,16 @@
  *   1. Health Banner (synthèse une ligne)
  *   2. KPI Cards enrichis (fusion KPI + rings)
  *   3. Actions prioritaires (fusion formation + mentorat + objectifs)
- *   4. Top Experts (podium)
+ *   4. Personnes ressources par domaine (sans rang)
  *   5. Détail : Répartition par catégorie (collapsible) + Plan individuel
  */
 
-import { getState, togglePinnedSkill, togglePinnedMember } from '../state.js?v=2026.12.10.3';
-import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.3';
-import { escapeHtml, average, getSkillLabel, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.3';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.3';
-import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.3';
-import { buildMatrixHash } from './matrix.js?v=2026.12.10.3';
+import { getState, togglePinnedSkill, togglePinnedMember, isShareMode } from '../state.js?v=2026.12.10.4';
+import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.4';
+import { escapeHtml, average, getSkillLabel, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.4';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.4';
+import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.4';
+import { buildMatrixHash } from './matrix.js?v=2026.12.10.4';
 
 // ── Memoization getSkillStats ────────────────────────────────────────────────
 let _statsCacheRef = null;
@@ -39,7 +39,7 @@ const DASH_SECTIONS = [
   { id: 'dash-kpi', label: 'Synthèse', icon: '📈' },
   { id: 'dash-actions', label: 'Actions', icon: '🎯' },
   { id: 'dash-appetence', label: 'Appétence', icon: '🔥' },
-  { id: 'dash-experts', label: 'Experts', icon: '🏆' },
+  { id: 'dash-experts', label: 'Ressources', icon: '🤝', hideInShare: true },
   { id: 'dash-groups', label: 'Groupes', icon: '📂', needsGroups: true },
   { id: 'dash-breakdown', label: 'Détail', icon: '📊' },
   { id: 'dash-plans', label: 'Plans', icon: '🗺️' },
@@ -70,6 +70,7 @@ export function renderDashboardView(container) {
 
   const navLinks = DASH_SECTIONS
     .filter(s => !s.needsGroups || groups.length > 0)
+    .filter(s => !s.hideInShare || !isShareMode())
     .map(s => `<a class="settings-summary__link" href="#${s.id}" data-target="${s.id}"><span class="settings-summary__icon">${s.icon}</span><span class="settings-summary__label">${s.label}</span></a>`)
     .join('');
 
@@ -110,14 +111,14 @@ export function renderDashboardView(container) {
     <!-- Heatmap Appetence -->
     ${renderAppetenceHeatmap(state.members, allSkills, state.categories)}
 
-    <!-- Top Experts -->
-    <div class="card" style="margin-top: var(--space-6);" id="dash-experts">
+    <!-- Personnes ressources par domaine (sans rang ; masqué pour les invités) -->
+    ${isShareMode() ? '' : `<div class="card" style="margin-top: var(--space-6);" id="dash-experts">
       <div class="card__header">
-        <h3 class="card__title">Top experts</h3>
-        <span class="badge badge--info">Classement</span>
+        <h3 class="card__title">Personnes ressources par domaine</h3>
       </div>
-      ${renderTopExperts(state.members)}
-    </div>
+      <p class="resources__lead">Vers qui se tourner pour une question ou un binôme. En gras : niveau Expert.</p>
+      ${renderResourcePeople(state.members, state.categories || {}, allSkills)}
+    </div>`}
 
     <!-- Comparaison inter-groupes -->
     ${groups.length > 0 ? renderGroupComparison(state.members, allSkills, groups, threshold, state.categories) : ''}
@@ -523,7 +524,7 @@ function renderEnrichedKpis(members, allSkills, criticalSkills, avgCoverage, cat
     <div class="kpi-grid-v2">
 
       <!-- Couverture (avec mini-ring) -->
-      <div class="kpi-v2 kpi-v2--ring dashboard-popin">
+      <div class="kpi-v2 kpi-v2--ring dashboard-popin" tabindex="0">
         <div class="kpi-v2__ring">${coverageRing}</div>
         <div class="kpi-v2__body">
           <div class="kpi-v2__value">${avgCoverage.toFixed(0)}%</div>
@@ -541,7 +542,7 @@ function renderEnrichedKpis(members, allSkills, criticalSkills, avgCoverage, cat
       </div>
 
       <!-- Santé équipe (avec mini-ring) -->
-      <div class="kpi-v2 kpi-v2--ring dashboard-popin">
+      <div class="kpi-v2 kpi-v2--ring dashboard-popin" tabindex="0">
         <div class="kpi-v2__ring">${healthRing}</div>
         <div class="kpi-v2__body">
           <div class="kpi-v2__value">${healthPct}%</div>
@@ -566,7 +567,7 @@ function renderEnrichedKpis(members, allSkills, criticalSkills, avgCoverage, cat
       </div>
 
       <!-- Score moyen (avec mini-barre) -->
-      <div class="kpi-v2 dashboard-popin">
+      <div class="kpi-v2 dashboard-popin" tabindex="0">
         <div class="kpi-v2__icon" style="background: ${avgColor}22; color: ${avgColor};">📈</div>
         <div class="kpi-v2__body">
           <div class="kpi-v2__value">${globals.globalAvg.toFixed(1)}<span class="kpi-v2__suffix">/4</span></div>
@@ -587,7 +588,7 @@ function renderEnrichedKpis(members, allSkills, criticalSkills, avgCoverage, cat
       </div>
 
       <!-- Bus Factor : seulement quand tout va bien (sinon la carte dédiée, juste dessous, le détaille) -->
-      ${globals.singlePoints.length > 0 ? '' : `<div class="kpi-v2 dashboard-popin">
+      ${globals.singlePoints.length > 0 ? '' : `<div class="kpi-v2 dashboard-popin" tabindex="0">
         <div class="kpi-v2__icon" style="background: ${riskColor}22; color: ${riskColor};">🚌</div>
         <div class="kpi-v2__body">
           <div class="kpi-v2__value">${globals.singlePoints.length}</div>
@@ -611,7 +612,7 @@ function renderEnrichedKpis(members, allSkills, criticalSkills, avgCoverage, cat
       </div>`}
 
       <!-- Appétence (avec mini-ring) -->
-      <div class="kpi-v2 kpi-v2--ring dashboard-popin">
+      <div class="kpi-v2 kpi-v2--ring dashboard-popin" tabindex="0">
         <div class="kpi-v2__ring">${appetenceRing}</div>
         <div class="kpi-v2__body">
           <div class="kpi-v2__value">${globals.appetencePct}%</div>
@@ -978,93 +979,47 @@ function renderAppetenceAlerts(members, skills) {
   return html;
 }
 
-// ── 4. Top Experts ───────────────────────────────────────────────────────────
+// ── 4. Personnes ressources ───────────────────────────────────────────────────────────
 
 /**
- * Render the top experts ranking section with podium.
+ * Personnes ressources par domaine : qui peut aider sur quoi, SANS rang ni médaille (décision du 2026-12-10, F25).
+ * Une personne figure dans un domaine dès qu'elle y est Confirmée ou Experte sur une compétence ; l'ordre est
+ * alphabétique, jamais un classement. Masqué en mode partage (les invités ne voient pas les profils des autres).
+ * @param {Object[]} members
+ * @param {Object} categories - { categoryName: skillName[] }
+ * @param {string[]} allSkills
+ * @returns {string} HTML
  */
-function renderTopExperts(members) {
-  const ranking = members.map(m => {
-    let expertSkills = 0;
-    let confirmedSkills = 0;
-    for (const entry of Object.values(m.skills)) {
-      if (entry.level === 4) expertSkills++;
-      if (entry.level === 3) confirmedSkills++;
-    }
-    const initials = m.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
-    return { name: m.name, role: m.role, expertSkills, confirmedSkills, total: expertSkills + confirmedSkills, initials };
-  }).filter(m => m.total > 0)
-    .sort((a, b) => b.expertSkills - a.expertSkills || b.confirmedSkills - a.confirmedSkills)
-    .slice(0, 8);
+function renderResourcePeople(members, categories, allSkills) {
+  const categorized = new Set(Object.values(categories).flat());
+  const domains = [...Object.entries(categories), ['Autres', allSkills.filter(sk => !categorized.has(sk))]]
+    .filter(([, skills]) => skills.length > 0);
+  const byName = (a, b) => a.name.localeCompare(b.name, 'fr');
 
-  if (ranking.length === 0) {
-    return '<p style="padding: var(--space-4); color: var(--color-text-secondary); text-align: center;">Aucun expert identifié.</p>';
-  }
+  const blocks = domains.map(([domain, skills]) => {
+    const people = members.map(m => ({
+      name: m.name,
+      skills: skills.filter(sk => (m.skills[sk]?.level ?? 0) >= 3)
+        .map(sk => ({ sk, expert: m.skills[sk].level === 4 })),
+    })).filter(p => p.skills.length > 0).sort(byName);
+    if (people.length === 0) return '';
+    return `
+      <section class="resources__domain">
+        <h4 class="resources__domain-title">${escapeHtml(domain)}</h4>
+        <ul class="resources__people">
+          ${people.map(p => `
+            <li class="resources__person">
+              <span class="resources__name">${escapeHtml(p.name)}</span>
+              <span class="resources__skills">${p.skills.map(({ sk, expert }) =>
+                `<span class="resources__skill${expert ? ' resources__skill--expert' : ''}" title="${expert ? 'Expert' : 'Confirmé'}">${escapeHtml(sk)}</span>`).join('')}</span>
+            </li>`).join('')}
+        </ul>
+      </section>`;
+  }).join('');
 
-  const medals = ['🥇', '🥈', '🥉'];
-  const podiumClasses = ['gold', 'silver', 'bronze'];
-  const podiumHeights = [140, 100, 80];
-
-  const top3 = ranking.slice(0, 3);
-  const rest = ranking.slice(3);
-
-  // Reorder for podium display: [2nd, 1st, 3rd]
-  const podiumOrder = top3.length >= 3
-    ? [top3[1], top3[0], top3[2]]
-    : top3.length === 2 ? [top3[1], top3[0]] : [top3[0]];
-  const podiumRanks = top3.length >= 3
-    ? [1, 0, 2]
-    : top3.length === 2 ? [1, 0] : [0];
-
-  let html = '<div class="podium-section">';
-  html += '<div class="podium">';
-
-  for (let i = 0; i < podiumOrder.length; i++) {
-    const r = podiumOrder[i];
-    const rank = podiumRanks[i];
-    const height = podiumHeights[rank];
-
-    html += `
-      <div class="podium__place podium__place--${podiumClasses[rank]}">
-        <div class="podium__avatar podium__avatar--${podiumClasses[rank]}">${escapeHtml(r.initials)}</div>
-        <div class="podium__medal">${medals[rank]}</div>
-        <div class="podium__name">${escapeHtml(r.name)}</div>
-        <div class="podium__role">${r.role ? escapeHtml(r.role) : ''}</div>
-        <div class="podium__stats">
-          <span class="podium__stat podium__stat--expert">${r.expertSkills} expert${r.expertSkills > 1 ? 's' : ''}</span>
-          <span class="podium__stat podium__stat--confirmed">${r.confirmedSkills} confirmé${r.confirmedSkills > 1 ? 's' : ''}</span>
-        </div>
-        <div class="podium__bar podium__bar--${podiumClasses[rank]}" style="height: ${height}px;">
-          <span class="podium__bar-rank">${rank + 1}</span>
-        </div>
-      </div>
-    `;
-  }
-
-  html += '</div>';
-
-  if (rest.length > 0) {
-    html += '<div class="podium-rest">';
-    for (let i = 0; i < rest.length; i++) {
-      const r = rest[i];
-      const rank = i + 4;
-      html += `
-        <div class="podium-rest__item">
-          <div class="podium-rest__rank">${rank}</div>
-          <div class="podium-rest__avatar">${escapeHtml(r.initials)}</div>
-          <div class="podium-rest__info">
-            <div class="podium-rest__name">${escapeHtml(r.name)}</div>
-            <div class="podium-rest__detail">${r.role ? escapeHtml(r.role) + ' · ' : ''}${r.expertSkills} expert${r.expertSkills > 1 ? 's' : ''}, ${r.confirmedSkills} confirmé${r.confirmedSkills > 1 ? 's' : ''}</div>
-          </div>
-          <div class="podium-rest__total">${r.total}</div>
-        </div>
-      `;
-    }
-    html += '</div>';
-  }
-
-  html += '</div>';
-  return html;
+  return blocks
+    ? `<div class="resources">${blocks}</div>`
+    : '<p class="resources__empty">Personne n’est encore Confirmé ou Expert : les personnes ressources apparaîtront ici.</p>';
 }
 
 // ── 4b. Comparaison inter-groupes ───────────────────────────────────────────

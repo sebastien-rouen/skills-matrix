@@ -2,8 +2,8 @@
  * Export service for generating CSV and JSON outputs.
  */
 
-import { getAllSkillNames, getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.3';
-import { getSkillLabel, getAppetenceLabel, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.3';
+import { getAllSkillNames, getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.4';
+import { getSkillLabel, getAppetenceLabel, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.4';
 
 /**
  * Export members data as a CSV string.

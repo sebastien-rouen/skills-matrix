@@ -28,19 +28,20 @@
   --color-neutral-800: #1E293B;
   --color-neutral-900: #0F172A;
 
-  /* --- Skill Level Colors --- */
-  --color-level-none: #E2E8F0;
-  --color-level-beginner: #FCA5A5;
-  --color-level-intermediate: #FDE68A;
-  --color-level-confirmed: #93C5FD;
-  --color-level-expert: #6EE7B7;
+  /* --- Niveaux : une seule teinte (sarcelle), la clarté code le niveau (Aucun clair → Expert foncé).
+     Le rouge et l'orange restent aux alertes ; mêmes valeurs dans SKILL_LEVELS (helpers.js) et l'export Excel.
+     Contraste chiffre / fond ≥ 4,5:1 à chaque niveau. --- */
+  --color-level-none: #F1F5F9;
+  --color-level-beginner: #CCFBF1;
+  --color-level-intermediate: #5EEAD4;
+  --color-level-confirmed: #0F766E;
+  --color-level-expert: #134E4A;
 
-  /* --- Skill Level Text Colors (darker for readability) --- */
-  --color-level-none-text: #64748B;
-  --color-level-beginner-text: #991B1B;
-  --color-level-intermediate-text: #92400E;
-  --color-level-confirmed-text: #1E40AF;
-  --color-level-expert-text: #065F46;
+  --color-level-none-text: #475569;
+  --color-level-beginner-text: #115E59;
+  --color-level-intermediate-text: #134E4A;
+  --color-level-confirmed-text: #FFFFFF;
+  --color-level-expert-text: #FFFFFF;
 
   /* --- Semantic Colors --- */
   --color-success: #10B981;
@@ -51,6 +52,7 @@
   --color-warning-text: #92400E; /* 7:1 sur --color-warning-bg */
   --color-danger: #EF4444;
   --color-danger-text: #B91C1C; /* texte d'erreur sur fond clair : 6,5:1 */
+  --color-critical-on-dark: #FCA5A5; /* ⚠ dans l'en-tête bleu nuit de la matrice : 7:1 */
   --color-info: #3B82F6;
 
   /* --- Surface Colors --- */

@@ -3,17 +3,17 @@
  * Provides a textarea, preview, and import actions.
  */
 
-import { getState, addMembers, replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.3';
-import { navigateTo } from '../components/sidebar.js?v=2026.12.10.3';
-import { parseImportData, validateImport, generateTemplate } from '../services/importer.js?v=2026.12.10.3';
-import { buildCategories, getAllSkillNames } from '../models/data.js?v=2026.12.10.3';
-import { toastSuccess, toastWarning } from '../components/toast.js?v=2026.12.10.3';
-import { confirm, promptCreateTemplate } from '../components/modal.js?v=2026.12.10.3';
-import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.3';
-import { downloadFile, escapeHtml, SKILL_LEVELS, APPETENCE_LEVELS } from '../utils/helpers.js?v=2026.12.10.3';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.3';
-import { exportSectionHtml, sourcesSectionHtml, wireDataTransferSections } from './data-transfer.js?v=2026.12.10.3';
-import { getCustomTemplates, loadCustomTemplate, deleteCustomTemplate, saveCustomTemplate, exportTemplateAsFile, importTemplateFromFile } from '../services/templates.js?v=2026.12.10.3';
+import { getState, addMembers, replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.4';
+import { navigateTo } from '../components/sidebar.js?v=2026.12.10.4';
+import { parseImportData, validateImport, generateTemplate } from '../services/importer.js?v=2026.12.10.4';
+import { buildCategories, getAllSkillNames } from '../models/data.js?v=2026.12.10.4';
+import { toastSuccess, toastWarning } from '../components/toast.js?v=2026.12.10.4';
+import { confirm, promptCreateTemplate } from '../components/modal.js?v=2026.12.10.4';
+import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.4';
+import { downloadFile, escapeHtml, SKILL_LEVELS, APPETENCE_LEVELS } from '../utils/helpers.js?v=2026.12.10.4';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.4';
+import { exportSectionHtml, sourcesSectionHtml, wireDataTransferSections } from './data-transfer.js?v=2026.12.10.4';
+import { getCustomTemplates, loadCustomTemplate, deleteCustomTemplate, saveCustomTemplate, exportTemplateAsFile, importTemplateFromFile } from '../services/templates.js?v=2026.12.10.4';
 
 
 /** @type {Object|null} Last parse result for preview */
@@ -561,10 +561,10 @@ function showPreview(container, parseResult, validation) {
       const entry = member.skills[skill];
       const level = entry?.level ?? 0;
       const appetence = entry?.appetence ?? 0;
-      const bgColor = ['#E2E8F0', '#FCA5A5', '#FDE68A', '#93C5FD', '#6EE7B7'][level];
+      const bgColor = SKILL_LEVELS[level]?.color;
 
       html += `<td style="padding: 4px; text-align: center;">
-        <span style="display: inline-block; padding: 2px 8px; border-radius: 4px; background: ${bgColor}; font-weight: 600; font-size: 11px;">
+        <span style="display: inline-block; padding: 2px 8px; border-radius: 4px; background: ${bgColor}; color: ${SKILL_LEVELS[level]?.textColor}; font-weight: 600; font-size: var(--font-size-xs);">
           ${level}/${appetence}
         </span>
       </td>`;

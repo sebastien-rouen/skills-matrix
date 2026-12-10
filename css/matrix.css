@@ -230,6 +230,11 @@
 }
 
 /* --- Skill Level Backgrounds --- */
+/* ⚠ compétence critique, dans les en-têtes (fond bleu nuit) */
+.critical-mark {
+  color: var(--color-critical-on-dark);
+}
+
 .skill-cell--level-0 { background: var(--color-level-none); }
 .skill-cell--level-1 { background: var(--color-level-beginner); }
 .skill-cell--level-2 { background: var(--color-level-intermediate); }
@@ -263,7 +268,7 @@
   position: absolute;
   top: 2px;
   right: 3px;
-  font-size: 10px;
+  font-size: var(--font-size-xs);
   line-height: 1;
   opacity: 0.9;
 }
@@ -286,7 +291,7 @@
 .sort-indicator {
   display: inline-block;
   margin-left: var(--space-1);
-  font-size: 10px;
+  font-size: var(--font-size-xs);
   opacity: 0.6;
 }
 
@@ -294,13 +299,52 @@
   opacity: 1;
 }
 
-.skill-name {
-  border-bottom: 1px dashed transparent;
-  transition: border-color 0.15s;
+/* En-têtes triables : de vrais boutons (clavier, lecteur d'écran), sans allure de bouton */
+.sort-header,
+.skill-name--button,
+.skill-rename-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
-.skill-name:hover {
-  border-bottom-color: currentColor;
+.sort-header:hover .skill-name,
+.skill-name--button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sort-header:focus-visible,
+.skill-name--button:focus-visible,
+.skill-rename-btn:focus-visible,
+.pin-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+  opacity: 1;
+}
+
+/* Renommer : un crayon discret, visible au survol de l'en-tête ou au clavier (le clic sur le nom trie) */
+.skill-rename-btn {
+  margin-left: 2px;
+  font-size: var(--font-size-xs);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+th:hover .skill-rename-btn,
+th:focus-within .skill-rename-btn {
+  opacity: 0.8;
+}
+
+.skill-cell:focus {
+  outline: none; /* le cadre de .skill-cell--focused le remplace */
 }
 
 /* --- Pin button --- */
@@ -478,7 +522,7 @@ th:hover .pin-btn,
   border-radius: var(--radius-full);
   background: var(--color-primary-100);
   color: var(--color-primary-700);
-  font-size: 11px;
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
   line-height: 1.4;
   white-space: nowrap;
@@ -726,7 +770,7 @@ th:hover .pin-btn,
 }
 
 .objective-editor__hint {
-  font-size: 11px;
+  font-size: var(--font-size-xs);
   text-align: center;
   color: var(--color-text-tertiary);
 }
@@ -735,7 +779,7 @@ th:hover .pin-btn,
   padding: var(--space-1) var(--space-2);
   border: none;
   background: none;
-  font-size: 11px;
+  font-size: var(--font-size-xs);
   color: var(--color-danger);
   cursor: pointer;
   text-align: center;
@@ -749,7 +793,7 @@ th:hover .pin-btn,
 
 /* --- Objectives Inline (Transposed View) --- */
 .objectives-inline {
-  font-size: 10px;
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-bold);
   margin-left: 4px;
   vertical-align: middle;
@@ -898,7 +942,7 @@ th:hover .pin-btn,
 
 .group-separator-row__count {
   color: var(--color-text-tertiary);
-  font-size: 10px;
+  font-size: var(--font-size-xs);
 }
 
 @media print {
@@ -951,7 +995,7 @@ th:hover .pin-btn,
 }
 
 .matrix-group-tab__count {
-  font-size: 10px;
+  font-size: var(--font-size-xs);
   opacity: 0.7;
   margin-left: 2px;
 }
@@ -1022,7 +1066,7 @@ th:hover .pin-btn,
 }
 
 .transposed-member-name {
-  font-size: 11px;
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-inverse);
   max-width: 90px;
@@ -1033,7 +1077,7 @@ th:hover .pin-btn,
 }
 
 .transposed-member-role {
-  font-size: 10px;
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-normal);
   color: var(--color-primary-300);
   max-width: 90px;

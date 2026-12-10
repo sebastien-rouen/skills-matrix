@@ -4,14 +4,14 @@
  * and critical skill indicators.
  */
 
-import { getState } from '../state.js?v=2026.12.10.3';
-import { getCategorizedSkillNames, isSkillCritical, getSkillStats, getAllGroups } from '../models/data.js?v=2026.12.10.3';
-import { toastWarning, toastSuccess } from '../components/toast.js?v=2026.12.10.3';
+import { getState } from '../state.js?v=2026.12.10.4';
+import { getCategorizedSkillNames, isSkillCritical, getSkillStats, getAllGroups } from '../models/data.js?v=2026.12.10.4';
+import { toastWarning, toastSuccess } from '../components/toast.js?v=2026.12.10.4';
 import {
   getInitials, escapeHtml, getSkillLabel, getAppetenceIcon, average,
   SKILL_LEVELS, APPETENCE_LEVELS, MEMBER_COLORS,
-} from '../utils/helpers.js?v=2026.12.10.3';
-import { buildMatrixHash } from './matrix.js?v=2026.12.10.3';
+} from '../utils/helpers.js?v=2026.12.10.4';
+import { buildMatrixHash } from './matrix.js?v=2026.12.10.4';
 
 /** Max number of simultaneously selected members */
 const MAX_SELECTED = 5;
@@ -253,11 +253,11 @@ function renderSingleProfile(member, radarSkills, criticalSet) {
 
     <div class="radar-profile-stats">
       <div class="radar-profile-stat">
-        <div class="radar-profile-stat__value" style="color: #6EE7B7;">${expertCount}</div>
+        <div class="radar-profile-stat__value" style="color: ${SKILL_LEVELS[4].color};">${expertCount}</div>
         <div class="radar-profile-stat__label">Expert</div>
       </div>
       <div class="radar-profile-stat">
-        <div class="radar-profile-stat__value" style="color: #93C5FD;">${confirmedCount}</div>
+        <div class="radar-profile-stat__value" style="color: ${SKILL_LEVELS[3].color};">${confirmedCount}</div>
         <div class="radar-profile-stat__label">Confirmé</div>
       </div>
       <div class="radar-profile-stat">
@@ -269,7 +269,7 @@ function renderSingleProfile(member, radarSkills, criticalSet) {
         <div class="radar-profile-stat__label">Niveau moyen</div>
       </div>
       <div class="radar-profile-stat">
-        <div class="radar-profile-stat__value" style="color: ${criticalCovered === totalCritical ? '#6EE7B7' : '#FCA5A5'};">${criticalCovered}/${totalCritical}</div>
+        <div class="radar-profile-stat__value" style="color: ${criticalCovered === totalCritical ? 'var(--color-success-text)' : 'var(--color-danger-text)'};">${criticalCovered}/${totalCritical}</div>
         <div class="radar-profile-stat__label">Critiques</div>
       </div>
     </div>
@@ -480,8 +480,8 @@ function renderCompareTable(members, radarSkills, criticalSet) {
                 ${members.map(m => {
                   const level = m.skills[skill]?.level ?? 0;
                   const appetence = m.skills[skill]?.appetence ?? 0;
-                  const bg = SKILL_LEVELS[level]?.color || '#E2E8F0';
-                  const textColor = SKILL_LEVELS[level]?.textColor || '#64748B';
+                  const bg = SKILL_LEVELS[level]?.color || SKILL_LEVELS[0].color;
+                  const textColor = SKILL_LEVELS[level]?.textColor || SKILL_LEVELS[0].textColor;
                   const appIcon = getAppetenceIcon(appetence);
                   return `<td>
                     <span class="radar-compare-table__level" style="background: ${bg}; color: ${textColor};" title="${getSkillLabel(level)}${appetence > 0 ? ' · Appétence : ' + APPETENCE_LEVELS[appetence]?.label : ''}">

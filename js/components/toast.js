@@ -69,6 +69,26 @@ export function showToast(message, type = 'info', duration = 3500) {
 }
 
 /**
+ * Success toast with an « Annuler » button: undo instead of asking first (critique F15).
+ * @param {string} message - What was done
+ * @param {Function} onUndo - Restores the previous state
+ * @param {number} [duration=8000] - Time left to undo
+ */
+export function toastUndo(message, onUndo, duration = 8000) {
+  showToast(message, 'success', duration);
+  const toast = container.lastElementChild;
+  const undo = document.createElement('button');
+  undo.type = 'button';
+  undo.className = 'toast__action';
+  undo.textContent = 'Annuler';
+  undo.addEventListener('click', () => {
+    onUndo();
+    dismissToast(toast);
+  }, { once: true });
+  toast.querySelector('.toast__close').before(undo);
+}
+
+/**
  * Dismiss a specific toast element with animation.
  * @param {HTMLElement} toast - The toast element to remove
  */

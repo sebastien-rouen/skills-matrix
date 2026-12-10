@@ -5,11 +5,11 @@
  * modèle dans Données, le recharger, puis trouver « Partager » dans la barre latérale (5 clics, 2 écrans).
  */
 
-import { emit, getState, updateState } from '../state.js?v=2026.12.10.3';
-import { getCustomTemplates, saveCustomTemplate } from '../services/templates.js?v=2026.12.10.3';
-import { createShareLink, listShareLinks } from '../services/share.js?v=2026.12.10.3';
-import { closeModal, showModal } from './modal.js?v=2026.12.10.3';
-import { toastError, toastWarning } from './toast.js?v=2026.12.10.3';
+import { emit, getState, updateState } from '../state.js?v=2026.12.10.4';
+import { getCustomTemplates, saveCustomTemplate } from '../services/templates.js?v=2026.12.10.4';
+import { createShareLink, listShareLinks } from '../services/share.js?v=2026.12.10.4';
+import { closeModal, showModal } from './modal.js?v=2026.12.10.4';
+import { toastError, toastWarning } from './toast.js?v=2026.12.10.4';
 
 /**
  * Copy text to the clipboard; falls back to a temporary field outside secure contexts.
