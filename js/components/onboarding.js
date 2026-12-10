@@ -3,13 +3,13 @@
  * Provides quick-start demos and a simple form to create a first matrix.
  */
 
-import { createMember, createSkillEntry } from '../models/data.js?v=2026.12.10.10';
-import { replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.10';
-import { navigateTo } from './sidebar.js?v=2026.12.10.10';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.10';
-import { toastSuccess } from './toast.js?v=2026.12.10.10';
-import { confirm } from './modal.js?v=2026.12.10.10';
-import { escapeHtml } from '../utils/helpers.js?v=2026.12.10.10';
+import { createMember, createSkillEntry } from '../models/data.js?v=2026.12.10.11';
+import { replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.11';
+import { navigateTo } from './sidebar.js?v=2026.12.10.11';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.11';
+import { toastSuccess } from './toast.js?v=2026.12.10.11';
+import { confirm } from './modal.js?v=2026.12.10.11';
+import { escapeHtml } from '../utils/helpers.js?v=2026.12.10.11';
 
 /** Pre-built skill packs for quick setup */
 const SKILL_TEMPLATES = {
@@ -148,7 +148,7 @@ function buildHTML(memberNames, selectedSkills, activeTemplates) {
         </button>
         ${!canCreate ? `
           <p class="onboarding__cta-hint">
-            ${memberNames.length === 0 ? 'Ajoutez au moins un membre' : ''}${memberNames.length === 0 && selectedSkills.length === 0 ? ' et ' : ''}${selectedSkills.length === 0 ? 'Ajoutez au moins une compétence' : ''}
+            ${memberNames.length === 0 ? 'Ajoutez au moins un membre' : ''}${memberNames.length === 0 && selectedSkills.length === 0 ? ' et ' : ''}${selectedSkills.length === 0 ? (memberNames.length === 0 ? 'au moins une compétence' : 'Ajoutez au moins une compétence') : ''}
           </p>
         ` : `
           <p class="onboarding__cta-hint onboarding__cta-hint--ready">
@@ -188,7 +188,7 @@ function bindEvents(container, memberNames, selectedSkills, customSkills, active
   });
 
   container.querySelector('#onboarding-tour')?.addEventListener('click', async () => {
-    const { startTour } = await import('./tour.js?v=2026.12.10.10');
+    const { startTour } = await import('./tour.js?v=2026.12.10.11');
     startTour();
   });
 

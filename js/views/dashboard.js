@@ -7,13 +7,13 @@
  *   5. Détail : Répartition par catégorie (collapsible) + Plan individuel
  */
 
-import { getState, togglePinnedSkill, togglePinnedMember, isShareMode } from '../state.js?v=2026.12.10.10';
-import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.10';
-import { escapeHtml, average, getSkillLabel, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.10';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.10';
-import { ICONS } from '../components/icons.js?v=2026.12.10.10';
-import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.10';
-import { buildMatrixHash } from './matrix.js?v=2026.12.10.10';
+import { getState, togglePinnedSkill, togglePinnedMember, isShareMode } from '../state.js?v=2026.12.10.11';
+import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.11';
+import { escapeHtml, average, getSkillLabel, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.11';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.11';
+import { ICONS } from '../components/icons.js?v=2026.12.10.11';
+import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.11';
+import { buildMatrixHash } from './matrix.js?v=2026.12.10.11';
 
 // ── Memoization getSkillStats ────────────────────────────────────────────────
 let _statsCacheRef = null;
@@ -39,8 +39,8 @@ function getSkillStats(members, skill) {
 const DASH_SECTIONS = [
   { id: 'dash-kpi', label: 'Synthèse', icon: '📈' },
   { id: 'dash-actions', label: 'Actions', icon: '🎯' },
-  { id: 'dash-appetence', label: 'Appétence', icon: '🔥' },
   { id: 'dash-experts', label: 'Ressources', icon: '🤝', hideInShare: true },
+  { id: 'dash-appetence', label: 'Appétence', icon: '🔥' },
   { id: 'dash-groups', label: 'Groupes', icon: '📂', needsGroups: true },
   { id: 'dash-breakdown', label: 'Détail', icon: '📊' },
   { id: 'dash-plans', label: 'Plans', icon: '🗺️' },
@@ -81,10 +81,8 @@ export function renderDashboardView(container) {
         <h1 class="page-header__title">Tableau de bord</h1>
         <p class="page-header__subtitle">${state.members.length} membre${state.members.length > 1 ? 's' : ''} · ${allSkills.length} compétence${allSkills.length > 1 ? 's' : ''}${groups.length ? ` · ${groups.length} groupe${groups.length > 1 ? 's' : ''}` : ''}</p>
       </div>
+      ${renderHealthBanner(state.members, allSkills, criticalSkills, globals, state)}
     </div>
-
-    <!-- Health Banner -->
-    ${renderHealthBanner(state.members, allSkills, criticalSkills, globals, state)}
 
     <nav class="settings-summary" id="dash-nav">
       ${navLinks}
@@ -109,11 +107,10 @@ export function renderDashboardView(container) {
       ${renderActionsSection(state.members, allSkills, threshold, state.objectives || {}, state.categories)}
     </div>
 
-    <!-- Heatmap Appetence -->
-    ${renderAppetenceHeatmap(state.members, allSkills, state.categories)}
-
+    <!-- Sections à déplier : en tuiles côte à côte au bureau, une section ouverte prend toute la largeur -->
+    <div class="dash-folds">
     <!-- Personnes ressources par domaine (sans rang ; masqué pour les invités) -->
-    ${isShareMode() ? '' : `<div class="card dash-section--collapsible" style="margin-top: var(--space-6);" id="dash-experts">
+    ${isShareMode() ? '' : `<div class="card dash-section--collapsible" id="dash-experts">
       <div class="card__header dash-section__toggle" data-collapse="experts-content">
         <h3 class="card__title">Personnes ressources par domaine</h3>
         <span class="dash-section__chevron">▾</span>
@@ -124,11 +121,14 @@ export function renderDashboardView(container) {
       </div>
     </div>`}
 
+    <!-- Heatmap Appetence -->
+    ${renderAppetenceHeatmap(state.members, allSkills, state.categories)}
+
     <!-- Comparaison inter-groupes -->
     ${groups.length > 0 ? renderGroupComparison(state.members, allSkills, groups, threshold, state.categories) : ''}
 
     <!-- Répartition par compétence (groupée par catégorie, collapsible) -->
-    <div class="card dash-section--collapsible" style="margin-top: var(--space-6);" id="dash-breakdown">
+    <div class="card dash-section--collapsible" id="dash-breakdown">
       <div class="card__header dash-section__toggle" data-collapse="breakdown-content">
         <h3 class="card__title">Répartition par compétence</h3>
         <div style="display: flex; align-items: center; gap: var(--space-3);">
@@ -149,7 +149,7 @@ export function renderDashboardView(container) {
     </div>
 
     <!-- Plans de développement individuels -->
-    <div class="card dash-section--collapsible" style="margin-top: var(--space-6);" id="dash-plans">
+    <div class="card dash-section--collapsible" id="dash-plans">
       <div class="card__header dash-section__toggle" data-collapse="plans-content">
         <h3 class="card__title">Plan de développement individuel</h3>
         <span class="dash-section__chevron">▾</span>
@@ -157,7 +157,7 @@ export function renderDashboardView(container) {
       <div class="dash-section__body" id="plans-content">
         ${renderDevPlansSection(state.members, allSkills, threshold)}
       </div>
-    </div>
+    </div>    </div>
   `;
 
   bindDashboardEvents(container, state.members, allSkills, threshold);
@@ -337,7 +337,7 @@ function renderAppetenceHeatmap(members, allSkills, categories) {
   if (opportunities.length === 0 && underused.length === 0) return '';
 
   return `
-    <div class="card dash-section--collapsible" style="margin-top: var(--space-6);" id="dash-appetence">
+    <div class="card dash-section--collapsible" id="dash-appetence">
       <div class="card__header dash-section__toggle" data-collapse="appetence-content">
         <h3 class="card__title">Heatmap appétence vs niveau</h3>
         <span class="dash-section__chevron">▾</span>
@@ -1103,7 +1103,7 @@ function renderGroupComparison(members, allSkills, groups, threshold, categories
   }).join('');
 
   return `
-    <div class="card dash-section--collapsible" style="margin-top: var(--space-6);" id="dash-groups">
+    <div class="card dash-section--collapsible" id="dash-groups">
       <div class="card__header dash-section__toggle" data-collapse="groups-content">
         <h3 class="card__title">Comparaison inter-groupes</h3>
         <div style="display: flex; align-items: center; gap: var(--space-2);">

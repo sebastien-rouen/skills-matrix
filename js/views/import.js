@@ -3,18 +3,18 @@
  * Provides a textarea, preview, and import actions.
  */
 
-import { getState, addMembers, replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.10';
-import { navigateTo } from '../components/sidebar.js?v=2026.12.10.10';
-import { parseImportData, validateImport, generateTemplate } from '../services/importer.js?v=2026.12.10.10';
-import { buildCategories, getAllSkillNames } from '../models/data.js?v=2026.12.10.10';
-import { toastSuccess, toastWarning } from '../components/toast.js?v=2026.12.10.10';
-import { confirm, promptCreateTemplate } from '../components/modal.js?v=2026.12.10.10';
-import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.10';
-import { downloadFile, escapeHtml, SKILL_LEVELS, APPETENCE_LEVELS } from '../utils/helpers.js?v=2026.12.10.10';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.10';
-import { exportSectionHtml, sourcesSectionHtml, wireDataTransferSections } from './data-transfer.js?v=2026.12.10.10';
-import { ICONS } from '../components/icons.js?v=2026.12.10.10';
-import { getCustomTemplates, loadCustomTemplate, deleteCustomTemplate, saveCustomTemplate, exportTemplateAsFile, importTemplateFromFile } from '../services/templates.js?v=2026.12.10.10';
+import { getState, addMembers, replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.11';
+import { navigateTo } from '../components/sidebar.js?v=2026.12.10.11';
+import { parseImportData, validateImport, generateTemplate } from '../services/importer.js?v=2026.12.10.11';
+import { buildCategories, getAllSkillNames } from '../models/data.js?v=2026.12.10.11';
+import { toastSuccess, toastWarning } from '../components/toast.js?v=2026.12.10.11';
+import { confirm, promptCreateTemplate } from '../components/modal.js?v=2026.12.10.11';
+import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.11';
+import { downloadFile, escapeHtml, SKILL_LEVELS, APPETENCE_LEVELS } from '../utils/helpers.js?v=2026.12.10.11';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.11';
+import { exportSectionHtml, sourcesSectionHtml, wireDataTransferSections } from './data-transfer.js?v=2026.12.10.11';
+import { ICONS } from '../components/icons.js?v=2026.12.10.11';
+import { getCustomTemplates, loadCustomTemplate, deleteCustomTemplate, saveCustomTemplate, exportTemplateAsFile, importTemplateFromFile } from '../services/templates.js?v=2026.12.10.11';
 
 
 /** @type {Object|null} Last parse result for preview */
@@ -41,6 +41,9 @@ export function renderImportView(container) {
       </div>
     </div>
 
+    <!-- Deux colonnes au grand écran : on importe à gauche (coller, démos, sources), on exporte et on conserve à droite -->
+    <div class="data-columns">
+    <div class="data-columns__col">
     <!-- Paste Area -->
     <div class="card" style="margin-bottom: var(--space-6);">
       <div class="card__header">
@@ -154,31 +157,6 @@ Marie Martin;Tech Lead;Architecture, DevOps;Mission Y;3/2;4/3;2/0"
       </div>
     </div>
 
-    <!-- Exporter et sauvegarder (venu des Paramètres) -->
-    ${exportSectionHtml(state)}
-
-    <!-- Custom Templates -->
-    <div class="card" style="margin-bottom: var(--space-6);">
-      <div class="card__header">
-        <h3 class="card__title"><button type="button" class="section-toggle" id="toggle-templates-btn" aria-expanded="true" aria-controls="custom-templates">Modèles d’équipe<span class="section-toggle__chevron" aria-hidden="true"></span></button></h3>
-        <div style="display: flex; gap: var(--space-2);">
-          <button class="btn btn--secondary btn--sm" id="import-json-template-btn" title="Importer un fichier .json">
-            ⬆ Importer .json
-          </button>
-          <button class="btn btn--secondary btn--sm" id="save-template-btn" title="Enregistrer les données actuelles comme modèle d’équipe">
-            Sauvegarder
-          </button>
-          <input type="file" id="import-json-file" accept=".json" style="display: none;">
-        </div>
-      </div>
-      <div id="custom-templates">
-        <p style="font-size: var(--font-size-xs); color: var(--color-text-tertiary);">Chargement...</p>
-      </div>
-    </div>
-
-    <!-- Sources externes (API) -->
-    ${sourcesSectionHtml()}
-
     <!-- Demo Scenarios -->
     <div class="card" style="margin-bottom: var(--space-6);">
       <div class="card__header">
@@ -204,6 +182,33 @@ Marie Martin;Tech Lead;Architecture, DevOps;Mission Y;3/2;4/3;2/0"
           `).join('')}
         </div>
       </div>
+    </div>    <!-- Sources externes (API) : elles alimentent la matrice, donc côté import -->
+    ${sourcesSectionHtml()}
+    </div>
+
+    <div class="data-columns__col">
+    <!-- Exporter et sauvegarder (venu des Paramètres) -->
+    ${exportSectionHtml(state)}
+
+    <!-- Custom Templates -->
+    <div class="card" style="margin-bottom: var(--space-6);">
+      <div class="card__header">
+        <h3 class="card__title"><button type="button" class="section-toggle" id="toggle-templates-btn" aria-expanded="true" aria-controls="custom-templates">Modèles d’équipe<span class="section-toggle__chevron" aria-hidden="true"></span></button></h3>
+        <div style="display: flex; gap: var(--space-2);">
+          <button class="btn btn--secondary btn--sm" id="import-json-template-btn" title="Importer un fichier .json">
+            ⬆ Importer .json
+          </button>
+          <button class="btn btn--secondary btn--sm" id="save-template-btn" title="Enregistrer les données actuelles comme modèle d’équipe">
+            Sauvegarder
+          </button>
+          <input type="file" id="import-json-file" accept=".json" style="display: none;">
+        </div>
+      </div>
+      <div id="custom-templates">
+        <p style="font-size: var(--font-size-xs); color: var(--color-text-tertiary);">Chargement...</p>
+      </div>
+    </div>
+    </div>
     </div>
   `;
 

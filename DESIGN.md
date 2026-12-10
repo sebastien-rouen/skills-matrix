@@ -157,6 +157,15 @@ tableau de bord SaaS générique (bleu roi, dégradés décoratifs, emoji en gui
 - Matrice : première colonne collante (180 px), en-têtes collants ; au téléphone, Rôle et Groupes se masquent et les
   filtres se replient dans « Filtres et affichage ».
 - Grilles de cartes en `auto-fill` / `minmax(min(19rem, 100%), 1fr)` : aucun débordement à 360 px.
+- **La largeur porte les blocs** (`css/layout.css`) : au bureau et sur grand écran, les blocs courts se rangent
+  côte à côte plutôt qu'en longues bandes presque vides :
+  - sections repliées du tableau de bord en tuiles (une section ouverte prend toute la largeur) ;
+  - trio groupes, objectifs et seuils ;
+  - deux colonnes pour Données (importer | conserver) ;
+  - accueil en deux colonnes ;
+  - radar à la hauteur de l'écran.
+
+  Au téléphone, une seule colonne.
 
 ## Elevation & Depth
 

@@ -3,14 +3,14 @@
  * Exporter, sauvegarder et les sources externes vivent dans la page Données (views/data-transfer.js) depuis le 2026-12-10.
  */
 
-import { getState, updateState, updateCategories, updateSettings, updateMember, removeMember, replaceMembers, addMembers, removeSkill, renameGroup, removeGroup, isEquipeMode, isShareMode } from '../state.js?v=2026.12.10.10';
-import { getAllSkillNames, getCategorizedSkillNames, getAllGroups, getAllRoles, getAllAppetences, createMember, getSkillStats } from '../models/data.js?v=2026.12.10.10';
-import { toastSuccess, toastError, toastWarning, toastInfo, toastUndo } from '../components/toast.js?v=2026.12.10.10';
-import { updateCustomTemplate } from '../services/templates.js?v=2026.12.10.10';
-import { saveSharedCategories } from '../services/share.js?v=2026.12.10.10';
-import { showModal, closeModal } from '../components/modal.js?v=2026.12.10.10';
-import { escapeHtml, debounce, roleTokens, teamTagHues } from '../utils/helpers.js?v=2026.12.10.10';
-import { ICONS } from '../components/icons.js?v=2026.12.10.10';
+import { getState, updateState, updateCategories, updateSettings, updateMember, removeMember, replaceMembers, addMembers, removeSkill, renameGroup, removeGroup, isEquipeMode, isShareMode } from '../state.js?v=2026.12.10.11';
+import { getAllSkillNames, getCategorizedSkillNames, getAllGroups, getAllRoles, getAllAppetences, createMember, getSkillStats } from '../models/data.js?v=2026.12.10.11';
+import { toastSuccess, toastError, toastWarning, toastInfo, toastUndo } from '../components/toast.js?v=2026.12.10.11';
+import { updateCustomTemplate } from '../services/templates.js?v=2026.12.10.11';
+import { saveSharedCategories } from '../services/share.js?v=2026.12.10.11';
+import { showModal, closeModal } from '../components/modal.js?v=2026.12.10.11';
+import { escapeHtml, debounce, roleTokens, teamTagHues } from '../utils/helpers.js?v=2026.12.10.11';
+import { ICONS } from '../components/icons.js?v=2026.12.10.11';
 
 // ============================================================
 // Helpers
@@ -42,7 +42,7 @@ function deleteWithUndo(message, mutate) {
 function syncObjectivesToPb(objectives) {
   const state = getState();
   if (!isEquipeMode() || !state.equipeId) return;
-  import('../services/equipes.js?v=2026.12.10.10').then(({ updateObjectives }) => {
+  import('../services/equipes.js?v=2026.12.10.11').then(({ updateObjectives }) => {
     updateObjectives(state.equipeId, objectives)
       .catch(err => console.warn('[Settings] Sync objectifs PB echoue :', err));
   });
@@ -213,11 +213,14 @@ export function renderSettingsView(container) {
 
     ${hasData ? renderMemberCard(state) : ''}
 
+    <!-- Trois cartes courtes : côte à côte dès que la largeur le permet -->
+    <div class="settings-trio">
     ${hasData ? renderGroupsCard(state) : ''}
 
     ${hasData ? renderObjectivesCard(state) : ''}
 
     ${renderThresholdsCard(settings)}
+    </div>
 
   `;
 

@@ -1,0 +1,118 @@
+/* ============================================
+   Mise en page des vues : la largeur porte les blocs
+   Au bureau (1440) et sur grand écran (2560), les blocs courts se rangent côte à côte au lieu de
+   s'empiler en longues bandes presque vides. Au téléphone, tout reste en une colonne.
+   Chargée après components.css et charts.css : elle ne fait que répartir, jamais décorer.
+   ============================================ */
+
+/* --- En-tête : le bandeau d'état se range à droite du titre (au téléphone, il passe dessous) --- */
+.page-header > .health-banner {
+  flex: 0 1 46rem;
+  margin-bottom: 0;
+}
+
+/* --- Sommaire collant : la largeur de ses liens, pas toute la page --- */
+.settings-summary {
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* --- Tableau de bord : sections à déplier en tuiles ; une section ouverte prend toute la largeur --- */
+.dash-folds {
+  display: grid;
+  /* Quatre tuiles au plus par ligne : au-delà, une colonne resterait vide à côté des tuiles */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(26rem, (100% - 3 * var(--space-6)) / 4)), 1fr));
+  gap: var(--space-4) var(--space-6);
+  align-items: start;
+  margin-top: var(--space-6);
+}
+
+.dash-folds > .card:has(> .dash-section__body:not([hidden])) {
+  grid-column: 1 / -1;
+}
+
+/* La légende des niveaux n'a de sens que section ouverte : repliée, la tuile garde son seul titre */
+.dash-folds .dash-section__toggle:has(+ .dash-section__body[hidden]) .legend {
+  display: none;
+}
+
+/* Bus factor : sur grand écran, les personnes clés tiennent sur deux colonnes, à la hauteur des compétences */
+@media (min-width: 1600px) {
+  .bus-factor-alert__body {
+    grid-template-columns: minmax(0, 1fr) 28rem;
+  }
+
+  .bus-factor-alert__holders {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-5);
+    align-content: start;
+  }
+
+  .bus-factor-alert__holders-title {
+    grid-column: 1 / -1;
+  }
+}
+
+/* --- Radar : le graphique grandit avec la hauteur de l'écran (il reste visible sans défiler) --- */
+.radar-chart-wrapper {
+  max-width: min(100%, max(500px, 64vh));
+}
+
+/* --- Paramètres : groupes, objectifs et seuils côte à côte dès que la largeur le permet --- */
+.settings-trio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr));
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.settings-trio > .settings-card {
+  margin-bottom: 0;
+}
+
+/* Ajouter un membre : trois champs courts, pas trois champs de 550 px */
+.member-add-form > div {
+  max-width: 60rem;
+}
+
+/* --- Données : on importe à gauche (coller, format, démos, sources), on exporte et on conserve à droite --- */
+@media (min-width: 1600px) {
+  .data-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+}
+
+/* --- Accueil : démos et création d'équipe côte à côte, séparées par « ou » --- */
+@media (min-width: 1200px) {
+  .onboarding {
+    max-width: 1180px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+
+  .onboarding__hero {
+    grid-column: 1 / -1;
+  }
+
+  .onboarding__divider {
+    flex-direction: column;
+    align-self: stretch;
+    margin: 0;
+  }
+
+  .onboarding__divider::before,
+  .onboarding__divider::after {
+    width: 1px;
+    height: auto;
+  }
+
+  .onboarding__demos {
+    grid-template-columns: 1fr;
+  }
+}
