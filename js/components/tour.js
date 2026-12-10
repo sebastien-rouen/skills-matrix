@@ -8,13 +8,13 @@
  * Clavier : ← → (ou Espace) pour avancer, Échap pour sortir. Pas en mode partage ni en mode équipe.
  */
 
-import { getState, setState, setSandbox, isSandbox, isShareMode, isEquipeMode } from '../state.js?v=2026.12.10.7';
-import { createDefaultState } from '../models/data.js?v=2026.12.10.7';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.7';
-import { navigateTo, getActiveView } from './sidebar.js?v=2026.12.10.7';
-import { confirmReplace } from './confirm-replace.js?v=2026.12.10.7';
-import { toastInfo, toastSuccess } from './toast.js?v=2026.12.10.7';
-import { TOUR_STEPS, TOUR_NARRATOR } from './tour-steps.js?v=2026.12.10.7';
+import { getState, setState, setSandbox, isSandbox, isShareMode, isEquipeMode } from '../state.js?v=2026.12.10.8';
+import { createDefaultState } from '../models/data.js?v=2026.12.10.8';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.8';
+import { navigateTo, getActiveView } from './sidebar.js?v=2026.12.10.8';
+import { confirmReplace } from './confirm-replace.js?v=2026.12.10.8';
+import { toastInfo, toastSuccess } from './toast.js?v=2026.12.10.8';
+import { TOUR_STEPS, TOUR_NARRATOR } from './tour-steps.js?v=2026.12.10.8';
 
 const AUTO_MS = 8000;
 const FACES = 'css/images/tour/perso-';

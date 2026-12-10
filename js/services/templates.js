@@ -3,9 +3,9 @@
  * Source de vérité unique : PocketBase. Pas de fallback localStorage.
  */
 
-import { createMember } from '../models/data.js?v=2026.12.10.7';
-import { downloadFile } from '../utils/helpers.js?v=2026.12.10.7';
-import { getPb } from './pb-client.js?v=2026.12.10.7';
+import { createMember } from '../models/data.js?v=2026.12.10.8';
+import { downloadFile } from '../utils/helpers.js?v=2026.12.10.8';
+import { getPb } from './pb-client.js?v=2026.12.10.8';
 
 // ── Version et état d'enregistrement des modèles ─────────────────────────────
 // La version (`data.version`, augmentée par le serveur à chaque écriture) part avec chaque enregistrement : si un

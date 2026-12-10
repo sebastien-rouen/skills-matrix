@@ -19,6 +19,12 @@ function openMatrixTools() {
   if (toggle && toggle.offsetParent && toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
 }
 
+/** Open the « Personnes ressources » card when it is folded (phone). */
+function openResources() {
+  const toggle = document.querySelector('#dash-experts .dash-section__toggle');
+  if (toggle && toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
+}
+
 export const TOUR_NARRATOR = 'Camille, manager de l’équipe';
 
 export const TOUR_STEPS = [
@@ -84,6 +90,7 @@ export const TOUR_STEPS = [
   {
     view: 'dashboard',
     target: pick('#dash-experts', '#dash-experts .resources__domain'),
+    prepare: openResources,
     face: 'coach',
     say: 'Les personnes ressources, domaine par domaine : vers qui se tourner pour une question ou un binôme.',
     why: 'Pas de classement ni de médaille : il s’agit de savoir qui peut aider, pas qui est le meilleur.',

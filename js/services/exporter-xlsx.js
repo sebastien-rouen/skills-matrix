@@ -3,8 +3,8 @@
  * Requires xlsx-js-style (drop-in SheetJS with cell style support).
  */
 
-import { getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.7';
-import { getOrderedSkills, computeTrainingPrioritiesForExport } from './exporter.js?v=2026.12.10.7';
+import { getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.8';
+import { getOrderedSkills, computeTrainingPrioritiesForExport } from './exporter.js?v=2026.12.10.8';
 
 // ═══════════════════════════════════════════════
 // Palette & styles
@@ -162,7 +162,7 @@ export function loadXlsxLibrary() {
   if (!xlsxLoading) {
     xlsxLoading = new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = new URL('../vendor/xlsx.bundle.js?v=2026.12.10.7', import.meta.url).href;
+      script.src = new URL('../vendor/xlsx.bundle.js?v=2026.12.10.8', import.meta.url).href;
       script.onload = () => resolve();
       script.onerror = () => { xlsxLoading = null; reject(new Error('Bibliothèque Excel introuvable (js/vendor/xlsx.bundle.js).')); };
       document.head.append(script);

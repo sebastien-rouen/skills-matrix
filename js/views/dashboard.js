@@ -7,13 +7,13 @@
  *   5. Détail : Répartition par catégorie (collapsible) + Plan individuel
  */
 
-import { getState, togglePinnedSkill, togglePinnedMember, isShareMode } from '../state.js?v=2026.12.10.7';
-import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.7';
-import { escapeHtml, average, getSkillLabel, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.7';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.7';
-import { ICONS } from '../components/icons.js?v=2026.12.10.7';
-import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.7';
-import { buildMatrixHash } from './matrix.js?v=2026.12.10.7';
+import { getState, togglePinnedSkill, togglePinnedMember, isShareMode } from '../state.js?v=2026.12.10.8';
+import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.8';
+import { escapeHtml, average, getSkillLabel, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.8';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.8';
+import { ICONS } from '../components/icons.js?v=2026.12.10.8';
+import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.8';
+import { buildMatrixHash } from './matrix.js?v=2026.12.10.8';
 
 // ── Memoization getSkillStats ────────────────────────────────────────────────
 let _statsCacheRef = null;
@@ -113,12 +113,15 @@ export function renderDashboardView(container) {
     ${renderAppetenceHeatmap(state.members, allSkills, state.categories)}
 
     <!-- Personnes ressources par domaine (sans rang ; masqué pour les invités) -->
-    ${isShareMode() ? '' : `<div class="card" style="margin-top: var(--space-6);" id="dash-experts">
-      <div class="card__header">
+    ${isShareMode() ? '' : `<div class="card dash-section--collapsible" style="margin-top: var(--space-6);" id="dash-experts">
+      <div class="card__header dash-section__toggle" data-collapse="experts-content">
         <h3 class="card__title">Personnes ressources par domaine</h3>
+        <span class="dash-section__chevron">▾</span>
       </div>
-      <p class="resources__lead">Vers qui se tourner pour une question ou un binôme. En gras : niveau Expert.</p>
-      ${renderResourcePeople(state.members, state.categories || {}, allSkills)}
+      <div class="dash-section__body" id="experts-content">
+        <p class="resources__lead">Vers qui se tourner pour une question ou un binôme. En gras : niveau Expert.</p>
+        ${renderResourcePeople(state.members, state.categories || {}, allSkills)}
+      </div>
     </div>`}
 
     <!-- Comparaison inter-groupes -->
@@ -1486,6 +1489,8 @@ function bindDashboardEvents(container, members, allSkills, threshold) {
  * @type {Set<string>}
  */
 const collapsedSections = new Set(['appetence-content', 'groups-content', 'breakdown-content', 'plans-content']);
+// Au téléphone, les personnes ressources (près d'un écran) se replient aussi : un appui sur le titre ou « Ressources » les ouvre
+if (window.matchMedia('(max-width: 768px)').matches) collapsedSections.add('experts-content');
 
 /**
  * Open or close a card-level section and reflect it on its toggle.
