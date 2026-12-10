@@ -43,7 +43,7 @@ export async function getCompetencesForEquipe(equipeId) {
         .getFullList({
             filter: `equipe="${equipeId}"`,
             expand: 'competence.category',
-            sort: 'expand.competence.name',
+            sort: 'competence.name', // pas expand.* : PocketBase 0.36 répond 400
         });
 
     // Aplatir : retourner les compétences directement

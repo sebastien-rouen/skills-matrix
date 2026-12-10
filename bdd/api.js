@@ -74,9 +74,19 @@ async function findTemplate(slug) {
     return found.body.items?.[0] || null;
 }
 
-/** Save the `data` JSON of a template record. */
-function saveTemplateData(tpl, data) {
-    return pbRequest(`/api/collections/skills_templates/records/${tpl.id}`, { method: 'PATCH', body: { data } });
+/**
+ * Save the `data` JSON of a template record, bumping its version number.
+ * `data.version` augmente à chaque écriture (propriétaire ou invité) : c'est elle que le propriétaire renvoie
+ * (`ifVersion`) pour ne pas écraser une fiche enregistrée entre-temps. La collection n'a pas de champ `updated`.
+ * @returns {Promise<{ status: number, body: Object, version: number }>}
+ */
+async function saveTemplateData(tpl, data) {
+    const version = (Number(tpl.data?.version) || 0) + 1;
+    const res = await pbRequest(`/api/collections/skills_templates/records/${tpl.id}`, {
+        method: 'PATCH',
+        body: { data: { ...data, version } },
+    });
+    return { ...res, version };
 }
 
 /** Reapply the explicit category order (PocketBase may reorder JSON keys). */
@@ -106,10 +116,18 @@ async function updateCategoryOrder({ body }) {
     return [200, { success: true }];
 }
 
-/** PATCH /api/templates/:slug — membres, catégories, ordre et objectifs d'un modèle. */
+/**
+ * PATCH /api/templates/:slug — membres, catégories, ordre et objectifs d'un modèle.
+ * `ifVersion` (version lue par le client) : si le modèle a changé depuis (un invité a enregistré sa fiche),
+ * 409 plutôt que d'écraser son travail.
+ */
 async function updateTemplate({ params, body }) {
     const tpl = await findTemplate(params.slug);
     if (!tpl) return [404, { error: 'Template introuvable' }];
+    const current = Number(tpl.data?.version) || 0;
+    if (Number.isInteger(body.ifVersion) && body.ifVersion !== current) {
+        return [409, { error: 'Le modèle a été modifié entre-temps', conflict: true, version: current }];
+    }
     const old = tpl.data || {};
     const res = await saveTemplateData(tpl, {
         ...old,
@@ -119,7 +137,7 @@ async function updateTemplate({ params, body }) {
         objectives: body.objectives ?? old.objectives ?? {},
     });
     if (res.status >= 400) return [502, { error: 'PocketBase a refusé la mise à jour', pbStatus: res.status }];
-    return [200, { success: true }];
+    return [200, { success: true, version: res.version }];
 }
 
 /** POST /api/share — créer un lien de partage pour un modèle. */

@@ -4,7 +4,8 @@
  */
 
 import { emit, getState, updateState, on, isShareMode } from '../state.js?v=2026.12.10';
-import { updateCustomTemplate } from '../services/templates.js?v=2026.12.10';
+import { updateCustomTemplate, onTemplateSaveStatus } from '../services/templates.js?v=2026.12.10';
+import { confirm } from './modal.js?v=2026.12.10';
 import { createShareLink, listShareLinks, revokeShareLink } from '../services/share.js?v=2026.12.10';
 import { escapeHtml } from '../utils/helpers.js?v=2026.12.10';
 import { toastSuccess, toastError, toastInfo } from './toast.js?v=2026.12.10';
@@ -15,6 +16,18 @@ let autoSaveTimer = null;
 
 /** @type {boolean} Skip auto-save during initial template reload */
 let autoSavePaused = false;
+
+/** @type {string|null} Empreinte des données (membres + catégories) telles qu'enregistrées ou chargées */
+let savedFingerprint = null;
+
+/** @type {string|null} Modèle auquel se rapporte savedFingerprint */
+let fingerprintTemplateId = null;
+
+/** @type {{ status: string, templateId: string, at: Date }|null} Dernier état d'enregistrement connu */
+let lastSaveStatus = null;
+
+/** Les seules données que l'enregistrement automatique envoie : filtres, épingles et vue n'y entrent pas. */
+const dataFingerprint = (state) => JSON.stringify([state.members, state.categories || {}]);
 
 /** @type {string} Currently active view name */
 let activeView = 'matrix';
@@ -192,15 +205,18 @@ function updateTemplatePanel() {
             <input type="checkbox" id="autosave-toggle" ${autoSave ? 'checked' : ''}>
             <span class="sidebar__template-toggle-slider"></span>
           </span>
-          <span>Auto-sauvegarde</span>
+          <span>Enregistrement automatique</span>
         </label>
       `}
+      <p class="sidebar__save-status" id="sidebar-save-status" role="status" aria-live="polite"></p>
       <button class="btn btn--sm sidebar__share-btn" id="sidebar-share-btn" title="Générer un lien de partage">
         🔗 Partager
       </button>
       <div id="sidebar-share-links" class="sidebar__share-links"></div>
     </div>
   `;
+
+  renderSaveStatus();
 
   // Bind toggle
   const toggle = panel.querySelector('#autosave-toggle');
@@ -285,6 +301,12 @@ async function loadShareLink(templateId) {
   `;
 
   container.querySelector('.sidebar__share-revoke')?.addEventListener('click', async () => {
+    const confirmed = await confirm(
+      'Révoquer le lien de partage',
+      'Les membres qui ont ce lien ne pourront plus remplir leur fiche. Un nouveau lien pourra être créé ensuite.',
+      'Révoquer le lien'
+    );
+    if (!confirmed) return;
     const ok = await revokeShareLink(link.token);
     if (ok) {
       toastSuccess('Lien de partage révoqué.');
@@ -315,30 +337,78 @@ function setupAutoSave() {
       updateTemplatePanel();
     }
 
-    if (autoSavePaused) return;
-    if (!state.autoSaveTemplate) return;
     if (!state.activeTemplate) return;
 
-    // Capturer l'ID immédiatement pour éviter la race condition :
-    // si le template change dans les 2s, on n'écrase pas le mauvais enregistrement
+    // Nouveau modèle chargé, ou données posées pendant un rechargement : c'est l'état de référence, rien à envoyer.
+    // Avant (2026-12-10, critique F1) : filtrer, épingler ou changer de vue renvoyait tout le modèle au serveur.
+    if (currentTplId !== fingerprintTemplateId || autoSavePaused) {
+      fingerprintTemplateId = currentTplId;
+      savedFingerprint = dataFingerprint(state);
+      if (autoSaveTimer) clearTimeout(autoSaveTimer);
+      return;
+    }
+    if (!state.autoSaveTemplate) return;
+    if (dataFingerprint(state) === savedFingerprint) return;
+
+    // Capturer l'ID immédiatement : si le modèle change dans les 2 s, on n'écrase pas le mauvais enregistrement
     const templateIdSnapshot = state.activeTemplate.id;
 
-    // Debounce : sauvegarde 2s après la dernière modification
+    // Debounce : enregistrement 2 s après la dernière modification
     if (autoSaveTimer) clearTimeout(autoSaveTimer);
-    autoSaveTimer = setTimeout(async () => {
-      if (autoSavePaused) return;
-      const current = getState();
-      if (!current.autoSaveTemplate) return;
-      // Ignorer si le template a changé pendant le délai
-      if (current.activeTemplate?.id !== templateIdSnapshot) return;
-
-      await updateCustomTemplate(templateIdSnapshot, {
-        members: current.members,
-        categories: current.categories || {},
-      });
-      // Sauvegarde silencieuse - pas de toast pour ne pas perturber l'UX
-    }, 2000);
+    autoSaveTimer = setTimeout(() => { void saveNow(templateIdSnapshot); }, 2000);
   });
+
+  onTemplateSaveStatus((event) => {
+    lastSaveStatus = event;
+    renderSaveStatus();
+  });
+}
+
+/**
+ * Save the active template now if its data differ from the last saved version.
+ * @param {string} templateId - template the pending change belongs to
+ */
+async function saveNow(templateId) {
+  if (autoSavePaused) return;
+  const current = getState();
+  if (!current.autoSaveTemplate || current.activeTemplate?.id !== templateId) return;
+  const fingerprint = dataFingerprint(current);
+  if (fingerprint === savedFingerprint) return;
+  const ok = await updateCustomTemplate(templateId, {
+    members: current.members,
+    categories: current.categories || {},
+  });
+  if (ok) savedFingerprint = fingerprint;
+}
+
+/** Texte et action affichés sous le modèle actif selon le dernier enregistrement. */
+function renderSaveStatus() {
+  const el = document.getElementById('sidebar-save-status');
+  const tplId = getState().activeTemplate?.id;
+  if (!el) return;
+  el.replaceChildren();
+  el.className = 'sidebar__save-status';
+  if (!lastSaveStatus || lastSaveStatus.templateId !== tplId) return;
+
+  const time = lastSaveStatus.at.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  const messages = {
+    saving: 'Enregistrement…',
+    saved: `Enregistré à ${time}`,
+    error: 'Échec de l’enregistrement.',
+    conflict: 'Modifié entre-temps (un membre a rempli sa fiche) : rien n’a été écrasé.',
+  };
+  el.textContent = messages[lastSaveStatus.status] || '';
+  el.classList.toggle('sidebar__save-status--problem', ['error', 'conflict'].includes(lastSaveStatus.status));
+
+  const action = { error: ['Réessayer', () => saveNow(tplId)], conflict: ['Recharger le modèle', () => window.location.reload()] }[lastSaveStatus.status];
+  if (action) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sidebar__save-status-action';
+    btn.textContent = action[0];
+    btn.addEventListener('click', action[1]);
+    el.append(' ', btn);
+  }
 }
 
 /**

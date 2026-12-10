@@ -184,6 +184,37 @@
   opacity: 0.8;
 }
 
+/* État de l'enregistrement automatique (critique F1, F39) : annoncé aux lecteurs d'écran */
+.sidebar__save-status {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-normal);
+  color: var(--color-primary-100);
+}
+
+.sidebar__save-status:empty {
+  display: none;
+}
+
+.sidebar__save-status--problem {
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.sidebar__save-status-action {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
 .sidebar__template-readonly {
   font-size: var(--font-size-xs);
   color: rgba(255, 255, 255, 0.35);
@@ -676,11 +707,72 @@
 
 .modal__footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-3);
   padding: var(--space-4) var(--space-6);
   border-top: 1px solid var(--color-border);
+}
+
+/* Action annexe (« Exporter d'abord ») : à gauche, loin du bouton qui engage */
+.modal__secondary {
+  margin-right: auto;
+}
+
+/* --- Formulaire « Enregistrer comme modèle d'équipe » --- */
+.template-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.template-form__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.template-form__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-100);
+  font-size: 18px;
+}
+
+.template-form__count {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.template-form__hint {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.template-form__field {
+  margin-bottom: 0;
+}
+
+.form-error {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-danger-text);
+}
+
+.form-input[aria-invalid="true"] {
+  border-color: var(--color-danger);
 }
 
 /* --- Toast / Notifications --- */
@@ -1828,12 +1920,6 @@
   margin-bottom: var(--space-8);
 }
 
-.share-error__hint-icon {
-  font-size: 1.25rem;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
 .share-error__hint-text {
   font-size: var(--font-size-sm);
   color: var(--color-primary-700);
@@ -1846,9 +1932,28 @@
   margin-bottom: var(--space-1);
 }
 
+.share-error__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
 .share-error__footer {
   font-size: var(--font-size-xs);
   color: var(--color-text-tertiary);
+}
+
+/* --- Import : base de données indisponible --- */
+.import-db-notice {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius-md);
+  background: var(--color-warning-bg);
+  font-size: var(--font-size-sm);
+  color: var(--color-warning-text);
 }
 
 /* --- Import View : cartes démo & template avec survol CSS --- */

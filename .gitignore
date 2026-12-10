@@ -46,3 +46,6 @@ CHANGELOG.md
 ecosystem.config.cjs
 docs/
 tests/banc/
+
+# Archives de critique Impeccable (locales)
+.impeccable/

@@ -7,6 +7,30 @@ import { createMember } from '../models/data.js?v=2026.12.10';
 import { downloadFile } from '../utils/helpers.js?v=2026.12.10';
 import { getPb } from './pb-client.js?v=2026.12.10';
 
+// ── Version et état d'enregistrement des modèles ─────────────────────────────
+// La version (`data.version`, augmentée par le serveur à chaque écriture) part avec chaque enregistrement : si un
+// invité a enregistré sa fiche entre-temps (lien de partage), le serveur répond 409 au lieu d'écraser son travail.
+
+/** @type {Object<string, number>} slug → version du modèle telle qu'il a été chargé ou enregistré */
+const templateVersions = {};
+
+/** @type {Set<Function>} */
+const saveStatusListeners = new Set();
+
+/**
+ * Subscribe to save status changes ({ status: 'saving'|'saved'|'error'|'conflict', templateId, at }).
+ * @param {Function} listener
+ * @returns {Function} unsubscribe
+ */
+export function onTemplateSaveStatus(listener) {
+    saveStatusListeners.add(listener);
+    return () => saveStatusListeners.delete(listener);
+}
+
+function emitSaveStatus(status, templateId) {
+    for (const listener of saveStatusListeners) listener({ status, templateId, at: new Date() });
+}
+
 // ── API publique ──────────────────────────────────────────────────────────────
 
 /**
@@ -43,6 +67,7 @@ export async function loadCustomTemplate(id) {
             .collection('skills_templates')
             .getFirstListItem(`slug="${id}"`, { requestKey: null });
         const raw = tpl.data || {};
+        templateVersions[id] = Number(raw.version) || 0;
         const members = (raw.members || []).map(m =>
             createMember({
                 name:       m.name,
@@ -90,20 +115,34 @@ export async function saveCustomTemplate(template) {
  * Fonctionne pour tous les templates, y compris les builtIn.
  * @param {string} id - Slug du template
  * @param {Object} data - { members, categories }
- * @returns {Promise<boolean>} Succès
+ * @returns {Promise<boolean>} Succès (false aussi en cas de conflit : voir onTemplateSaveStatus)
  */
 export async function updateCustomTemplate(id, data) {
+    emitSaveStatus('saving', id);
     try {
         const categoryOrder = Object.keys(data.categories || {});
         const payload = { members: data.members, categories: data.categories, categoryOrder };
         if (data.objectives !== undefined) payload.objectives = data.objectives;
+        if (Number.isInteger(templateVersions[id])) payload.ifVersion = templateVersions[id];
         const res = await fetch(`/api/templates/${encodeURIComponent(id)}`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload),
         });
-        return res.ok;
+        const body = await res.json().catch(() => ({}));
+        if (res.status === 409) {
+            emitSaveStatus('conflict', id);
+            return false;
+        }
+        if (!res.ok) {
+            emitSaveStatus('error', id);
+            return false;
+        }
+        if (Number.isInteger(body.version)) templateVersions[id] = body.version;
+        emitSaveStatus('saved', id);
+        return true;
     } catch {
+        emitSaveStatus('error', id);
         return false;
     }
 }
@@ -140,18 +179,19 @@ export function exportTemplateAsFile(template) {
  * Importe un template depuis une chaîne JSON.
  */
 export async function importTemplateFromFile(jsonString) {
+    let data;
     try {
-        const data = JSON.parse(jsonString);
-        if (!data.members || !Array.isArray(data.members)) {
-            throw new Error('Format invalide : tableau members manquant');
-        }
-        return await saveCustomTemplate({ title: data.title || 'Template importé',
-            description: data.description || '', members: data.members,
-            categories: data.categories || {} });
-    } catch (err) {
-        console.error('[Templates] Import échoué :', err);
-        return null;
+        data = JSON.parse(jsonString);
+    } catch {
+        return { success: false, error: 'Ce fichier n’est pas du JSON lisible (fichier tronqué ou d’un autre format).' };
     }
+    if (!Array.isArray(data?.members)) {
+        return { success: false, error: 'Ce fichier JSON ne contient pas de liste « members » : ce n’est pas un modèle Skills Matrix.' };
+    }
+    const saved = await saveCustomTemplate({ title: data.title || 'Modèle importé',
+        description: data.description || '', members: data.members,
+        categories: data.categories || {} });
+    return saved?.success ? saved : { success: false, error: 'Le modèle n’a pas pu être enregistré (base indisponible ou nom déjà pris).' };
 }
 
 /**

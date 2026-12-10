@@ -9,6 +9,7 @@ import { parseImportData, validateImport, generateTemplate } from '../services/i
 import { buildCategories, getAllSkillNames } from '../models/data.js?v=2026.12.10';
 import { toastSuccess, toastWarning } from '../components/toast.js?v=2026.12.10';
 import { confirm, promptCreateTemplate } from '../components/modal.js?v=2026.12.10';
+import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10';
 import { downloadFile, escapeHtml, SKILL_LEVELS, APPETENCE_LEVELS } from '../utils/helpers.js?v=2026.12.10';
 import { getDemoScenarios } from '../services/demos.js?v=2026.12.10';
 import { getCustomTemplates, loadCustomTemplate, deleteCustomTemplate, saveCustomTemplate, exportTemplateAsFile, importTemplateFromFile } from '../services/templates.js?v=2026.12.10';
@@ -245,13 +246,11 @@ async function refreshTemplates(container) {
 
   let html = '';
   if (!fromServer && templates.length > 0) {
-    html += `<div style="display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); margin-bottom: var(--space-3); background: var(--color-warning-50, rgba(234,179,8,.1)); border: 1px solid var(--color-warning-200, rgba(234,179,8,.3)); border-radius: var(--radius-md); font-size: var(--font-size-xs); color: var(--color-text-secondary);">
-      <span>⚠</span> PocketBase non disponible - affichage depuis le stockage local. Lancez <code style="background: var(--color-bg-tertiary); padding: 1px 4px; border-radius: 3px;">npm run pm2</code> pour la persistance PocketBase.
-    </div>`;
+    html += `<p class="import-db-notice" role="status">Base de données indisponible : les modèles affichés sont ceux gardés dans ce navigateur.</p>`;
   }
   if (!fromServer && templates.length === 0) {
     html += renderCustomTemplatesHTML([]);
-    html += `<p style="font-size: var(--font-size-xs); color: var(--color-text-tertiary); margin-top: var(--space-2);">Lancez <code style="background: var(--color-bg-tertiary); padding: 1px 4px; border-radius: 3px;">npm run pm2</code> pour charger les équipes depuis PocketBase.</p>`;
+    html += `<p class="import-db-notice" role="status">Base de données indisponible : les modèles d’équipe enregistrés en base ne peuvent pas être chargés.</p>`;
   } else {
     html += renderCustomTemplatesHTML(templates);
   }
@@ -274,9 +273,10 @@ function bindTemplateButtons(container, templates) {
 
       const state = getState();
       if (state.members.length > 0) {
-        const confirmed = await confirm(
-          'Charger le template',
-          'Cela remplacera toutes les données actuelles. Continuer ?'
+        const confirmed = await confirmReplace(
+          'Charger le modèle d’équipe',
+          'Les données actuelles seront remplacées par celles du modèle.',
+          `Remplacer ${currentMembersLabel()}`
         );
         if (!confirmed) return;
       }
@@ -309,7 +309,7 @@ function bindTemplateButtons(container, templates) {
     btn.addEventListener('click', async (e) => {
       e.stopPropagation();
       const tplId = btn.dataset.templateDelete;
-      const confirmed = await confirm('Supprimer le template', 'Cette action est irréversible. Continuer ?');
+      const confirmed = await confirm('Supprimer le modèle d’équipe', 'Le modèle sera supprimé de la base. Les liens de partage qui y mènent ne marcheront plus.', 'Supprimer le modèle');
       if (!confirmed) return;
       const delResult = await deleteCustomTemplate(tplId);
       if (delResult.success) {
@@ -361,9 +361,10 @@ function bindImportEvents(container) {
 
       const state = getState();
       if (state.members.length > 0) {
-        const confirmed = await confirm(
+        const confirmed = await confirmReplace(
           'Charger la démo',
-          `Cela remplacera toutes les données actuelles par le scénario « ${scenario.title} ». Continuer ?`
+          `Les données actuelles seront remplacées par le scénario « ${scenario.title} ».`,
+          `Remplacer ${currentMembersLabel()}`
         );
         if (!confirmed) return;
       }
@@ -405,13 +406,13 @@ function bindImportEvents(container) {
       categories: state.categories || {},
     });
     if (!result || !result.success) {
-      toastWarning('Erreur lors de la création du template.');
+      toastWarning('Le modèle n’a pas pu être enregistré. Un modèle porte peut-être déjà ce nom : essayez-en un autre.');
       return;
     }
     if (result.fromServer) {
       toastSuccess(`Équipe « ${formData.title} » créée dans PocketBase.`);
     } else {
-      toastWarning(`PocketBase non disponible - équipe « ${formData.title} » sauvegardée en local. Lancez npm run pm2 pour la persistance PocketBase.`);
+      toastWarning(`Base de données indisponible : le modèle « ${formData.title} » est gardé dans ce navigateur seulement.`);
     }
     refreshTemplates(container);
   });
@@ -428,13 +429,13 @@ function bindImportEvents(container) {
       const result = await importTemplateFromFile(reader.result);
       if (result && result.success) {
         if (result.fromServer) {
-          toastSuccess('Template importé (fichier JSON).');
+          toastSuccess('Modèle importé depuis le fichier JSON.');
         } else {
-          toastWarning('PocketBase non disponible - template importé en local (localStorage).');
+          toastWarning('Base de données indisponible : modèle importé dans ce navigateur seulement.');
         }
         refreshTemplates(container);
       } else {
-        toastWarning('Erreur : fichier JSON invalide.');
+        toastWarning(result?.error || 'Le modèle n’a pas pu être importé.');
       }
     };
     reader.readAsText(file);
@@ -470,9 +471,10 @@ function bindImportEvents(container) {
 
   replaceBtn?.addEventListener('click', async () => {
     if (!lastParseResult?.members.length) return;
-    const confirmed = await confirm(
+    const confirmed = await confirmReplace(
       'Remplacer les données',
-      'Cette action remplacera toutes les données existantes. Continuer ?'
+      `Les données actuelles seront remplacées par les ${lastParseResult.members.length} membres collés.`,
+      `Remplacer ${currentMembersLabel()}`
     );
     if (!confirmed) return;
 

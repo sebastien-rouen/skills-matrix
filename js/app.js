@@ -82,9 +82,26 @@ async function initEquipeMode() {
   const code = getEquipeCodeFromURL();
   if (!code) return false;
 
-  const ok = await initFromPocketBase(code);
+  let ok;
+  try {
+    ok = await initFromPocketBase(code);
+  } catch (err) {
+    console.error('[Équipe] Chargement impossible :', err);
+    showFullPageError({
+      emoji: '⚠️',
+      title: 'L\u2019équipe n\u2019a pas pu être chargée',
+      desc: `La base de données n'a pas répondu correctement pour l'équipe « ${code} ».`,
+      hintTitle: 'Que faire ?',
+      hint: 'Réessayez dans un instant. Si le problème continue, ouvrez la matrice sans équipe : vos données locales restent disponibles.',
+      actions: [
+        { label: 'Réessayer', primary: true, onClick: () => window.location.reload() },
+        { label: 'Ouvrir sans équipe', href: window.location.pathname },
+      ],
+    });
+    return 'error';
+  }
   if (!ok) {
-    toastError(`Équipe "${code}" introuvable. Vérifiez le lien ou créez l'équipe.`);
+    toastError(`Équipe « ${code} » introuvable. Vérifiez le lien.`);
     return false;
   }
 
@@ -142,26 +159,51 @@ async function initShareMode() {
  */
 function showShareLinkError() {
   sessionStorage.setItem('shareError', '1');
-  document.body.innerHTML = `
-    <div class="share-error" role="main">
-      <div class="share-error__card">
-        <div class="share-error__emoji" aria-hidden="true">🔒</div>
-        <h1 class="share-error__title">Lien invalide ou révoqué</h1>
-        <p class="share-error__desc">
-          Ce lien de partage n'existe plus ou a été désactivé par le facilitateur.
-        </p>
-        <div class="share-error__hint">
-          <span class="share-error__hint-icon" aria-hidden="true">💬</span>
-          <div class="share-error__hint-text">
-            <strong>Que faire ?</strong>
-            Demandez un nouveau lien à votre facilitateur. Il peut en générer un depuis
-            le panneau de partage de la Skills Matrix.
-          </div>
-        </div>
-        <p class="share-error__footer">Skills Matrix · BastaVerse</p>
-      </div>
-    </div>
-  `;
+  showFullPageError({
+    emoji: '🔒',
+    title: 'Lien invalide ou révoqué',
+    desc: 'Ce lien de partage n\u2019existe plus ou a été désactivé par la personne qui anime la matrice.',
+    hintTitle: 'Que faire ?',
+    hint: 'Demandez-lui un nouveau lien : elle peut en créer un depuis le panneau de partage.',
+  });
+}
+
+/**
+ * Replace the whole interface with a full-page message (DOM built with textContent).
+ * @param {{ emoji: string, title: string, desc: string, hintTitle: string, hint: string,
+ *   actions?: Array<{ label: string, primary?: boolean, href?: string, onClick?: Function }> }} page
+ */
+function showFullPageError({ emoji, title, desc, hintTitle, hint, actions = [] }) {
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  };
+  const main = el('main', 'share-error');
+  const card = el('div', 'share-error__card');
+  const icon = el('div', 'share-error__emoji', emoji);
+  icon.setAttribute('aria-hidden', 'true');
+  const hintBox = el('div', 'share-error__hint');
+  const hintText = el('div', 'share-error__hint-text');
+  hintText.append(el('strong', '', hintTitle), document.createTextNode(` ${hint}`));
+  hintBox.append(hintText);
+  card.append(icon, el('h1', 'share-error__title', title), el('p', 'share-error__desc', desc), hintBox);
+
+  if (actions.length) {
+    const row = el('div', 'share-error__actions');
+    for (const action of actions) {
+      const cls = `btn ${action.primary ? 'btn--primary' : 'btn--secondary'}`;
+      const node = action.href ? el('a', cls, action.label) : el('button', cls, action.label);
+      if (action.href) node.href = action.href;
+      else { node.type = 'button'; node.addEventListener('click', action.onClick); }
+      row.append(node);
+    }
+    card.append(row);
+  }
+  card.append(el('p', 'share-error__footer', 'Skills Matrix'));
+  main.append(card);
+  document.body.replaceChildren(main);
 }
 
 /**
@@ -187,6 +229,7 @@ async function init() {
 
   // Détecter le mode équipe PocketBase (?equipe=CODE) - priorité sur le mode partage
   const equipeMode = await initEquipeMode();
+  if (equipeMode === 'error') return; // page d'erreur affichée à la place de l'interface
 
   // Détecter le mode partage (?share=TOKEN) - ignoré si mode équipe actif
   const shareMode = !equipeMode && await initShareMode();

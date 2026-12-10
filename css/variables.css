@@ -44,7 +44,11 @@
   /* --- Semantic Colors --- */
   --color-success: #10B981;
   --color-warning: #F59E0B;
+  --color-warning-bg: #FFFBEB;
+  --color-warning-border: #FDE68A;
+  --color-warning-text: #92400E; /* 7:1 sur --color-warning-bg */
   --color-danger: #EF4444;
+  --color-danger-text: #B91C1C; /* texte d'erreur sur fond clair : 6,5:1 */
   --color-info: #3B82F6;
 
   /* --- Surface Colors --- */

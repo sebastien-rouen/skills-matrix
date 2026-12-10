@@ -22,6 +22,9 @@ export function initToasts() {
 
   container = document.createElement('div');
   container.className = 'toast-container';
+  // Région annoncée par les lecteurs d'écran (les erreurs passent en role="alert", voir showToast)
+  container.setAttribute('role', 'status');
+  container.setAttribute('aria-live', 'polite');
   document.body.appendChild(container);
 }
 
@@ -36,11 +39,21 @@ export function showToast(message, type = 'info', duration = 3500) {
 
   const toast = document.createElement('div');
   toast.className = `toast toast--${type}`;
-  toast.innerHTML = `
-    <span class="toast__icon">${TOAST_ICONS[type] || 'ℹ'}</span>
-    <span class="toast__message">${message}</span>
-    <button class="toast__close">&times;</button>
-  `;
+  if (type === 'error') toast.setAttribute('role', 'alert');
+  // textContent : les messages citent des noms saisis (membres, compétences, modèles)
+  const icon = document.createElement('span');
+  icon.className = 'toast__icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = TOAST_ICONS[type] || 'ℹ';
+  const text = document.createElement('span');
+  text.className = 'toast__message';
+  text.textContent = message;
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'toast__close';
+  close.setAttribute('aria-label', 'Fermer la notification');
+  close.textContent = '×';
+  toast.append(icon, text, close);
 
   container.appendChild(toast);
 

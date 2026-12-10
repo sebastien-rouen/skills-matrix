@@ -273,7 +273,7 @@ export function renderMatrixView(container) {
         <div class="kbd-help-panel__section">
           <h4>Saisie rapide (cellule sélectionnée)</h4>
           <div class="kbd-help-row"><span class="kbd-help-keys"><kbd>0</kbd> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></span><span>Définir le niveau</span></div>
-          <div class="kbd-help-row"><span class="kbd-help-keys"><kbd>⇧0</kbd> <kbd>⇧1</kbd> <kbd>⇧2</kbd> <kbd>⇧3</kbd></span><span>Définir l'appétence → avance auto</span></div>
+          <div class="kbd-help-row"><span class="kbd-help-keys"><kbd>Alt</kbd> + <kbd>0</kbd> à <kbd>3</kbd></span><span>Définir l'appétence → avance auto</span></div>
         </div>
         <div class="kbd-help-panel__section">
           <h4>Filtres et vue</h4>
@@ -1574,12 +1574,15 @@ function setupKeyboardNavigation(container) {
       return;
     }
 
-    // Saisie rapide : 0-4 = niveau, Shift+0-3 = appétence
-    if (focused && !e.ctrlKey && !e.altKey && !e.metaKey) {
-      const digit = parseInt(e.key, 10);
+    // Saisie rapide : touche 0-4 = niveau, Alt + 0-3 = appétence.
+    // e.code (touche physique) et non e.key : sur un clavier AZERTY, les chiffres demandent Maj et e.key donne
+    // « & é " ' ( » ; l'ancienne règle « Maj = appétence » réglait l'appétence au lieu du niveau (critique F3).
+    if (focused && !e.ctrlKey && !e.metaKey) {
+      const match = /^(?:Digit|Numpad)([0-9])$/.exec(e.code);
+      const digit = match ? parseInt(match[1], 10) : NaN;
       if (!isNaN(digit)) {
-        if (e.shiftKey && digit >= 0 && digit <= 3) {
-          // Appétence via Shift+0..3
+        if (e.altKey && digit >= 0 && digit <= 3) {
+          // Appétence via Alt+0..3
           e.preventDefault();
           const memberId = focused.dataset.memberId;
           const skillName = focused.dataset.skill;
@@ -1589,7 +1592,7 @@ function setupKeyboardNavigation(container) {
           _pendingFocusCell = getNextCellCoords(focused, cells, container);
           updateSkill(memberId, skillName, { level, appetence: digit, comment });
           return;
-        } else if (!e.shiftKey && digit >= 0 && digit <= 4) {
+        } else if (!e.altKey && digit >= 0 && digit <= 4) {
           // Niveau via 0..4
           e.preventDefault();
           const memberId = focused.dataset.memberId;

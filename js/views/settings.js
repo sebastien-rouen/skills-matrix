@@ -17,6 +17,7 @@ import { toastSuccess, toastError, toastWarning, toastInfo } from '../components
 import { updateCustomTemplate } from '../services/templates.js?v=2026.12.10';
 import { saveSharedCategories } from '../services/share.js?v=2026.12.10';
 import { confirm, showModal, closeModal } from '../components/modal.js?v=2026.12.10';
+import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10';
 import { downloadFile, escapeHtml, debounce, generateId } from '../utils/helpers.js?v=2026.12.10';
 
 // ============================================================
@@ -1397,34 +1398,37 @@ function bindSettingsEvents(container) {
       const text = await file.text();
       const data = parseJSON(text);
       if (!data) {
-        toastError('Fichier JSON invalide.');
+        toastError('Ce fichier n’est pas une sauvegarde Skills Matrix : il doit contenir une liste « members ».');
         return;
       }
-      const confirmed = await confirm(
-        'Importer JSON',
-        `Importer ${data.members.length} membre(s) ? Cela remplacera les donnees existantes.`
+      const n = data.members.length;
+      const confirmed = await confirmReplace(
+        'Importer une sauvegarde JSON',
+        `Les données actuelles seront remplacées par celles du fichier (${n} membre${n > 1 ? 's' : ''}).`,
+        `Remplacer ${currentMembersLabel()}`
       );
       if (!confirmed) return;
 
       const { setState } = await import('../state.js?v=2026.12.10');
       setState(data);
-      toastSuccess(`${data.members.length} membre(s) importe(s) depuis JSON.`);
+      toastSuccess(`Sauvegarde importée : ${n} membre${n > 1 ? 's' : ''}.`);
     } catch (err) {
-      toastError('Erreur lors de la lecture du fichier.');
+      toastError(`Le fichier n’a pas pu être lu (${err.message}).`);
     }
     e.target.value = '';
   });
 
   container.querySelector('#settings-reset-btn')?.addEventListener('click', async () => {
-    const confirmed = await confirm(
-      'Reinitialiser toutes les donnees',
-      'Cette action supprimera definitivement toutes les donnees. Irréversible.'
+    const confirmed = await confirmReplace(
+      'Effacer toutes les données',
+      'Membres, compétences, catégories, objectifs et réglages de ce navigateur seront effacés. Les modèles enregistrés en base ne sont pas touchés.',
+      'Tout effacer'
     );
     if (!confirmed) return;
 
     const { resetState } = await import('../state.js?v=2026.12.10');
     resetState();
-    toastWarning('Toutes les donnees ont ete reinitialisees.');
+    toastWarning('Toutes les données ont été effacées.');
   });
 }
 
