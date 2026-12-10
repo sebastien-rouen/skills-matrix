@@ -3,9 +3,9 @@
  * Source de vérité unique : PocketBase. Pas de fallback localStorage.
  */
 
-import { createMember } from '../models/data.js?v=2026.12.01.4';
-import { downloadFile } from '../utils/helpers.js?v=2026.12.01.4';
-import { getPb } from './pb-client.js?v=2026.12.01.4';
+import { createMember } from '../models/data.js?v=2026.12.10';
+import { downloadFile } from '../utils/helpers.js?v=2026.12.10';
+import { getPb } from './pb-client.js?v=2026.12.10';
 
 // ── API publique ──────────────────────────────────────────────────────────────
 

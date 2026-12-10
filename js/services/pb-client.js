@@ -4,8 +4,8 @@
  */
 
 // SDK servi en local, version figée (js/vendor/LICENCES.md) : plus de dépendance à unpkg.
-import PocketBase from '../vendor/pocketbase.es.js?v=0.29.0';
-import { PB_URL } from './pb-config.js?v=2026.12.01.4';
+import PocketBase from '../vendor/pocketbase.es.js?v=2026.12.10';
+import { PB_URL } from './pb-config.js?v=2026.12.10';
 
 /** @type {PocketBase|null} */
 let _pb = null;
