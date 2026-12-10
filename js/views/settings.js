@@ -7,7 +7,7 @@
 import { getState, updateState, updateCategories, updateSettings, updateMember, removeMember, replaceMembers, addMembers, removeSkill, renameGroup, removeGroup, isEquipeMode, isShareMode } from '../state.js?v=2026.12.01.4';
 import { getAllSkillNames, getCategorizedSkillNames, getAllGroups, getAllRoles, getAllAppetences, createMember, getSkillStats } from '../models/data.js?v=2026.12.01.4';
 import { exportJSON, parseJSON, exportMarkdown } from '../services/exporter.js?v=2026.12.01.4';
-import { exportXLSX } from '../services/exporter-xlsx.js?v=2026.12.01.4';
+import { exportXLSX, loadXlsxLibrary } from '../services/exporter-xlsx.js?v=2026.12.01.4';
 import {
   loadApiSources, addApiSource, removeApiSource,
   testConnection, convertApiDataToMembers, convertApiDataToSkills,
@@ -1377,8 +1377,9 @@ function bindSettingsEvents(container) {
     showExportPreview('Markdown', md, 'skills-matrix.md', 'text/markdown');
   });
 
-  container.querySelector('#export-xlsx-btn')?.addEventListener('click', () => {
+  container.querySelector('#export-xlsx-btn')?.addEventListener('click', async () => {
     try {
+      await loadXlsxLibrary();
       const state = getState();
       const threshold = state.settings?.criticalThreshold ?? 2;
       const blob = exportXLSX(state.members, state.categories || {}, threshold, state.objectives || {});

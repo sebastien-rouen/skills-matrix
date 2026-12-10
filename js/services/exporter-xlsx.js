@@ -150,6 +150,27 @@ function dr(colIdx, startExcel, endExcel) {
 // Export XLSX
 // ═══════════════════════════════════════════════
 
+/** @type {Promise<void>|null} Chargement unique de la bibliothèque (425 Ko), au premier export seulement */
+let xlsxLoading = null;
+
+/**
+ * Load xlsx-js-style from js/vendor/ on first use (it is not needed to display the app).
+ * @returns {Promise<void>}
+ */
+export function loadXlsxLibrary() {
+  if (typeof XLSX !== 'undefined') return Promise.resolve();
+  if (!xlsxLoading) {
+    xlsxLoading = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = new URL('../vendor/xlsx.bundle.js?v=1.2.0', import.meta.url).href;
+      script.onload = () => resolve();
+      script.onerror = () => { xlsxLoading = null; reject(new Error('Bibliothèque Excel introuvable (js/vendor/xlsx.bundle.js).')); };
+      document.head.append(script);
+    });
+  }
+  return xlsxLoading;
+}
+
 /**
  * Génère un fichier Excel riche avec couleurs, formules, légendes et totaux.
  * 5 onglets : Matrice, Appétences, Analyse, Formations, Objectifs.

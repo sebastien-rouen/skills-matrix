@@ -3,7 +3,8 @@
  * Importer getPb() partout où PocketBase est nécessaire.
  */
 
-import PocketBase from 'https://unpkg.com/pocketbase/dist/pocketbase.es.mjs';
+// SDK servi en local, version figée (js/vendor/LICENCES.md) : plus de dépendance à unpkg.
+import PocketBase from '../vendor/pocketbase.es.js?v=0.29.0';
 import { PB_URL } from './pb-config.js?v=2026.12.01.4';
 
 /** @type {PocketBase|null} */

@@ -523,7 +523,7 @@ function drawRadarChart(selectedMembers, allMembers, skills, showAvg, criticalSe
   }
 
   if (typeof Chart === 'undefined') {
-    canvas.parentElement.innerHTML = '<p style="padding: var(--space-8); text-align: center; color: var(--color-text-secondary);">Chart.js non chargé. Vérifiez votre connexion internet.</p>';
+    canvas.parentElement.innerHTML = '<p style="padding: var(--space-8); text-align: center; color: var(--color-text-secondary);">Chart.js introuvable (js/vendor/chart.umd.js).</p>';
     return;
   }
 

@@ -6,16 +6,10 @@
   <title>Skills Matrix - Matrice de compétences</title>
   <meta name="description" content="Matrice de compétences interactive pour visualiser et gérer les skills d'une équipe." />
 
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Chart.js (for Radar charts) -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-
-  <!-- xlsx-js-style (SheetJS fork with cell style support) -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+  <!-- Tout est servi en local (js/vendor/, css/fonts/) : aucun CDN, l'appli marche hors ligne.
+       Chart.js (radar) se charge ici ; xlsx-js-style seulement au premier export Excel. -->
+  <link rel="preload" href="css/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <script src="js/vendor/chart.umd.js?v=4.4.7" defer></script>
 
   <!-- Application Styles -->
   <link rel="stylesheet" href="css/variables.css?v=2026.12.01.4" />
