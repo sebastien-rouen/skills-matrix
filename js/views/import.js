@@ -3,18 +3,18 @@
  * Provides a textarea, preview, and import actions.
  */
 
-import { getState, addMembers, replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.6';
-import { navigateTo } from '../components/sidebar.js?v=2026.12.10.6';
-import { parseImportData, validateImport, generateTemplate } from '../services/importer.js?v=2026.12.10.6';
-import { buildCategories, getAllSkillNames } from '../models/data.js?v=2026.12.10.6';
-import { toastSuccess, toastWarning } from '../components/toast.js?v=2026.12.10.6';
-import { confirm, promptCreateTemplate } from '../components/modal.js?v=2026.12.10.6';
-import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.6';
-import { downloadFile, escapeHtml, SKILL_LEVELS, APPETENCE_LEVELS } from '../utils/helpers.js?v=2026.12.10.6';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.6';
-import { exportSectionHtml, sourcesSectionHtml, wireDataTransferSections } from './data-transfer.js?v=2026.12.10.6';
-import { ICONS } from '../components/icons.js?v=2026.12.10.6';
-import { getCustomTemplates, loadCustomTemplate, deleteCustomTemplate, saveCustomTemplate, exportTemplateAsFile, importTemplateFromFile } from '../services/templates.js?v=2026.12.10.6';
+import { getState, addMembers, replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.7';
+import { navigateTo } from '../components/sidebar.js?v=2026.12.10.7';
+import { parseImportData, validateImport, generateTemplate } from '../services/importer.js?v=2026.12.10.7';
+import { buildCategories, getAllSkillNames } from '../models/data.js?v=2026.12.10.7';
+import { toastSuccess, toastWarning } from '../components/toast.js?v=2026.12.10.7';
+import { confirm, promptCreateTemplate } from '../components/modal.js?v=2026.12.10.7';
+import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.7';
+import { downloadFile, escapeHtml, SKILL_LEVELS, APPETENCE_LEVELS } from '../utils/helpers.js?v=2026.12.10.7';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.7';
+import { exportSectionHtml, sourcesSectionHtml, wireDataTransferSections } from './data-transfer.js?v=2026.12.10.7';
+import { ICONS } from '../components/icons.js?v=2026.12.10.7';
+import { getCustomTemplates, loadCustomTemplate, deleteCustomTemplate, saveCustomTemplate, exportTemplateAsFile, importTemplateFromFile } from '../services/templates.js?v=2026.12.10.7';
 
 
 /** @type {Object|null} Last parse result for preview */
@@ -57,7 +57,7 @@ export function renderImportView(container) {
 Nom;Rôle;Centres d’intérêt;Groupes;JavaScript;React;Python
 Jean Dupont;Développeur;IA, Cloud;Mission X, Tribu Data;4/3;3/2;1/1
 Marie Martin;Tech Lead;Architecture, DevOps;Mission Y;3/2;4/3;2/0"
-        rows="12"
+        rows="7"
       ></textarea>
       <div style="display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-3);">
         <span id="import-status" style="font-size: var(--font-size-sm); color: var(--color-text-secondary);"></span>
@@ -182,7 +182,7 @@ Marie Martin;Tech Lead;Architecture, DevOps;Mission Y;3/2;4/3;2/0"
     <!-- Demo Scenarios -->
     <div class="card" style="margin-bottom: var(--space-6);">
       <div class="card__header">
-        <h3 class="card__title"><button type="button" class="section-toggle" id="toggle-demos-btn" aria-expanded="false" aria-controls="demo-scenarios">🎮 Démos<span class="section-toggle__chevron" aria-hidden="true"></span></button></h3>
+        <h3 class="card__title"><button type="button" class="section-toggle" id="toggle-demos-btn" aria-expanded="false" aria-controls="demo-scenarios">Démos<span class="section-toggle__chevron" aria-hidden="true"></span></button></h3>
       </div>
       <div id="demo-scenarios" hidden>
         <p style="margin-bottom: var(--space-4); font-size: var(--font-size-xs); color: var(--color-text-secondary);">

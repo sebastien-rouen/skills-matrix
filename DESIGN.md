@@ -20,10 +20,10 @@ colors:
   texte-second: "#4F5D55"
   texte-tiers: "#5F6D65"
   niveau-aucun: "#F1F4F2"
-  niveau-debutant: "#DCEEE2"
-  niveau-intermediaire: "#8CC5A2"
-  niveau-confirme: "#1F7049"
-  niveau-expert: "#0E3523"
+  niveau-debutant: "#E6F5B5"
+  niveau-intermediaire: "#7DD3A8"
+  niveau-confirme: "#157A7D"
+  niveau-expert: "#2C3E8F"
   alerte: "#B91C1C"
   alerte-fond: "#FEF2F2"
   attention-texte: "#8A4A06"
@@ -106,7 +106,7 @@ components:
 Une équipe progresse comme on marche sur un sentier : on sait où l'on est, où l'on va, et qui connaît le chemin.
 L'interface reprend le langage des sentiers balisés : un menu vert sapin, des titres en capitales condensées comme
 sur les poteaux des carrefours, et un seul jaune, celui de la balise peinte sur les troncs, pour l'action à faire et
-le repère actif. Les niveaux de compétence montent du lichen pâle au sapin profond.
+le repère actif. Les niveaux de compétence descendent « du lichen à la nuit » : lime pâle, menthe, bleu-vert lac, bleu nuit.
 
 Le site reste un outil de travail (mode « Operate ») : menu, tableaux, boutons, aucune illustration décorative. Le
 caractère se joue dans des détails précis : la marque à deux traits, les en-têtes de la matrice, les actions
@@ -116,7 +116,7 @@ cartes à ombre, emoji en guise d'icônes).
 **Caractéristiques clés :**
 
 - Fond blanc, structure en vert sapin, un seul accent jaune balise.
-- Niveaux : une seule teinte, la clarté code le niveau, le chiffre reste écrit dans chaque case.
+- Niveaux : plusieurs teintes, mais la clarté descend toujours avec le niveau ; le chiffre reste écrit dans chaque case.
 - Rouge et orange réservés aux alertes et à l'appétence ; jamais pour coder un niveau.
 - Angles nets (2 à 8 px), filets fins, aucune ombre sur ce qui est posé.
 - Capitales condensées (Barlow Condensed) pour les titres ; Inter pour tout ce qui se lit.
@@ -129,8 +129,9 @@ cartes à ombre, emoji en guise d'icônes).
   d'action, la sélection de texte, le projecteur de la démo. Toujours avec un texte sapin profond (9,6:1).
   **Jamais** de texte jaune sur fond blanc.
 - **Neutres gris-vert** (`#F6F8F7` → `#121A15`) : fonds, filets, textes secondaires.
-- **Rampe des niveaux** : Aucun `#F1F4F2`, Débutant `#DCEEE2`, Intermédiaire `#8CC5A2`, Confirmé `#1F7049`,
-  Expert `#0E3523`. Contraste chiffre / fond : 6,6 · 8,5 · 6,3 · 6,1 · 13,5. Mêmes valeurs dans `SKILL_LEVELS`
+- **Rampe des niveaux « du lichen à la nuit »** : Aucun `#F1F4F2`, Débutant `#E6F5B5` (lime pâle), Intermédiaire
+  `#7DD3A8` (menthe), Confirmé `#157A7D` (lac), Expert `#2C3E8F` (nuit). Clarté toujours décroissante (lisible en niveaux
+  de gris, à la manière de « viridis »). Contraste chiffre / fond : 6,6 · 7,8 · 7,0 · 5,1 · 9,6. Mêmes valeurs dans `SKILL_LEVELS`
   (`js/utils/helpers.js`) et l'export Excel (`js/services/exporter-xlsx.js`).
 - **Alertes** : rouge `#B91C1C` (texte) sur `#FEF2F2` ; ⚠ critique `#FCA5A5` sur les en-têtes sombres.
 - **Appétence** : orange brûlé `#C2410C` (personnes motivées, anneau d'appétence), fond `#FFEBD9`.

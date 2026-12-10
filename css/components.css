@@ -438,7 +438,7 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
-  padding: var(--space-6);
+  padding: var(--space-5);
   box-shadow: var(--shadow-sm);
   transition: box-shadow var(--transition-fast);
 }
@@ -1137,22 +1137,22 @@
 .onboarding {
   max-width: 780px;
   margin: 0 auto;
-  padding: var(--space-8) var(--space-6);
+  padding: var(--space-2) var(--space-6) var(--space-4);
 }
 
 /* --- Hero --- */
 .onboarding__hero {
   text-align: center;
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-6);
 }
 
 /* La balise peinte sur un tronc sapin : deux traits, blanc puis jaune */
 .onboarding__hero-icon {
   display: inline-grid;
   gap: 6px;
-  width: 72px;
-  margin-bottom: var(--space-4);
-  padding: 14px 12px;
+  width: 60px;
+  margin-bottom: var(--space-3);
+  padding: 11px 10px;
   background: var(--color-primary-950);
   border-radius: var(--radius-lg);
 }
@@ -1217,7 +1217,7 @@
 
 .onboarding__demo-card {
   text-align: left;
-  padding: var(--space-4);
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-xl);
   border: 2px solid var(--color-border);
   background: var(--color-surface);
@@ -1239,10 +1239,16 @@
   margin-bottom: var(--space-2);
 }
 
+/* Deux lignes de description suffisent pour choisir : le reste se lit dans la démo */
 .onboarding__demo-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
   font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
-  line-height: var(--line-height-relaxed);
+  line-height: var(--line-height-normal);
 }
 
 .onboarding__demos-more {
@@ -1266,7 +1272,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  margin: var(--space-8) 0;
+  margin: var(--space-5) 0;
 }
 
 .onboarding__divider::before,
@@ -1570,7 +1576,7 @@
   padding: var(--space-2);
   background: var(--color-bg-tertiary);
   border-radius: var(--radius-xl);
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-5);
   flex-wrap: wrap;
   position: sticky;
   top: 0;
@@ -1656,9 +1662,10 @@
 }
 
 /* --- Settings Categories Grid (2 columns) --- */
+/* Autant de colonnes que l'écran en tient : trois au bureau large, une au téléphone */
 .settings-categories-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
   gap: var(--space-3);
 }
 
@@ -1717,29 +1724,11 @@
   justify-content: flex-start;
 }
 
-@media (max-width: 768px) {
-  .settings-categories-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* --- Settings Members Grid (3 columns) --- */
 .settings-members-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
   gap: var(--space-3);
-}
-
-@media (max-width: 1024px) {
-  .settings-members-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 768px) {
-  .settings-members-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 768px) {
@@ -1813,7 +1802,7 @@
 .settings-member-card__fields {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-1);
   padding-top: var(--space-2);
   border-top: 1px solid var(--color-border-light);
 }
@@ -1823,6 +1812,11 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1);
+}
+
+/* Champ vide : caché tant que la carte n'est pas en édition (son champ de saisie est alors affiché) */
+.settings-member-card__field--empty:has(.member-edit-input[style*='none']) {
+  display: none;
 }
 
 .settings-member-card__label {
@@ -2138,8 +2132,14 @@
 .settings-card__empty {
   font-size: var(--font-size-sm);
   color: var(--color-text-tertiary);
-  text-align: center;
-  padding: var(--space-5);
+  padding: var(--space-2) 0;
+}
+
+/* « Affectation en masse » et « Importer via coller » côte à côte tant qu'ils sont fermés */
+.group-bulk-details:not([open]),
+.group-import-details:not([open]) {
+  display: inline-block;
+  margin-right: var(--space-2);
 }
 
 /* --- Groups management --- */
@@ -2452,18 +2452,25 @@
   }
 }
 
+/* Format d'export : pastille à gauche, nom et description à droite (moitié moins haut qu'en colonne) */
 .export-format-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: var(--space-3);
+  row-gap: 2px;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-3);
+  padding: var(--space-3);
   background: var(--color-bg-secondary);
   border: 1px solid var(--color-border-light);
   border-radius: var(--radius-lg);
   cursor: pointer;
   transition: all var(--transition-fast);
-  text-align: center;
+  text-align: left;
+}
+
+.export-format-card > .export-format-card__icon {
+  grid-row: 1 / span 2;
 }
 
 .export-format-card:hover {
@@ -2895,4 +2902,80 @@
 .autocomplete-dropdown__item--active {
   color: var(--color-primary-400);
   font-weight: var(--font-weight-medium);
+}
+
+/* --- Densité au téléphone : cartes et en-têtes de carte plus serrés --- */
+@media (max-width: 768px) {
+  .card {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .card__header {
+    margin-bottom: var(--space-3);
+  }
+}
+
+/* --- Accueil au téléphone : moins de vide autour du titre et des démos --- */
+@media (max-width: 768px) {
+  .onboarding {
+    padding: 0;
+  }
+
+  .onboarding__hero {
+    margin-bottom: var(--space-4);
+  }
+
+  .onboarding__hero-icon {
+    width: 48px;
+    gap: 4px;
+    padding: 9px 8px;
+    margin-bottom: var(--space-2);
+  }
+
+  .onboarding__hero-icon span {
+    height: 9px;
+  }
+
+  .onboarding__hero-title {
+    font-size: 1.75rem;
+  }
+
+  .onboarding__hero-subtitle {
+    font-size: var(--font-size-sm);
+  }
+
+  .onboarding__section-header {
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: var(--space-2);
+  }
+}
+
+/* Carte repliée : réduite à son titre, sans la hauteur d'une carte vide */
+.card:has(> .card__header .section-toggle[aria-expanded='false']) {
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+
+/* --- Téléphone : le sommaire des sections tient sur une ligne qui défile, les cartes membres perdent une ligne --- */
+@media (max-width: 768px) {
+  .settings-summary {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-bottom: var(--space-4);
+    padding: var(--space-1);
+    scrollbar-width: none;
+  }
+
+  .settings-summary__link {
+    flex-shrink: 0;
+  }
+
+  .settings-member-card__header {
+    margin-bottom: var(--space-1);
+  }
+
+  .settings-member-card__fields {
+    padding-top: var(--space-1);
+  }
 }

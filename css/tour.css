@@ -277,7 +277,7 @@ html.tour-playing {
 
 /* --- Points d'entrée : accueil et barre latérale --- */
 .onboarding__tour-btn {
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
   min-height: 44px;
   padding: var(--space-2) var(--space-5);
   font-size: var(--font-size-base);

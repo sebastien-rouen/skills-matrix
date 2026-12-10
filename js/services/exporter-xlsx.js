@@ -3,8 +3,8 @@
  * Requires xlsx-js-style (drop-in SheetJS with cell style support).
  */
 
-import { getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.6';
-import { getOrderedSkills, computeTrainingPrioritiesForExport } from './exporter.js?v=2026.12.10.6';
+import { getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.7';
+import { getOrderedSkills, computeTrainingPrioritiesForExport } from './exporter.js?v=2026.12.10.7';
 
 // ═══════════════════════════════════════════════
 // Palette & styles
@@ -12,10 +12,10 @@ import { getOrderedSkills, computeTrainingPrioritiesForExport } from './exporter
 
 const LVL = [
   { bg: 'F1F4F2', fg: '4B5A51', name: 'Aucun' },
-  { bg: 'DCEEE2', fg: '134A31', name: 'Débutant' },
-  { bg: '8CC5A2', fg: '0F3B28', name: 'Intermédiaire' },
-  { bg: '1F7049', fg: 'FFFFFF', name: 'Confirmé' },
-  { bg: '0E3523', fg: 'FFFFFF', name: 'Expert' },
+  { bg: 'E6F5B5', fg: '38500E', name: 'Débutant' },
+  { bg: '7DD3A8', fg: '0B3B27', name: 'Intermédiaire' },
+  { bg: '157A7D', fg: 'FFFFFF', name: 'Confirmé' },
+  { bg: '2C3E8F', fg: 'FFFFFF', name: 'Expert' },
 ];
 
 const APT = [
@@ -162,7 +162,7 @@ export function loadXlsxLibrary() {
   if (!xlsxLoading) {
     xlsxLoading = new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = new URL('../vendor/xlsx.bundle.js?v=2026.12.10.6', import.meta.url).href;
+      script.src = new URL('../vendor/xlsx.bundle.js?v=2026.12.10.7', import.meta.url).href;
       script.onload = () => resolve();
       script.onerror = () => { xlsxLoading = null; reject(new Error('Bibliothèque Excel introuvable (js/vendor/xlsx.bundle.js).')); };
       document.head.append(script);

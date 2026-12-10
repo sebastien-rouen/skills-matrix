@@ -4,15 +4,15 @@
  * and critical skill indicators.
  */
 
-import { getState } from '../state.js?v=2026.12.10.6';
-import { ICONS } from '../components/icons.js?v=2026.12.10.6';
-import { getCategorizedSkillNames, isSkillCritical, getSkillStats, getAllGroups } from '../models/data.js?v=2026.12.10.6';
-import { toastWarning, toastSuccess } from '../components/toast.js?v=2026.12.10.6';
+import { getState } from '../state.js?v=2026.12.10.7';
+import { ICONS } from '../components/icons.js?v=2026.12.10.7';
+import { getCategorizedSkillNames, isSkillCritical, getSkillStats, getAllGroups } from '../models/data.js?v=2026.12.10.7';
+import { toastWarning, toastSuccess } from '../components/toast.js?v=2026.12.10.7';
 import {
   getInitials, escapeHtml, getSkillLabel, getAppetenceIcon, average,
   SKILL_LEVELS, APPETENCE_LEVELS, MEMBER_COLORS,
-} from '../utils/helpers.js?v=2026.12.10.6';
-import { buildMatrixHash } from './matrix.js?v=2026.12.10.6';
+} from '../utils/helpers.js?v=2026.12.10.7';
+import { buildMatrixHash } from './matrix.js?v=2026.12.10.7';
 
 /** Max number of simultaneously selected members */
 const MAX_SELECTED = 5;
@@ -125,7 +125,7 @@ export function renderRadarView(container) {
     </div>
 
     <!-- Controls: category + group + toggles -->
-    <div class="radar-controls" style="margin-bottom: var(--space-3);">
+    <div class="radar-controls">
       ${catNames.length > 0 ? `
         <span class="radar-controls__label">Catégorie :</span>
         <select class="form-select" id="radar-category-filter" style="max-width: 220px;">
@@ -137,7 +137,7 @@ export function renderRadarView(container) {
       ` : ''}
 
       ${groups.length > 0 ? `
-        <span class="radar-controls__label" style="margin-left: var(--space-3);">Groupe :</span>
+        <span class="radar-controls__label">Groupe :</span>
         <select class="form-select" id="radar-group-filter" style="max-width: 180px;">
           <option value="">Tous</option>
           ${groups.map(g => `
@@ -266,7 +266,7 @@ function renderSingleProfile(member, radarSkills, criticalSet) {
         <div class="radar-profile-stat__label">Motivé</div>
       </div>
       <div class="radar-profile-stat">
-        <div class="radar-profile-stat__value" style="color: var(--color-primary-400);">${avgLevel}</div>
+        <div class="radar-profile-stat__value" style="color: var(--color-level-confirmed);">${avgLevel}</div>
         <div class="radar-profile-stat__label">Niveau moyen</div>
       </div>
       <div class="radar-profile-stat">
@@ -541,9 +541,15 @@ function drawRadarChart(selectedMembers, allMembers, skills, showAvg, criticalSe
       data: skills.map(s => member.skills[s]?.level ?? 0),
       backgroundColor: color.bg,
       borderColor: color.border,
-      borderWidth: 2,
-      pointBackgroundColor: color.point,
-      pointRadius: 4,
+      borderWidth: 2.5,
+      // Un seul profil : chaque point prend la couleur de son niveau ; à plusieurs, la couleur de la personne
+      pointBackgroundColor: selectedMembers.length === 1
+        ? skills.map(s => SKILL_LEVELS[member.skills[s]?.level ?? 0].color)
+        : color.point,
+      pointBorderColor: color.point,
+      pointBorderWidth: 1.5,
+      pointRadius: 5,
+      pointHoverRadius: 7,
     };
   });
 
@@ -555,11 +561,11 @@ function drawRadarChart(selectedMembers, allMembers, skills, showAvg, criticalSe
         const levels = allMembers.map(m => m.skills[s]?.level ?? 0);
         return average(levels);
       }),
-      backgroundColor: 'rgba(148, 163, 184, 0.08)',
-      borderColor: 'rgba(148, 163, 184, 0.6)',
+      backgroundColor: 'rgba(95, 109, 101, 0.06)',
+      borderColor: 'rgba(54, 67, 59, 0.7)',
       borderWidth: 2,
       borderDash: [6, 4],
-      pointBackgroundColor: '#94A3B8',
+      pointBackgroundColor: '#5F6D65',
       pointRadius: 3,
     });
   }
@@ -604,6 +610,7 @@ function drawRadarChart(selectedMembers, allMembers, skills, showAvg, criticalSe
   chartInstance = new Chart(ctx, {
     type: 'radar',
     data: { labels, datasets },
+    plugins: [levelBandsPlugin],
     options: {
       responsive: true,
       maintainAspectRatio: true,
@@ -614,16 +621,16 @@ function drawRadarChart(selectedMembers, allMembers, skills, showAvg, criticalSe
           ticks: {
             stepSize: 1,
             display: true,
-            font: { size: 10 },
-            color: '#94A3B8',
+            font: { size: 10, weight: '600' },
+            color: (c) => LEVEL_INK[c.index] || '#5F6D65',
             backdropColor: 'transparent',
             callback: (value) => ['', 'Déb.', 'Int.', 'Conf.', 'Exp.'][value] || '',
           },
           grid: {
-            color: 'rgba(203, 213, 225, 0.4)',
+            color: 'rgba(95, 109, 101, 0.22)',
           },
           angleLines: {
-            color: 'rgba(203, 213, 225, 0.3)',
+            color: 'rgba(95, 109, 101, 0.18)',
           },
           pointLabels: {
             font: { size: 11, weight: '500' },
@@ -649,6 +656,44 @@ function drawRadarChart(selectedMembers, allMembers, skills, showAvg, criticalSe
       },
     },
   });
+}
+
+/** Couleur des libellés d'anneau (Déb., Int., Conf., Exp.) : l'encre lisible de chaque niveau. */
+const LEVEL_INK = ['#5F6D65', '#38500E', '#0B6B45', '#157A7D', '#2C3E8F'];
+
+/**
+ * Greffon Chart.js : peint sous le tracé un anneau par niveau, aux couleurs de la rampe (très légères),
+ * pour lire d'un coup d'œil dans quelle bande tombe chaque compétence.
+ */
+const levelBandsPlugin = {
+  id: 'levelBands',
+  beforeDatasetsDraw(chart) {
+    const scale = chart.scales.r;
+    const n = chart.data.labels.length;
+    if (!scale || n < 3) return;
+    const { ctx } = chart;
+    ctx.save();
+    for (let level = 4; level >= 1; level--) {
+      const radius = scale.getDistanceFromCenterForValue(level);
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) {
+        const angle = scale.getIndexAngle(i) - Math.PI / 2;
+        const x = scale.xCenter + Math.cos(angle) * radius;
+        const y = scale.yCenter + Math.sin(angle) * radius;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = hexToRgba(SKILL_LEVELS[level].color, level >= 3 ? 0.1 : 0.32);
+      ctx.fill();
+    }
+    ctx.restore();
+  },
+};
+
+/** '#RRGGBB' → 'rgba(r, g, b, a)'. */
+function hexToRgba(hex, alpha) {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
 /**

@@ -36,7 +36,7 @@ export const TOUR_STEPS = [
     prepare: openMatrixTools,
     face: 'coach',
     say: 'Plus la case est foncée, plus c’est maîtrisé : de 0, aucun, à 4, expert.',
-    why: 'Une seule couleur en cinq clartés : lisible pour tout le monde, daltoniens compris, et personne n’est « en rouge » parce qu’il débute.',
+    why: 'Du vert tendre au bleu nuit, chaque niveau est plus foncé que le précédent : lisible pour tout le monde, daltoniens compris, et personne n’est « en rouge » parce qu’il débute.',
     how: 'Le chiffre reste écrit dans chaque case. Le ⚠ rouge, lui, est réservé aux alertes.',
   },
   {

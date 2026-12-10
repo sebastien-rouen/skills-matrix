@@ -7,13 +7,13 @@
  *   5. Détail : Répartition par catégorie (collapsible) + Plan individuel
  */
 
-import { getState, togglePinnedSkill, togglePinnedMember, isShareMode } from '../state.js?v=2026.12.10.6';
-import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.6';
-import { escapeHtml, average, getSkillLabel, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.6';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.6';
-import { ICONS } from '../components/icons.js?v=2026.12.10.6';
-import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.6';
-import { buildMatrixHash } from './matrix.js?v=2026.12.10.6';
+import { getState, togglePinnedSkill, togglePinnedMember, isShareMode } from '../state.js?v=2026.12.10.7';
+import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.7';
+import { escapeHtml, average, getSkillLabel, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.7';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.7';
+import { ICONS } from '../components/icons.js?v=2026.12.10.7';
+import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.7';
+import { buildMatrixHash } from './matrix.js?v=2026.12.10.7';
 
 // ── Memoization getSkillStats ────────────────────────────────────────────────
 let _statsCacheRef = null;
@@ -670,8 +670,27 @@ function renderKpiPopin(title, contentHtml) {
  * - Cards fusionnées formation/mentorat
  * - Alertes appétence
  */
-/** Nombre d'actions affichées d'emblée ; les suivantes se déplient (critique F24). */
+/** Nombre d'actions et de cartes d'appétence affichées d'emblée ; les suivantes se déplient (critique F24).
+ *  Au téléphone, trois : une carte prend toute la largeur. */
 const ACTIONS_SHOWN = 6;
+const shownCount = () => (window.matchMedia('(max-width: 768px)').matches ? 3 : ACTIONS_SHOWN);
+
+/**
+ * Une liste dont la suite se déplie (`<details>` natif) : le texte du bouton dit combien.
+ * @param {string[]} cards - Cartes déjà rendues
+ * @param {string} listClass - Classe de la grille
+ * @param {string} noun - « actions », « compétences »…
+ * @returns {string}
+ */
+function foldedList(cards, listClass, noun) {
+  const n = shownCount();
+  const rest = cards.slice(n);
+  return `<div class="${listClass}">${cards.slice(0, n).join('')}</div>
+    ${rest.length > 0 ? `<details class="action-list__more">
+      <summary class="action-list__more-toggle">Voir les ${rest.length} autres ${noun}</summary>
+      <div class="${listClass}">${rest.join('')}</div>
+    </details>` : ''}`;
+}
 
 function renderActionsSection(members, allSkills, threshold, objectives, categories) {
   const criticalSkills = allSkills.filter(s => isSkillCritical(members, s, threshold));
@@ -695,14 +714,7 @@ function renderActionsSection(members, allSkills, threshold, objectives, categor
         <div class="card__subtitle" style="padding: var(--space-3) var(--space-5) 0; font-size: var(--font-size-xs); color: var(--color-text-secondary);">
           Compétences à risque : formation et mentorat recommandés
         </div>
-        <div class="action-list">
-          ${actionItems.slice(0, ACTIONS_SHOWN).map(item => renderActionCard(item)).join('')}
-        </div>
-        ${actionItems.length > ACTIONS_SHOWN ? `
-          <details class="action-list__more">
-            <summary class="action-list__more-toggle">Voir les ${actionItems.length - ACTIONS_SHOWN} autres actions</summary>
-            <div class="action-list">${actionItems.slice(ACTIONS_SHOWN).map(item => renderActionCard(item)).join('')}</div>
-          </details>` : ''}
+        ${foldedList(actionItems.map(item => renderActionCard(item)), 'action-list', 'actions')}
       ` : `
         <p style="padding: var(--space-4); color: var(--color-text-secondary); text-align: center;">Aucune action prioritaire - couverture suffisante.</p>
       `}
@@ -811,7 +823,7 @@ function renderActionCard(item) {
           ` : ''}
         </div>
       ` : `
-        <div class="action-card__no-mentor">Aucun mentor interne - formation externe recommandée</div>
+        <div class="action-card__no-mentor">Personne pour transmettre : formation externe</div>
         ${item.learners.length > 0 ? `
           <div class="action-card__row">
             <span class="action-card__role-badge action-card__role-badge--learner">Motivé</span>
@@ -883,6 +895,11 @@ function renderObjectivesBlock(members, allSkills, entries, threshold) {
 /**
  * Alertes appétence (info level).
  */
+/** Recoupe une suite de cartes `<div class="alert-card…">` rendue d'un bloc, pour en replier la fin. */
+function splitCards(html) {
+  return html.split(/(?=<div class="alert-card[ "])/).map(c => c.trim()).filter(Boolean);
+}
+
 function renderAppetenceAlerts(members, skills) {
   const risks = [];
   const strengths = [];
@@ -954,9 +971,7 @@ function renderAppetenceAlerts(members, skills) {
           <span class="alert-group__count">${strengths.length}</span>
         </div>
         <div class="alert-group__desc">Compétences avec au moins 2 membres très motivés - levier de montée en compétence</div>
-        <div class="alert-group__items">
-          ${renderStrengthCards(strengths.sort((a, b) => b.count - a.count).slice(0, 6))}
-        </div>
+        ${foldedList(splitCards(renderStrengthCards(strengths.sort((a, b) => b.count - a.count))), 'alert-group__items', 'compétences')}
       </div>
     `;
   }
@@ -970,9 +985,7 @@ function renderAppetenceAlerts(members, skills) {
           <span class="alert-group__count">${risks.length}</span>
         </div>
         <div class="alert-group__desc">Aucune appétence forte - risque de perte de compétence</div>
-        <div class="alert-group__items">
-          ${renderRiskCards(risks.slice(0, 6))}
-        </div>
+        ${foldedList(splitCards(renderRiskCards(risks)), 'alert-group__items', 'compétences')}
       </div>
     `;
   }

@@ -43,13 +43,13 @@ export function getInitials(name) {
 /**
  * Skill level definitions with labels, colors, and numeric values.
  */
-// Rampe d’une seule teinte : mêmes valeurs que --color-level-* (variables.css) et que l’export Excel
+// Rampe « du lichen à la nuit » (clarté toujours décroissante) : mêmes valeurs que --color-level-* (variables.css) et que l’export Excel
 export const SKILL_LEVELS = [
   { value: 0, label: 'Aucun',          labelEn: 'None',         color: '#F1F4F2', textColor: '#4B5A51' },
-  { value: 1, label: 'Débutant',       labelEn: 'Beginner',     color: '#DCEEE2', textColor: '#134A31' },
-  { value: 2, label: 'Intermédiaire',  labelEn: 'Intermediate', color: '#8CC5A2', textColor: '#0F3B28' },
-  { value: 3, label: 'Confirmé',       labelEn: 'Confirmed',    color: '#1F7049', textColor: '#FFFFFF' },
-  { value: 4, label: 'Expert',         labelEn: 'Expert',       color: '#0E3523', textColor: '#FFFFFF' },
+  { value: 1, label: 'Débutant',       labelEn: 'Beginner',     color: '#E6F5B5', textColor: '#38500E' },
+  { value: 2, label: 'Intermédiaire',  labelEn: 'Intermediate', color: '#7DD3A8', textColor: '#0B3B27' },
+  { value: 3, label: 'Confirmé',       labelEn: 'Confirmed',    color: '#157A7D', textColor: '#FFFFFF' },
+  { value: 4, label: 'Expert',         labelEn: 'Expert',       color: '#2C3E8F', textColor: '#FFFFFF' },
 ];
 
 /**
@@ -66,12 +66,12 @@ export const APPETENCE_LEVELS = [
  * Color palette for multi-member radar overlays (up to 6 members).
  */
 export const MEMBER_COLORS = [
-  { bg: 'rgba(31, 112, 73, 0.12)',  border: 'rgba(31, 112, 73, 0.85)',  point: '#1F7049', label: 'Sapin' },
-  { bg: 'rgba(37, 99, 235, 0.12)',  border: 'rgba(37, 99, 235, 0.8)',  point: '#2563EB', label: 'Bleu' },
-  { bg: 'rgba(245, 158, 11, 0.12)',  border: 'rgba(245, 158, 11, 0.8)',  point: '#F59E0B', label: 'Orange' },
-  { bg: 'rgba(139, 92, 246, 0.12)',  border: 'rgba(139, 92, 246, 0.8)',  point: '#8B5CF6', label: 'Violet' },
-  { bg: 'rgba(236, 72, 153, 0.12)',  border: 'rgba(236, 72, 153, 0.8)',  point: '#EC4899', label: 'Rose' },
-  { bg: 'rgba(20, 184, 166, 0.12)',  border: 'rgba(20, 184, 166, 0.8)',  point: '#14B8A6', label: 'Teal' },
+  { bg: 'rgba(79, 70, 229, 0.16)',   border: 'rgba(79, 70, 229, 0.9)',   point: '#4F46E5', label: 'Indigo' },
+  { bg: 'rgba(234, 88, 12, 0.14)',   border: 'rgba(234, 88, 12, 0.9)',   point: '#EA580C', label: 'Orange' },
+  { bg: 'rgba(13, 148, 136, 0.14)',  border: 'rgba(13, 148, 136, 0.9)',  point: '#0D9488', label: 'Lac' },
+  { bg: 'rgba(192, 38, 211, 0.12)',  border: 'rgba(192, 38, 211, 0.85)', point: '#C026D3', label: 'Fuchsia' },
+  { bg: 'rgba(202, 138, 4, 0.14)',   border: 'rgba(202, 138, 4, 0.9)',   point: '#CA8A04', label: 'Ocre' },
+  { bg: 'rgba(31, 112, 73, 0.14)',   border: 'rgba(31, 112, 73, 0.9)',   point: '#1F7049', label: 'Sapin' },
 ];
 
 /**

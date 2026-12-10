@@ -304,9 +304,26 @@
 .radar-controls {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
-  margin-bottom: var(--space-6);
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-4);
   flex-wrap: wrap;
+}
+
+/* Au téléphone : libellé et liste sur une même ligne, deux lignes en tout au lieu de quatre */
+@media (max-width: 768px) {
+  .radar-controls {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .radar-controls .form-select {
+    max-width: none !important;
+    width: 100%;
+  }
+
+  .radar-controls__toggle {
+    grid-column: 1 / -1;
+  }
 }
 
 .radar-controls__label {
@@ -328,7 +345,7 @@
 .radar-chart-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--space-6);
+  gap: var(--space-4);
   align-items: start;
 }
 
@@ -345,14 +362,20 @@
 
 /* --- Member Profile (Radar view) --- */
 .member-profile {
-  padding: var(--space-6);
+  padding: var(--space-5);
 }
 
 .member-profile__header {
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 768px) {
+  .member-profile {
+    padding: var(--space-4) var(--space-3);
+  }
 }
 
 .member-profile__avatar {
@@ -381,7 +404,7 @@
 .member-profile__skills {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--space-2);
+  gap: 0 var(--space-5);
 }
 
 @media (max-width: 768px) {
@@ -394,7 +417,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2) 0;
+  padding: 6px 0;
   border-bottom: 1px solid var(--color-border-light);
   min-width: 0;
 }
@@ -1044,24 +1067,24 @@
 .bus-factor-alert__skills {
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start; /* sinon les lignes s'étirent à la hauteur du panneau « Personnes clés » */
   gap: var(--space-2);
 }
 
 .bus-factor-card {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-2) var(--space-3);
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-3);
   background: rgba(255, 255, 255, 0.7);
   border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: var(--radius-md);
-  min-width: 110px;
   transition: transform 0.15s, box-shadow 0.15s;
 }
 
 .bus-factor-card:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-color: var(--color-border-strong);
 }
 
 .bus-factor-card__skill {
@@ -1168,7 +1191,7 @@
   text-align: right;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .bus-factor-alert__body {
     grid-template-columns: 1fr;
   }
@@ -1456,8 +1479,8 @@
   right: 24px;
 }
 
-/* Indicateurs par deux au téléphone : la bulle s'aligne sur le bord extérieur de sa colonne */
-@media (max-width: 768px) {
+/* Indicateurs par deux (tablette, téléphone) : la bulle s'aligne sur le bord extérieur de sa colonne */
+@media (max-width: 1199px) {
   .kpi-grid-v2 > .dashboard-popin:nth-child(odd) .dashboard-popin__content {
     left: 0;
     transform: translateY(4px);
@@ -2541,14 +2564,14 @@
 /* --- KPI Grid v2 --- */
 .kpi-grid-v2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); /* fit : 4 cartes occupent la ligne */
+  grid-template-columns: repeat(4, minmax(0, 1fr)); /* quatre sur une ligne, ou deux par deux : jamais trois + une (la bulle de la 3e sortait de l'écran) */
   gap: var(--space-3);
   margin-bottom: var(--space-6);
 }
 
 /* minmax(0, 1fr) : un détail long (« 1 Tech Lead, 1 Développeuse… ») élargissait la tuile à 521 px et toute la page
    au téléphone (critique F5) ; il se coupe maintenant en points de suspension dans sa colonne */
-@media (max-width: 640px) {
+@media (max-width: 1199px) {
   .kpi-grid-v2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2981,10 +3004,15 @@
   color: var(--color-text-secondary);
 }
 
+/* En colonnes de journal : un domaine court ne laisse plus de trou sous lui */
 .resources {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
-  gap: var(--space-5) var(--space-6);
+  columns: 18rem;
+  column-gap: var(--space-6);
+}
+
+.resources__domain {
+  break-inside: avoid;
+  margin-bottom: var(--space-4);
 }
 
 .resources__domain-title {

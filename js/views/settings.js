@@ -3,14 +3,14 @@
  * Exporter, sauvegarder et les sources externes vivent dans la page Données (views/data-transfer.js) depuis le 2026-12-10.
  */
 
-import { getState, updateState, updateCategories, updateSettings, updateMember, removeMember, replaceMembers, addMembers, removeSkill, renameGroup, removeGroup, isEquipeMode, isShareMode } from '../state.js?v=2026.12.10.6';
-import { getAllSkillNames, getCategorizedSkillNames, getAllGroups, getAllRoles, getAllAppetences, createMember, getSkillStats } from '../models/data.js?v=2026.12.10.6';
-import { toastSuccess, toastError, toastWarning, toastInfo, toastUndo } from '../components/toast.js?v=2026.12.10.6';
-import { updateCustomTemplate } from '../services/templates.js?v=2026.12.10.6';
-import { saveSharedCategories } from '../services/share.js?v=2026.12.10.6';
-import { showModal, closeModal } from '../components/modal.js?v=2026.12.10.6';
-import { escapeHtml, debounce } from '../utils/helpers.js?v=2026.12.10.6';
-import { ICONS } from '../components/icons.js?v=2026.12.10.6';
+import { getState, updateState, updateCategories, updateSettings, updateMember, removeMember, replaceMembers, addMembers, removeSkill, renameGroup, removeGroup, isEquipeMode, isShareMode } from '../state.js?v=2026.12.10.7';
+import { getAllSkillNames, getCategorizedSkillNames, getAllGroups, getAllRoles, getAllAppetences, createMember, getSkillStats } from '../models/data.js?v=2026.12.10.7';
+import { toastSuccess, toastError, toastWarning, toastInfo, toastUndo } from '../components/toast.js?v=2026.12.10.7';
+import { updateCustomTemplate } from '../services/templates.js?v=2026.12.10.7';
+import { saveSharedCategories } from '../services/share.js?v=2026.12.10.7';
+import { showModal, closeModal } from '../components/modal.js?v=2026.12.10.7';
+import { escapeHtml, debounce } from '../utils/helpers.js?v=2026.12.10.7';
+import { ICONS } from '../components/icons.js?v=2026.12.10.7';
 
 // ============================================================
 // Helpers
@@ -42,7 +42,7 @@ function deleteWithUndo(message, mutate) {
 function syncObjectivesToPb(objectives) {
   const state = getState();
   if (!isEquipeMode() || !state.equipeId) return;
-  import('../services/equipes.js?v=2026.12.10.6').then(({ updateObjectives }) => {
+  import('../services/equipes.js?v=2026.12.10.7').then(({ updateObjectives }) => {
     updateObjectives(state.equipeId, objectives)
       .catch(err => console.warn('[Settings] Sync objectifs PB echoue :', err));
   });
@@ -358,14 +358,14 @@ function renderMemberCard(state) {
                    value="${escapeHtml(m.role)}" style="display: none;" />
           </div>
           <div class="settings-member-card__actions">
-            <button class="btn btn--ghost btn--sm member-edit-btn" aria-label="Modifier le membre" title="Modifier">✏️</button>
-            <button class="btn btn--ghost btn--sm member-save-btn" aria-label="Enregistrer les modifications" title="Enregistrer" style="display: none;">✅</button>
-            <button class="btn btn--ghost btn--sm member-cancel-btn" aria-label="Annuler les modifications" title="Annuler" style="display: none;">❌</button>
+            <button class="btn btn--ghost btn--sm member-edit-btn" aria-label="Modifier le membre" title="Modifier">${ICONS.edit}</button>
+            <button class="btn btn--ghost btn--sm member-save-btn" aria-label="Enregistrer les modifications" title="Enregistrer" style="display: none;">${ICONS.check}</button>
+            <button class="btn btn--ghost btn--sm member-cancel-btn" aria-label="Annuler les modifications" title="Annuler" style="display: none;">${ICONS.close}</button>
             <button class="btn btn--ghost btn--sm member-delete-btn" aria-label="Supprimer le membre" title="Supprimer">${ICONS.trash}</button>
           </div>
         </div>
         <div class="settings-member-card__fields">
-          <div class="settings-member-card__field">
+          <div class="settings-member-card__field${m.appetences ? '' : ' settings-member-card__field--empty'}">
             <span class="settings-member-card__label">Centres d’intérêt</span>
             <span class="member-display" data-field="appetences">${escapeHtml(m.appetences || '-')}</span>
             <input class="form-input member-edit-input" data-field="appetences" type="text"
@@ -448,7 +448,7 @@ function renderGroupsCard(state) {
         </div>
         <div class="group-row__avatars">${avatars}${extra}</div>
         <div class="group-row__actions">
-          <button class="btn btn--ghost btn--sm group-rename-btn" data-group="${escapeHtml(g)}" title="Renommer">✏️</button>
+          <button class="btn btn--ghost btn--sm group-rename-btn" data-group="${escapeHtml(g)}" title="Renommer" aria-label="Renommer le groupe">${ICONS.edit}</button>
           <button class="btn btn--ghost btn--sm group-delete-btn" data-group="${escapeHtml(g)}" title="Supprimer">${ICONS.trash}</button>
         </div>
       </div>
@@ -527,7 +527,7 @@ function renderGroupsCard(state) {
       </details>
 
       <details class="group-import-details">
-        <summary class="btn btn--secondary btn--sm" style="cursor: pointer; margin-top: var(--space-2);">Importer via coller</summary>
+        <summary class="btn btn--secondary btn--sm" style="cursor: pointer; margin-top: var(--space-3);">Importer via coller</summary>
         <div class="group-import-panel">
           <p class="settings-card__description">
             Collez des données au format <strong>Membre ; Groupe</strong> ou <strong>Membre \\t Groupe</strong> (un par ligne).
@@ -596,7 +596,7 @@ function renderObjectivesCard(state) {
       </div>
       <p class="settings-card__description">Définissez un nombre minimum de Confirmés/Experts par compétence. La progression s’affiche dans le tableau de bord.</p>
       <div class="objectives-settings-list">
-        ${rowsHtml || '<p class="settings-card__empty">Aucun objectif defini.</p>'}
+        ${rowsHtml || '<p class="settings-card__empty">Aucun objectif défini.</p>'}
       </div>
       ${available.length > 0 ? `
         <div class="objective-add-row">

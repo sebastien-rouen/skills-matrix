@@ -4,19 +4,19 @@
  * pose ces sections avec exportSectionHtml() et sourcesSectionHtml(), puis les câble avec wireDataTransferSections().
  */
 
-import { getState, updateSettings, replaceMembers } from '../state.js?v=2026.12.10.6';
-import { getAllSkillNames } from '../models/data.js?v=2026.12.10.6';
-import { exportJSON, parseJSON, exportMarkdown } from '../services/exporter.js?v=2026.12.10.6';
-import { exportXLSX, loadXlsxLibrary } from '../services/exporter-xlsx.js?v=2026.12.10.6';
+import { getState, updateSettings, replaceMembers } from '../state.js?v=2026.12.10.7';
+import { getAllSkillNames } from '../models/data.js?v=2026.12.10.7';
+import { exportJSON, parseJSON, exportMarkdown } from '../services/exporter.js?v=2026.12.10.7';
+import { exportXLSX, loadXlsxLibrary } from '../services/exporter-xlsx.js?v=2026.12.10.7';
 import {
   loadApiSources, addApiSource, removeApiSource,
   testConnection, convertApiDataToMembers, convertApiDataToSkills,
   applyGroupsToMembers, SOURCE_TYPES, getSourceTypeLabel,
-} from '../services/api-source.js?v=2026.12.10.6';
-import { toastSuccess, toastError, toastWarning, toastInfo } from '../components/toast.js?v=2026.12.10.6';
-import { confirm, showModal } from '../components/modal.js?v=2026.12.10.6';
-import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.6';
-import { downloadFile, escapeHtml } from '../utils/helpers.js?v=2026.12.10.6';
+} from '../services/api-source.js?v=2026.12.10.7';
+import { toastSuccess, toastError, toastWarning, toastInfo } from '../components/toast.js?v=2026.12.10.7';
+import { confirm, showModal } from '../components/modal.js?v=2026.12.10.7';
+import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.7';
+import { downloadFile, escapeHtml } from '../utils/helpers.js?v=2026.12.10.7';
 
 /**
  * Affiche une modale de previsualisation avant telechargement.
@@ -342,7 +342,7 @@ export function wireDataTransferSections(container, rerender) {
       );
       if (!confirmed) return;
 
-      const { setState } = await import('../state.js?v=2026.12.10.6');
+      const { setState } = await import('../state.js?v=2026.12.10.7');
       setState(data);
       toastSuccess(`Sauvegarde importée : ${n} membre${n > 1 ? 's' : ''}.`);
     } catch (err) {
@@ -359,7 +359,7 @@ export function wireDataTransferSections(container, rerender) {
     );
     if (!confirmed) return;
 
-    const { resetState } = await import('../state.js?v=2026.12.10.6');
+    const { resetState } = await import('../state.js?v=2026.12.10.7');
     resetState();
     toastWarning('Toutes les données ont été effacées.');
   });

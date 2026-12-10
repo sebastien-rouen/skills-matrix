@@ -31,6 +31,12 @@ export const ICONS = {
   alert: svg('<path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.5v.01"/>'),
   // Alerte : un panneau triangulaire
   alert: svg('<path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.5v.01"/>'),
+  // Modifier : un crayon
+  edit: svg('<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M13.5 7l3 3"/>'),
+  // Valider
+  check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  // Fermer, annuler
+  close: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
   // Supprimer : une corbeille
   trash: svg('<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>'),
   // Copier

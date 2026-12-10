@@ -4,7 +4,7 @@
 > seule personne et dit qui former, avec qui.
 > Libre (MIT), auto-hébergée, en français, sans compte et sans aucune dépendance npm.
 
-![La matrice de compétences : une ligne par personne, une colonne par compétence, du vert clair (débutant) au vert sapin (expert)](screenshots/matrice.jpg)
+![La matrice de compétences : une ligne par personne, une colonne par compétence, du vert tendre (débutant) au bleu nuit (expert)](screenshots/matrice.jpg)
 
 ---
 
@@ -29,7 +29,7 @@
 - **Il dit quoi faire** : chaque compétence fragile vient avec une action (qui peut transmettre, qui est motivé).
 - **Il ne classe personne** : pas de podium ni de note ; on cherche qui peut aider, pas qui est le meilleur.
 - **Tout reste chez vous** : navigateur ou base locale, aucun appel extérieur, utilisable hors ligne.
-- **Lisible par tous** : une seule couleur en cinq clartés, le chiffre écrit dans chaque case (daltoniens compris).
+- **Lisible par tous** : du vert tendre au bleu nuit, chaque niveau plus foncé que le précédent, et le chiffre écrit dans chaque case (daltoniens compris).
 
 ---
 

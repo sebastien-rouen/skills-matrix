@@ -174,8 +174,21 @@ table {
   transition: margin-left var(--transition-base);
 }
 
+/* Densité : un outil se lit d'un coup d'œil ; les marges ne doivent pas pousser le contenu sous la ligne de flottaison */
 .app__content {
-  padding: var(--space-8);
+  padding: var(--space-6) var(--space-8);
+}
+
+@media (max-width: 1024px) {
+  .app__content {
+    padding: var(--space-5);
+  }
+}
+
+@media (max-width: 768px) {
+  .app__content {
+    padding: var(--space-4) var(--space-3);
+  }
 }
 
 /* --- View Container --- */
@@ -204,7 +217,7 @@ table {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-5);
   flex-wrap: wrap;
   gap: var(--space-4);
 }
@@ -420,4 +433,24 @@ html {
 .btn--sm .icon {
   width: 16px;
   height: 16px;
+}
+
+/* --- Densité au téléphone : titres plus courts, moins de vide au-dessus du contenu --- */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 56px;
+  }
+
+  .page-header {
+    margin-bottom: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .page-header__title {
+    font-size: 1.625rem;
+  }
+
+  .page-header__subtitle {
+    margin-top: 2px;
+  }
 }

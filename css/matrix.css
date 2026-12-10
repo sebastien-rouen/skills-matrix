@@ -515,7 +515,7 @@ th:hover .pin-btn,
 
 .editable-cell--chips {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap; /* deux groupes côte à côte : la colonne s'élargit, la ligne garde sa hauteur */
   gap: 3px;
   align-items: center;
   padding: 2px 0;
