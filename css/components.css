@@ -7,7 +7,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: var(--color-primary-950);
+  background: url('images/crete-menu.svg') center bottom / 100% auto no-repeat, var(--color-primary-950);
   color: var(--color-text-inverse);
   padding: var(--space-6) 0;
   overflow-y: auto;

@@ -454,3 +454,36 @@ html {
     margin-top: 2px;
   }
 }
+
+/* --- Décor de montagne : le ciel et trois crêtes pâles en haut de page (le texte secondaire posé dessus garde ≥ 5:1),
+   qui se fondent dans le fond de page ; les cartes, avec leur ombre courte, sont posées sur la montagne --- */
+.app__main {
+  position: relative;
+  isolation: isolate;
+}
+
+.app__main::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 260px;
+  z-index: -1;
+  background:
+    url('images/montagnes.svg') right bottom / max(100%, 1200px) auto no-repeat,
+    linear-gradient(var(--color-sky-top), var(--color-sky-bottom) 85%, var(--color-bg-secondary));
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .app__main::before {
+    top: var(--header-height);
+    height: 170px;
+    background-size: 900px auto, auto;
+  }
+}
+
+@media print {
+  .app__main::before {
+    display: none;
+  }
+}

@@ -260,11 +260,11 @@
 .skill-cell--level-4 .skill-cell__level { color: var(--color-level-expert-text); }
 
 /* --- Focus clavier --- */
-/* Case active : cerclée de jaune balise, bordée de sapin pour rester visible sur les cases claires */
+/* Case active : cadre sapin profond (visible sur toutes les couleurs de niveau), liseré jaune balise autour */
 .skill-cell--focused {
-  outline: 3px solid var(--color-balise);
+  outline: 3px solid var(--color-primary-950);
   outline-offset: -3px;
-  box-shadow: 0 0 0 2px var(--color-primary-950);
+  box-shadow: 0 0 0 2px var(--color-balise);
   z-index: 1;
   position: relative;
 }

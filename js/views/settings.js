@@ -3,14 +3,14 @@
  * Exporter, sauvegarder et les sources externes vivent dans la page Données (views/data-transfer.js) depuis le 2026-12-10.
  */
 
-import { getState, updateState, updateCategories, updateSettings, updateMember, removeMember, replaceMembers, addMembers, removeSkill, renameGroup, removeGroup, isEquipeMode, isShareMode } from '../state.js?v=2026.12.10.8';
-import { getAllSkillNames, getCategorizedSkillNames, getAllGroups, getAllRoles, getAllAppetences, createMember, getSkillStats } from '../models/data.js?v=2026.12.10.8';
-import { toastSuccess, toastError, toastWarning, toastInfo, toastUndo } from '../components/toast.js?v=2026.12.10.8';
-import { updateCustomTemplate } from '../services/templates.js?v=2026.12.10.8';
-import { saveSharedCategories } from '../services/share.js?v=2026.12.10.8';
-import { showModal, closeModal } from '../components/modal.js?v=2026.12.10.8';
-import { escapeHtml, debounce } from '../utils/helpers.js?v=2026.12.10.8';
-import { ICONS } from '../components/icons.js?v=2026.12.10.8';
+import { getState, updateState, updateCategories, updateSettings, updateMember, removeMember, replaceMembers, addMembers, removeSkill, renameGroup, removeGroup, isEquipeMode, isShareMode } from '../state.js?v=2026.12.10.9';
+import { getAllSkillNames, getCategorizedSkillNames, getAllGroups, getAllRoles, getAllAppetences, createMember, getSkillStats } from '../models/data.js?v=2026.12.10.9';
+import { toastSuccess, toastError, toastWarning, toastInfo, toastUndo } from '../components/toast.js?v=2026.12.10.9';
+import { updateCustomTemplate } from '../services/templates.js?v=2026.12.10.9';
+import { saveSharedCategories } from '../services/share.js?v=2026.12.10.9';
+import { showModal, closeModal } from '../components/modal.js?v=2026.12.10.9';
+import { escapeHtml, debounce } from '../utils/helpers.js?v=2026.12.10.9';
+import { ICONS } from '../components/icons.js?v=2026.12.10.9';
 
 // ============================================================
 // Helpers
@@ -42,7 +42,7 @@ function deleteWithUndo(message, mutate) {
 function syncObjectivesToPb(objectives) {
   const state = getState();
   if (!isEquipeMode() || !state.equipeId) return;
-  import('../services/equipes.js?v=2026.12.10.8').then(({ updateObjectives }) => {
+  import('../services/equipes.js?v=2026.12.10.9').then(({ updateObjectives }) => {
     updateObjectives(state.equipeId, objectives)
       .catch(err => console.warn('[Settings] Sync objectifs PB echoue :', err));
   });

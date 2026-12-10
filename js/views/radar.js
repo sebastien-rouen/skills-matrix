@@ -4,15 +4,15 @@
  * and critical skill indicators.
  */
 
-import { getState } from '../state.js?v=2026.12.10.8';
-import { ICONS } from '../components/icons.js?v=2026.12.10.8';
-import { getCategorizedSkillNames, isSkillCritical, getSkillStats, getAllGroups } from '../models/data.js?v=2026.12.10.8';
-import { toastWarning, toastSuccess } from '../components/toast.js?v=2026.12.10.8';
+import { getState } from '../state.js?v=2026.12.10.9';
+import { ICONS } from '../components/icons.js?v=2026.12.10.9';
+import { getCategorizedSkillNames, isSkillCritical, getSkillStats, getAllGroups } from '../models/data.js?v=2026.12.10.9';
+import { toastWarning, toastSuccess } from '../components/toast.js?v=2026.12.10.9';
 import {
   getInitials, escapeHtml, getSkillLabel, getAppetenceIcon, average,
   SKILL_LEVELS, APPETENCE_LEVELS, MEMBER_COLORS,
-} from '../utils/helpers.js?v=2026.12.10.8';
-import { buildMatrixHash } from './matrix.js?v=2026.12.10.8';
+} from '../utils/helpers.js?v=2026.12.10.9';
+import { buildMatrixHash } from './matrix.js?v=2026.12.10.9';
 
 /** Max number of simultaneously selected members */
 const MAX_SELECTED = 5;
@@ -254,11 +254,11 @@ function renderSingleProfile(member, radarSkills, criticalSet) {
 
     <div class="radar-profile-stats">
       <div class="radar-profile-stat">
-        <div class="radar-profile-stat__value" style="color: ${SKILL_LEVELS[4].color};">${expertCount}</div>
+        <div class="radar-profile-stat__value" style="color: ${SKILL_LEVELS[4].ink};">${expertCount}</div>
         <div class="radar-profile-stat__label">Expert</div>
       </div>
       <div class="radar-profile-stat">
-        <div class="radar-profile-stat__value" style="color: ${SKILL_LEVELS[3].color};">${confirmedCount}</div>
+        <div class="radar-profile-stat__value" style="color: ${SKILL_LEVELS[3].ink};">${confirmedCount}</div>
         <div class="radar-profile-stat__label">Confirmé</div>
       </div>
       <div class="radar-profile-stat">
@@ -266,7 +266,7 @@ function renderSingleProfile(member, radarSkills, criticalSet) {
         <div class="radar-profile-stat__label">Motivé</div>
       </div>
       <div class="radar-profile-stat">
-        <div class="radar-profile-stat__value" style="color: var(--color-level-confirmed);">${avgLevel}</div>
+        <div class="radar-profile-stat__value" style="color: var(--color-primary-700);">${avgLevel}</div>
         <div class="radar-profile-stat__label">Niveau moyen</div>
       </div>
       <div class="radar-profile-stat">
@@ -659,7 +659,7 @@ function drawRadarChart(selectedMembers, allMembers, skills, showAvg, criticalSe
 }
 
 /** Couleur des libellés d'anneau (Déb., Int., Conf., Exp.) : l'encre lisible de chaque niveau. */
-const LEVEL_INK = ['#5F6D65', '#38500E', '#0B6B45', '#157A7D', '#2C3E8F'];
+const LEVEL_INK = SKILL_LEVELS.map(l => l.ink);
 
 /**
  * Greffon Chart.js : peint sous le tracé un anneau par niveau, aux couleurs de la rampe (très légères),
@@ -683,7 +683,7 @@ const levelBandsPlugin = {
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.closePath();
-      ctx.fillStyle = hexToRgba(SKILL_LEVELS[level].color, level >= 3 ? 0.1 : 0.32);
+      ctx.fillStyle = hexToRgba(SKILL_LEVELS[level].color, 0.22);
       ctx.fill();
     }
     ctx.restore();

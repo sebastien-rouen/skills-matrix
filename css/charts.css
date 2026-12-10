@@ -2816,7 +2816,7 @@
 }
 
 .action-card__dot--filled {
-  background: var(--color-level-confirmed);
+  background: var(--color-primary-600); /* pas la couleur d'un niveau : le jaune de Confirmé ne se voyait pas sur blanc */
 }
 
 .action-card__gauge-label {

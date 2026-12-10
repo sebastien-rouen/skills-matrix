@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 260" preserveAspectRatio="xMaxYMax slice">
+  <!-- Le décor du haut de page. Basses à gauche (sous le titre de la page), les montagnes montent vers la droite.
+       Teintes pâles : le texte secondaire posé dessus garde un contraste ≥ 5:1. La dernière crête se fond dans le fond de page (#EEF5FA). -->
+  <!-- Crête lointaine -->
+  <path fill="#D3E7F5" d="M0 190 L120 168 L240 182 L360 150 L470 170 L580 128 L680 150 L790 96 L880 130 L980 70 L1070 112 L1170 44 L1260 98 L1350 60 L1440 104 L1520 72 L1600 96 V260 H0Z"/>
+  <!-- Neige de la crête lointaine -->
+  <path fill="#F4FAFE" d="M1170 44 L1196 66 L1182 64 L1170 74 L1157 63 L1144 66Z M980 70 L1000 87 L988 86 L980 93 L970 85 L960 87Z M1350 60 L1370 76 L1358 75 L1350 82 L1341 74 L1331 76Z M790 96 L806 109 L797 108 L790 114 L782 107 L774 109Z"/>
+  <!-- Crête du milieu -->
+  <path fill="#C8DFF0" d="M0 214 L150 196 L290 208 L420 182 L540 202 L660 160 L760 186 L880 132 L990 174 L1100 118 L1210 166 L1320 110 L1430 158 L1530 126 L1600 146 V260 H0Z"/>
+  <path fill="#EAF4FB" d="M1100 118 L1126 138 L1112 136 L1100 146 L1088 135 L1074 138Z M1320 110 L1344 129 L1331 127 L1320 136 L1309 127 L1296 129Z M880 132 L900 148 L889 147 L880 154 L871 146 L860 148Z"/>
+  <!-- Prairie qui rejoint le fond de page -->
+  <path fill="#D9EAF6" d="M0 236 Q260 218 540 230 T1080 224 T1600 220 V260 H0Z"/>
+  <path fill="#EEF5FA" d="M0 252 Q400 240 800 250 T1600 244 V260 H0Z"/>
+</svg>

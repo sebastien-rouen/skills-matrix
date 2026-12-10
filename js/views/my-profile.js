@@ -4,13 +4,13 @@
  * plan de developpement, competences de mentorat, forces et lacunes.
  */
 
-import { getState, isShareMode, getShareMemberName } from '../state.js?v=2026.12.10.8';
-import { getCategorizedSkillNames, getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.8';
-import { mySheetSectionHtml, wireMySheetSection } from '../components/my-sheet.js?v=2026.12.10.8';
+import { getState, isShareMode, getShareMemberName } from '../state.js?v=2026.12.10.9';
+import { getCategorizedSkillNames, getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.9';
+import { mySheetSectionHtml, wireMySheetSection } from '../components/my-sheet.js?v=2026.12.10.9';
 import {
   escapeHtml, getInitials, getSkillLabel, getAppetenceIcon,
   SKILL_LEVELS, APPETENCE_LEVELS,
-} from '../utils/helpers.js?v=2026.12.10.8';
+} from '../utils/helpers.js?v=2026.12.10.9';
 
 /**
  * Render the "Mon profil" view.
@@ -119,11 +119,11 @@ function renderProfileHeader(member, avgLevel, expertCount, confirmedCount, high
       </div>
       <div class="my-profile-header__stats">
         <div class="my-profile-stat">
-          <div class="my-profile-stat__value" style="color: ${SKILL_LEVELS[4].color};">${expertCount}</div>
+          <div class="my-profile-stat__value" style="color: ${SKILL_LEVELS[4].ink};">${expertCount}</div>
           <div class="my-profile-stat__label">Expert</div>
         </div>
         <div class="my-profile-stat">
-          <div class="my-profile-stat__value" style="color: ${SKILL_LEVELS[3].color};">${confirmedCount}</div>
+          <div class="my-profile-stat__value" style="color: ${SKILL_LEVELS[3].ink};">${confirmedCount}</div>
           <div class="my-profile-stat__label">Confirmé</div>
         </div>
         <div class="my-profile-stat">

@@ -38,21 +38,21 @@
   --color-neutral-800: #1F2A23;
   --color-neutral-900: #121A15;
 
-  /* --- Niveaux : « du lichen à la nuit » — lime pâle, menthe, bleu-vert lac, bleu nuit. Plusieurs teintes, mais la
-     clarté descend toujours avec le niveau (Aucun clair → Expert foncé) : lisible en niveaux de gris et par les daltoniens.
-     Le rouge et l'orange restent aux alertes ; mêmes valeurs dans SKILL_LEVELS (helpers.js) et l'export Excel.
-     Contraste chiffre / fond ≥ 4,5:1 à chaque niveau (6,6 · 7,8 · 7,0 · 5,1 · 9,6). --- */
-  --color-level-none: #F1F4F2;
-  --color-level-beginner: #E6F5B5;
-  --color-level-intermediate: #7DD3A8;
-  --color-level-confirmed: #157A7D;
-  --color-level-expert: #2C3E8F;
+  /* --- Niveaux : du rouge (Débutant) au vert (Expert), en passant par l'orange et le jaune, comme un feu de signalisation.
+     Les quatre couleurs ont des clartés très différentes (rouge 0,48 · orange 0,61 · jaune 0,77 · vert 0,30) et le
+     chiffre reste écrit dans chaque case : Débutant et Expert ne se confondent pas, même pour un daltonien.
+     Mêmes valeurs dans SKILL_LEVELS (helpers.js) et l'export Excel. Contraste chiffre / fond : 6,2 · 6,0 · 6,3 · 7,0 · 5,2. --- */
+  --color-level-none: #E9EEF1;
+  --color-level-beginner: #F7A399;
+  --color-level-intermediate: #FDC27E;
+  --color-level-confirmed: #FCE38A;
+  --color-level-expert: #43A866;
 
   --color-level-none-text: #4B5A51;
-  --color-level-beginner-text: #38500E;
-  --color-level-intermediate-text: #0B3B27;
-  --color-level-confirmed-text: #FFFFFF;
-  --color-level-expert-text: #FFFFFF;
+  --color-level-beginner-text: #6E1610;
+  --color-level-intermediate-text: #6B3300;
+  --color-level-confirmed-text: #5C4700;
+  --color-level-expert-text: #0A2A1C;
 
   /* --- Couleurs de sens --- */
   --color-success: #2E8B57;
@@ -69,10 +69,10 @@
 
   /* --- Surfaces --- */
   --color-bg: #FFFFFF;
-  --color-bg-secondary: #F6F8F7;
+  --color-bg-secondary: #EEF5FA; /* ciel pâle : fond de page sous le décor de montagnes */
   --color-bg-tertiary: #EEF2EF;
   --color-surface: #FFFFFF;
-  --color-surface-hover: #F6F8F7;
+  --color-surface-hover: #F4F8FB;
   --color-border: #DDE4DF;
   --color-border-strong: #C3CDC6;
   --color-border-light: #EEF2EF;
@@ -86,6 +86,10 @@
   /* --- Focus : trait sapin sur fond clair, balise sur le menu sombre --- */
   --color-focus: var(--color-primary-950);
   --color-focus-on-dark: var(--color-balise);
+
+  /* --- Ciel du décor de montagnes --- */
+  --color-sky-top: #BFE1F6; /* le texte secondaire posé sur le ciel et les crêtes garde ≥ 5:1 */
+  --color-sky-bottom: #DCEFFA;
 
   /* --- Typographie : Inter pour lire, Barlow Condensed en capitales pour les titres de poteau --- */
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -126,9 +130,9 @@
   --radius-2xl: 8px;
   --radius-full: 9999px;
 
-  /* --- Ombres : aucune sur ce qui est posé ; une seule, nette, sur ce qui flotte (menus, popins, toasts) --- */
-  --shadow-sm: none;
-  --shadow-md: none;
+  /* --- Relief : les cartes sont posées sur la montagne (ombre courte, teintée de bleu nuit) ; ce qui flotte a une ombre plus large --- */
+  --shadow-sm: 0 1px 2px rgba(22, 50, 80, 0.06), 0 2px 6px rgba(22, 50, 80, 0.06);
+  --shadow-md: 0 2px 4px rgba(22, 50, 80, 0.08), 0 6px 14px rgba(22, 50, 80, 0.08);
   --shadow-lg: 0 8px 24px rgba(10, 42, 28, 0.16);
   --shadow-xl: 0 16px 40px rgba(10, 42, 28, 0.2);
 

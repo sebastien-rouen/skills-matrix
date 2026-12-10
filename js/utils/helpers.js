@@ -43,13 +43,14 @@ export function getInitials(name) {
 /**
  * Skill level definitions with labels, colors, and numeric values.
  */
-// Rampe « du lichen à la nuit » (clarté toujours décroissante) : mêmes valeurs que --color-level-* (variables.css) et que l’export Excel
+// Rampe rouge → orange → jaune → vert (clartés très différentes, chiffre toujours écrit).
+// color = fond de case, textColor = chiffre posé dessus, ink = la même couleur lisible en texte sur fond blanc (≥ 4,5:1) : mêmes valeurs que --color-level-* (variables.css) et que l’export Excel
 export const SKILL_LEVELS = [
-  { value: 0, label: 'Aucun',          labelEn: 'None',         color: '#F1F4F2', textColor: '#4B5A51' },
-  { value: 1, label: 'Débutant',       labelEn: 'Beginner',     color: '#E6F5B5', textColor: '#38500E' },
-  { value: 2, label: 'Intermédiaire',  labelEn: 'Intermediate', color: '#7DD3A8', textColor: '#0B3B27' },
-  { value: 3, label: 'Confirmé',       labelEn: 'Confirmed',    color: '#157A7D', textColor: '#FFFFFF' },
-  { value: 4, label: 'Expert',         labelEn: 'Expert',       color: '#2C3E8F', textColor: '#FFFFFF' },
+  { value: 0, label: 'Aucun',          labelEn: 'None',         color: '#E9EEF1', textColor: '#4B5A51', ink: '#5F6D65' },
+  { value: 1, label: 'Débutant',       labelEn: 'Beginner',     color: '#F7A399', textColor: '#6E1610', ink: '#B42318' },
+  { value: 2, label: 'Intermédiaire',  labelEn: 'Intermediate', color: '#FDC27E', textColor: '#6B3300', ink: '#B45309' },
+  { value: 3, label: 'Confirmé',       labelEn: 'Confirmed',    color: '#FCE38A', textColor: '#5C4700', ink: '#8A6A00' },
+  { value: 4, label: 'Expert',         labelEn: 'Expert',       color: '#43A866', textColor: '#0A2A1C', ink: '#1F7A45' },
 ];
 
 /**

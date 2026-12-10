@@ -12,18 +12,20 @@ colors:
   balise-pale: "#FFF6CC"
   sur-balise: "#0A2A1C"
   fond: "#FFFFFF"
-  fond-second: "#F6F8F7"
+  fond-second: "#EEF5FA"
   fond-tiers: "#EEF2EF"
   filet: "#DDE4DF"
   filet-fort: "#C3CDC6"
   texte: "#1F2A23"
   texte-second: "#4F5D55"
   texte-tiers: "#5F6D65"
-  niveau-aucun: "#F1F4F2"
-  niveau-debutant: "#E6F5B5"
-  niveau-intermediaire: "#7DD3A8"
-  niveau-confirme: "#157A7D"
-  niveau-expert: "#2C3E8F"
+  niveau-aucun: "#E9EEF1"
+  niveau-debutant: "#F7A399"
+  niveau-intermediaire: "#FDC27E"
+  niveau-confirme: "#FCE38A"
+  niveau-expert: "#43A866"
+  ciel-haut: "#BFE1F6"
+  ciel-bas: "#DCEFFA"
   alerte: "#B91C1C"
   alerte-fond: "#FEF2F2"
   attention-texte: "#8A4A06"
@@ -101,24 +103,25 @@ components:
 
 ## Overview
 
-**Étoile du Nord : « Le balisage de randonnée »**
+**Étoile du Nord : « Le balisage de randonnée, en montagne »**
 
 Une équipe progresse comme on marche sur un sentier : on sait où l'on est, où l'on va, et qui connaît le chemin.
 L'interface reprend le langage des sentiers balisés : un menu vert sapin, des titres en capitales condensées comme
 sur les poteaux des carrefours, et un seul jaune, celui de la balise peinte sur les troncs, pour l'action à faire et
-le repère actif. Les niveaux de compétence descendent « du lichen à la nuit » : lime pâle, menthe, bleu-vert lac, bleu nuit.
+le repère actif. En haut de chaque page, un ciel bleu et des crêtes enneigées ; les cartes y sont posées avec un léger
+relief. Les niveaux de compétence vont du rouge (débutant) au vert (expert), comme un feu.
 
-Le site reste un outil de travail (mode « Operate ») : menu, tableaux, boutons, aucune illustration décorative. Le
-caractère se joue dans des détails précis : la marque à deux traits, les en-têtes de la matrice, les actions
-prioritaires en lames de poteau directionnel. Rejet explicite : le tableau de bord SaaS générique (bleu, dégradés,
-cartes à ombre, emoji en guise d'icônes).
+Le site reste un outil de travail (mode « Operate ») : menu, tableaux, boutons. Le décor (ciel, crêtes, sapins au bas
+du menu) reste pâle et derrière le contenu ; le caractère se joue aussi dans des détails précis : la marque à deux
+traits, les en-têtes de la matrice, les actions prioritaires en lames de poteau directionnel. Rejet explicite : le
+tableau de bord SaaS générique (bleu roi, dégradés décoratifs, emoji en guise d'icônes).
 
 **Caractéristiques clés :**
 
-- Fond blanc, structure en vert sapin, un seul accent jaune balise.
-- Niveaux : plusieurs teintes, mais la clarté descend toujours avec le niveau ; le chiffre reste écrit dans chaque case.
-- Rouge et orange réservés aux alertes et à l'appétence ; jamais pour coder un niveau.
-- Angles nets (2 à 8 px), filets fins, aucune ombre sur ce qui est posé.
+- Ciel bleu pâle et crêtes en haut de page, cartes blanches en relief, structure en vert sapin, un seul accent jaune balise.
+- Niveaux : rouge, orange, jaune, vert (clartés très différentes) ; le chiffre reste écrit dans chaque case.
+- Une alerte se dit par ⚠ et par son texte, jamais par la seule couleur rouge.
+- Angles nets (2 à 8 px), filets fins, ombre courte sous les cartes (relief), plus large pour ce qui flotte.
 - Capitales condensées (Barlow Condensed) pour les titres ; Inter pour tout ce qui se lit.
 
 ## Colors
@@ -128,10 +131,13 @@ cartes à ombre, emoji en guise d'icônes).
 - **Jaune balise** (`#F6C700`) : l'action principale (une par écran), la case active de la matrice, les lames
   d'action, la sélection de texte, le projecteur de la démo. Toujours avec un texte sapin profond (9,6:1).
   **Jamais** de texte jaune sur fond blanc.
-- **Neutres gris-vert** (`#F6F8F7` → `#121A15`) : fonds, filets, textes secondaires.
-- **Rampe des niveaux « du lichen à la nuit »** : Aucun `#F1F4F2`, Débutant `#E6F5B5` (lime pâle), Intermédiaire
-  `#7DD3A8` (menthe), Confirmé `#157A7D` (lac), Expert `#2C3E8F` (nuit). Clarté toujours décroissante (lisible en niveaux
-  de gris, à la manière de « viridis »). Contraste chiffre / fond : 6,6 · 7,8 · 7,0 · 5,1 · 9,6. Mêmes valeurs dans `SKILL_LEVELS`
+- **Ciel** : dégradé `#BFE1F6` → `#DCEFFA` en haut de page, fond de page `#EEF5FA` ; crêtes pâles
+  (`css/images/montagnes.svg`), sapins sombres au bas du menu (`css/images/crete-menu.svg`).
+- **Neutres gris-vert** (`#F6F8F7` → `#121A15`) : filets, textes secondaires.
+- **Rampe des niveaux, du rouge au vert** : Aucun `#E9EEF1`, Débutant `#F7A399` (rouge corail), Intermédiaire
+  `#FDC27E` (orange), Confirmé `#FCE38A` (jaune), Expert `#43A866` (vert). Clartés 0,48 · 0,61 · 0,77 · 0,30 : Débutant
+  et Expert ne se confondent pas pour un daltonien. Contraste chiffre / fond : 6,2 · 6,0 · 6,3 · 7,0 · 5,2. Pour écrire
+  un niveau en texte sur fond blanc : l'« encre » de `SKILL_LEVELS[n].ink` (≥ 4,5:1). Mêmes valeurs dans `SKILL_LEVELS`
   (`js/utils/helpers.js`) et l'export Excel (`js/services/exporter-xlsx.js`).
 - **Alertes** : rouge `#B91C1C` (texte) sur `#FEF2F2` ; ⚠ critique `#FCA5A5` sur les en-têtes sombres.
 - **Appétence** : orange brûlé `#C2410C` (personnes motivées, anneau d'appétence), fond `#FFEBD9`.
@@ -154,8 +160,9 @@ cartes à ombre, emoji en guise d'icônes).
 
 ## Elevation & Depth
 
-Plat. Ce qui est posé (cartes, tableaux) n'a **aucune ombre** : un filet de 1 px suffit. Une seule ombre, nette et
-teintée de sapin, pour ce qui flotte : popins, menus, toasts, dock de la démo (`--shadow-lg`, `--shadow-xl`).
+Relief léger : les cartes et la matrice sont posées sur la montagne, avec un filet de 1 px et une ombre courte teintée
+de bleu nuit (`--shadow-sm`, `--shadow-md` au survol). Ce qui flotte (popins, menus, toasts, dock de la démo) a une
+ombre plus large (`--shadow-lg`, `--shadow-xl`). Le décor est derrière tout (`z-index: -1`) et disparaît à l'impression.
 
 ## Shapes
 
@@ -170,9 +177,11 @@ flèche (`clip-path`) et pointe vers la compétence à travailler.
 - **Bouton secondaire** : fond blanc, filet sapin clair, texte sapin ; survol voile sapin.
 - **Menu** : fond sapin profond ; lien actif sur `#134A31`, icône en jaune balise ; icônes dessinées en trait
   (`js/components/icons.js`), jamais d'emoji.
+- **Décor** : ciel et crêtes en `::before` de `.app__main` (260 px, 170 px au téléphone), montagnes plus hautes à
+  droite pour laisser le titre sur le ciel.
 - **Marque** : la balise à deux traits (blanc sur jaune), dessinée en SVG (`baliseMark()`), et en bloc sur l'accueil.
-- **Matrice** : en-têtes sapin profond en capitales condensées ; case active cerclée de jaune balise et bordée de
-  sapin (visible sur les cases claires comme foncées).
+- **Matrice** : en-têtes sapin profond en capitales condensées ; case active en cadre sapin profond avec un liseré
+  jaune balise (visible sur toutes les couleurs de niveau, jaune compris).
 - **Lame d'action (signature)** : en-tête de la carte d'action en flèche jaune ; « Urgente » = balise pleine,
   « Moyenne » = balise pâle, le mot reste écrit. Au survol ou au focus, la lame glisse de 2 px (coupé avec
   `prefers-reduced-motion`).
@@ -191,6 +200,8 @@ flèche (`clip-path`) et pointe vers la compétence à travailler.
 **À éviter**
 
 - Emoji en guise d'icône (menu, titres, boutons) : une icône dessinée de `icons.js`, ou rien.
-- Bleu, violet, dégradés, ombres sur des cartes posées, barres de couleur d'un seul côté d'une boîte.
-- Rouge ou orange pour un niveau de compétence : ils disent une alerte ou une envie, pas un niveau.
+- Bleu roi, violet, dégradés décoratifs sur les composants, ombres larges sous les cartes posées, barres de couleur
+  d'un seul côté d'une boîte.
+- Une alerte dite par la seule couleur rouge (le rouge est aussi le niveau Débutant) : toujours ⚠ et un texte.
+- Un décor plus contrasté que le contenu : les crêtes restent pâles, le texte secondaire posé dessus garde ≥ 5:1.
 - Classer les personnes (podium, médailles, rangs).

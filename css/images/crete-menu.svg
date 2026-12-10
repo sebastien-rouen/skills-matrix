@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" preserveAspectRatio="xMidYMax slice">
+  <!-- Bas du menu : deux crêtes et des sapins, à peine plus clairs que le fond (#0A2A1C) -->
+  <path fill="#0F3524" d="M0 70 L40 40 L70 58 L110 22 L150 60 L185 38 L240 66 V120 H0Z"/>
+  <path fill="#134A31" d="M0 96 L30 80 L60 92 L100 70 L140 94 L180 76 L240 92 V120 H0Z"/>
+  <g fill="#165A3A">
+    <path d="M22 112 l8 -22 l8 22Z M40 114 l6 -16 l6 16Z M150 112 l8 -22 l8 22Z M168 114 l6 -16 l6 16Z M200 113 l7 -19 l7 19Z"/>
+  </g>
+</svg>

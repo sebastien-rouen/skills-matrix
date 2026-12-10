@@ -3,18 +3,18 @@
  * Provides a textarea, preview, and import actions.
  */
 
-import { getState, addMembers, replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.8';
-import { navigateTo } from '../components/sidebar.js?v=2026.12.10.8';
-import { parseImportData, validateImport, generateTemplate } from '../services/importer.js?v=2026.12.10.8';
-import { buildCategories, getAllSkillNames } from '../models/data.js?v=2026.12.10.8';
-import { toastSuccess, toastWarning } from '../components/toast.js?v=2026.12.10.8';
-import { confirm, promptCreateTemplate } from '../components/modal.js?v=2026.12.10.8';
-import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.8';
-import { downloadFile, escapeHtml, SKILL_LEVELS, APPETENCE_LEVELS } from '../utils/helpers.js?v=2026.12.10.8';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.8';
-import { exportSectionHtml, sourcesSectionHtml, wireDataTransferSections } from './data-transfer.js?v=2026.12.10.8';
-import { ICONS } from '../components/icons.js?v=2026.12.10.8';
-import { getCustomTemplates, loadCustomTemplate, deleteCustomTemplate, saveCustomTemplate, exportTemplateAsFile, importTemplateFromFile } from '../services/templates.js?v=2026.12.10.8';
+import { getState, addMembers, replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.9';
+import { navigateTo } from '../components/sidebar.js?v=2026.12.10.9';
+import { parseImportData, validateImport, generateTemplate } from '../services/importer.js?v=2026.12.10.9';
+import { buildCategories, getAllSkillNames } from '../models/data.js?v=2026.12.10.9';
+import { toastSuccess, toastWarning } from '../components/toast.js?v=2026.12.10.9';
+import { confirm, promptCreateTemplate } from '../components/modal.js?v=2026.12.10.9';
+import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.9';
+import { downloadFile, escapeHtml, SKILL_LEVELS, APPETENCE_LEVELS } from '../utils/helpers.js?v=2026.12.10.9';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.9';
+import { exportSectionHtml, sourcesSectionHtml, wireDataTransferSections } from './data-transfer.js?v=2026.12.10.9';
+import { ICONS } from '../components/icons.js?v=2026.12.10.9';
+import { getCustomTemplates, loadCustomTemplate, deleteCustomTemplate, saveCustomTemplate, exportTemplateAsFile, importTemplateFromFile } from '../services/templates.js?v=2026.12.10.9';
 
 
 /** @type {Object|null} Last parse result for preview */

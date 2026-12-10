@@ -54,8 +54,9 @@ Ce qu'un tableur ou un outil RH ne peut pas dire honnêtement :
   (bibliothèques figées dans `js/vendor/`, polices Inter et Barlow Condensed en local) ; serveur Node sans dépendance + PocketBase.
 - Interface **en français**.
 - **Thème clair par défaut, thème sombre proposé en option** (bascule).
-- **Niveaux : la clarté code le niveau** (clair = Aucun, foncé = Expert), en plusieurs teintes du vert tendre au bleu nuit, chiffres gardés dans les
-  cases ; le rouge et l'orange sont réservés aux alertes. La teinte elle-même peut changer.
+- **Niveaux : du rouge au vert** (Débutant rouge, Intermédiaire orange, Confirmé jaune, Expert vert ; Aucun gris), comme
+  un feu de signalisation, avec des clartés très différentes et le chiffre gardé dans chaque case ; les alertes se
+  distinguent par le ⚠ et leur texte, pas par la seule couleur.
 
 ## Brand Commitments
 
@@ -82,5 +83,5 @@ Ce qu'un tableur ou un outil RH ne peut pas dire honnêtement :
 
 - WCAG 2.1 AA : contrastes ≥ 4,5:1 pour le texte, focus visible, navigation clavier complète de la matrice (focus
   itinérant, cellules nommées), `prefers-reduced-motion` respecté.
-- Jamais la couleur seule : chiffres dans les cases, rampe à clarté toujours décroissante, lisible par les daltoniens.
+- Jamais la couleur seule : chiffres dans les cases, quatre couleurs de clartés très différentes (rouge 0,48 · orange 0,61 · jaune 0,77 · vert 0,30).
 - Textes de 12 px au minimum ; cibles de 44 px au téléphone.

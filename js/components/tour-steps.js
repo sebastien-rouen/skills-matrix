@@ -41,9 +41,9 @@ export const TOUR_STEPS = [
     target: '.legend',
     prepare: openMatrixTools,
     face: 'coach',
-    say: 'Plus la case est foncée, plus c’est maîtrisé : de 0, aucun, à 4, expert.',
-    why: 'Du vert tendre au bleu nuit, chaque niveau est plus foncé que le précédent : lisible pour tout le monde, daltoniens compris, et personne n’est « en rouge » parce qu’il débute.',
-    how: 'Le chiffre reste écrit dans chaque case. Le ⚠ rouge, lui, est réservé aux alertes.',
+    say: 'Du rouge au vert, comme un feu : 1 débutant en rouge, puis orange, jaune, et 4 expert en vert.',
+    why: 'On repère d’un coup d’œil où l’équipe est solide (vert) et où elle démarre (rouge). Les quatre couleurs ont des clartés très différentes : lisibles même pour un daltonien.',
+    how: 'Le chiffre reste écrit dans chaque case. Le ⚠, lui, signale une alerte.',
   },
   {
     view: 'matrix',
