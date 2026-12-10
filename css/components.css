@@ -1234,6 +1234,12 @@
   margin-bottom: var(--space-2);
 }
 
+.onboarding__hint {
+  margin: calc(-1 * var(--space-1)) 0 var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
 .onboarding__input-row {
   display: flex;
   gap: var(--space-2);
@@ -2451,6 +2457,7 @@
 
 .export-formats__footer {
   display: flex;
+  flex-wrap: wrap; /* au téléphone, « Effacer » passe sous « Restaurer » */
   align-items: center;
   gap: var(--space-3);
   padding-top: var(--space-4);
@@ -2536,6 +2543,13 @@
 }
 
 /* --- Settings Radio Group --- */
+/* Séparateur CSV, dans la carte « Exporter et sauvegarder » de la page Données */
+.data-export__delimiter {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  border: 0;
+}
+
 .settings-radio-group {
   display: flex;
   gap: var(--space-4);

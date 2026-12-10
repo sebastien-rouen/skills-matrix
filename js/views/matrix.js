@@ -3,17 +3,18 @@
  * Supports inline editing, sorting, and filtering.
  */
 
-import { getState, updateState, updateSkill, updateMember, renameSkill, updateFilters, isShareMode, isEquipeMode, getShareMemberName, on, togglePinnedSkill, togglePinnedMember } from '../state.js?v=2026.12.10.2';
-import { getCategorizedSkillNames, getAllRoles, getAllGroups, isSkillCritical, getSkillStats } from '../models/data.js?v=2026.12.10.2';
-import { renderFilters, applyFilters } from '../components/filters.js?v=2026.12.10.2';
-import { toastSuccess } from '../components/toast.js?v=2026.12.10.2';
+import { inviteTeam } from '../components/invite.js?v=2026.12.10.3';
+import { getState, updateState, updateSkill, updateMember, renameSkill, updateFilters, isShareMode, isEquipeMode, getShareMemberName, on, togglePinnedSkill, togglePinnedMember } from '../state.js?v=2026.12.10.3';
+import { getCategorizedSkillNames, getAllRoles, getAllGroups, isSkillCritical, getSkillStats } from '../models/data.js?v=2026.12.10.3';
+import { renderFilters, applyFilters } from '../components/filters.js?v=2026.12.10.3';
+import { toastSuccess } from '../components/toast.js?v=2026.12.10.3';
 import {
   getInitials, getSkillLabel, getAppetenceIcon, escapeHtml,
   SKILL_LEVELS, APPETENCE_LEVELS, downloadFile, timeAgo,
-} from '../utils/helpers.js?v=2026.12.10.2';
-import { exportCSV, exportDetailedCSV } from '../services/exporter.js?v=2026.12.10.2';
-import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.2';
-import { renderShareMemberBanner } from '../components/share-bar.js?v=2026.12.10.2';
+} from '../utils/helpers.js?v=2026.12.10.3';
+import { exportCSV, exportDetailedCSV } from '../services/exporter.js?v=2026.12.10.3';
+import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.3';
+import { renderShareMemberBanner } from '../components/share-bar.js?v=2026.12.10.3';
 
 /** @type {Object|null} Current sort configuration */
 let sortConfig = { key: null, ascending: true };
@@ -207,9 +208,12 @@ export function renderMatrixView(container) {
       </div>
       ${inShareMode ? '' : `
         <div class="page-header__actions">
+          <button class="btn btn--primary btn--sm" id="matrix-invite" title="Un lien pour que chacun remplisse sa fiche, sans compte">🔗 Inviter l’équipe</button>
+          <span class="matrix-header-exports">
           <button class="btn btn--secondary btn--sm" data-matrix-export="csv">📥 Export CSV</button>
           <button class="btn btn--secondary btn--sm" data-matrix-export="detailed">📥 Export détaillé</button>
           <button class="btn btn--secondary btn--sm" data-matrix-export="print">🖨️ Imprimer</button>
+          </span>
         </div>
       `}
     </div>
@@ -937,6 +941,7 @@ function bindMatrixEvents(container, state) {
     });
 
     onExport('print', () => window.print());
+    container.querySelector('#matrix-invite')?.addEventListener('click', () => inviteTeam());
   }
 
   // Keyboard shortcuts help
@@ -1405,7 +1410,7 @@ function openGroupsEditor(cell, memberId, state, viewContainer) {
 function persistObjectives(objectives) {
   updateState({ objectives });
   if (isEquipeMode()) {
-    import('../services/equipes.js?v=2026.12.10.2').then(({ updateObjectives }) => {
+    import('../services/equipes.js?v=2026.12.10.3').then(({ updateObjectives }) => {
       const state = getState();
       if (state.equipeId) {
         updateObjectives(state.equipeId, objectives)
@@ -1415,7 +1420,7 @@ function persistObjectives(objectives) {
   }
   const state = getState();
   if (state.activeTemplate && !isShareMode()) {
-    import('../services/templates.js?v=2026.12.10.2').then(({ updateCustomTemplate }) => {
+    import('../services/templates.js?v=2026.12.10.3').then(({ updateCustomTemplate }) => {
       updateCustomTemplate(state.activeTemplate.id, {
         members: state.members,
         categories: state.categories || {},

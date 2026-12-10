@@ -44,6 +44,7 @@
 
   /* --- Semantic Colors --- */
   --color-success: #10B981;
+  --color-success-text: #047857; /* texte de réussite sur fond clair : 5,5:1 */
   --color-warning: #F59E0B;
   --color-warning-bg: #FFFBEB;
   --color-warning-border: #FDE68A;

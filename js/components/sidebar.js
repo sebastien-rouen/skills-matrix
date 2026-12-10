@@ -3,13 +3,14 @@
  * Manages view switching and active state.
  */
 
-import { emit, getState, updateState, on, isShareMode } from '../state.js?v=2026.12.10.2';
-import { updateCustomTemplate, onTemplateSaveStatus } from '../services/templates.js?v=2026.12.10.2';
-import { confirm } from './modal.js?v=2026.12.10.2';
-import { createShareLink, listShareLinks, revokeShareLink } from '../services/share.js?v=2026.12.10.2';
-import { escapeHtml } from '../utils/helpers.js?v=2026.12.10.2';
-import { toastSuccess, toastError, toastInfo } from './toast.js?v=2026.12.10.2';
-import { openPalette } from './command-palette.js?v=2026.12.10.2';
+import { emit, getState, updateState, on, isShareMode } from '../state.js?v=2026.12.10.3';
+import { updateCustomTemplate, onTemplateSaveStatus } from '../services/templates.js?v=2026.12.10.3';
+import { confirm } from './modal.js?v=2026.12.10.3';
+import { listShareLinks, revokeShareLink } from '../services/share.js?v=2026.12.10.3';
+import { inviteTeam } from './invite.js?v=2026.12.10.3';
+import { escapeHtml } from '../utils/helpers.js?v=2026.12.10.3';
+import { toastSuccess } from './toast.js?v=2026.12.10.3';
+import { openPalette } from './command-palette.js?v=2026.12.10.3';
 
 /** @type {number|null} Debounce timer for auto-save */
 let autoSaveTimer = null;
@@ -94,7 +95,7 @@ export function renderSidebar(container) {
             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="flex-shrink: 0;">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/>
             </svg>
-            <span>Skills Matrix <span data-site-version>2026.12.10.2</span></span>
+            <span>Skills Matrix <span data-site-version>2026.12.10.3</span></span>
           </a>
         </div>
       </div>
@@ -209,8 +210,8 @@ function updateTemplatePanel() {
         </label>
       `}
       <p class="sidebar__save-status" id="sidebar-save-status" role="status" aria-live="polite"></p>
-      <button class="btn btn--sm sidebar__share-btn" id="sidebar-share-btn" title="Générer un lien de partage">
-        🔗 Partager
+      <button class="btn btn--sm sidebar__share-btn" id="sidebar-share-btn" title="Un lien pour que chacun remplisse sa fiche">
+        🔗 Inviter l’équipe
       </button>
       <div id="sidebar-share-links" class="sidebar__share-links"></div>
     </div>
@@ -227,54 +228,11 @@ function updateTemplatePanel() {
     }
   });
 
-  // Bind share button : reutilise le lien existant ou en cree un nouveau
-  const shareBtn = panel.querySelector('#sidebar-share-btn');
-  shareBtn?.addEventListener('click', async () => {
-    // Verifier si un lien existe deja
-    const existing = await listShareLinks(tpl.id);
-    let shareUrl;
-    if (existing.length > 0) {
-      shareUrl = `${window.location.origin}${window.location.pathname}?share=${existing[0].token}`;
-    } else {
-      const result = await createShareLink(tpl.id);
-      if (!result.success) {
-        toastError('Impossible de créer le lien de partage.');
-        return;
-      }
-      shareUrl = `${window.location.origin}${window.location.pathname}?share=${result.token}`;
-      loadShareLink(tpl.id);
-    }
-    await copyToClipboard(shareUrl);
-    // Feedback visuel inline : "Copié ✓" en vert pendant 2s
-    const original = shareBtn.textContent;
-    shareBtn.textContent = 'Copié ✓';
-    shareBtn.classList.add('sidebar__share-btn--copied');
-    setTimeout(() => {
-      shareBtn.textContent = original;
-      shareBtn.classList.remove('sidebar__share-btn--copied');
-    }, 2000);
-  });
+  // « Inviter l'équipe » : même geste que le bouton de la matrice (lien créé ou repris, copié, montré)
+  panel.querySelector('#sidebar-share-btn')?.addEventListener('click', () => inviteTeam());
 
   // Charger le lien existant (tous les templates, builtIn ou non)
   loadShareLink(tpl.id);
-}
-
-/**
- * Copy text to clipboard.
- * @param {string} text
- */
-async function copyToClipboard(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch {
-    // Fallback pour les contextes non-securises
-    const input = document.createElement('input');
-    input.value = text;
-    document.body.appendChild(input);
-    input.select();
-    document.execCommand('copy');
-    input.remove();
-  }
 }
 
 /**
@@ -317,6 +275,9 @@ async function loadShareLink(templateId) {
 
 /** @type {Function|null} Unsubscribe from state changes */
 let unsubAutoSave = null;
+
+// Un lien créé par « Inviter l’équipe » (matrice ou barre latérale) s’affiche tout de suite ici
+on('share:changed', (templateId) => loadShareLink(templateId));
 
 /**
  * Setup the auto-save listener for state changes.

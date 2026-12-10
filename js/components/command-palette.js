@@ -4,10 +4,10 @@
  * Navigation clavier : flèches haut/bas, Entrée pour sélectionner, Échap pour fermer.
  */
 
-import { getState } from '../state.js?v=2026.12.10.2';
-import { getCategorizedSkillNames } from '../models/data.js?v=2026.12.10.2';
-import { escapeHtml, getInitials, getSkillLabel } from '../utils/helpers.js?v=2026.12.10.2';
-import { navigateTo } from './sidebar.js?v=2026.12.10.2';
+import { getState } from '../state.js?v=2026.12.10.3';
+import { getCategorizedSkillNames } from '../models/data.js?v=2026.12.10.3';
+import { escapeHtml, getInitials, getSkillLabel } from '../utils/helpers.js?v=2026.12.10.3';
+import { navigateTo } from './sidebar.js?v=2026.12.10.3';
 
 /** @type {HTMLElement|null} Overlay actuellement affiché */
 let overlay = null;
@@ -133,11 +133,11 @@ function renderResults(query, container) {
 
   // Vues (toujours proposées si pas de recherche)
   const views = [
-    { id: 'matrix', label: 'Matrice', icon: '📊', desc: 'Vue heatmap' },
-    { id: 'dashboard', label: 'Tableau de bord', icon: '📈', desc: 'KPIs et alertes' },
-    { id: 'radar', label: 'Profil Radar', icon: '🎯', desc: 'Graphiques radar' },
-    { id: 'import', label: 'Données', icon: '📥', desc: 'Import / templates' },
-    { id: 'settings', label: 'Paramètres', icon: '⚙️', desc: 'Configuration' },
+    { id: 'matrix', label: 'Matrice', icon: '📊', desc: 'Qui sait quoi, en un coup d’œil' },
+    { id: 'dashboard', label: 'Tableau de bord', icon: '📈', desc: 'Indicateurs, risques et actions' },
+    { id: 'radar', label: 'Profil Radar', icon: '🎯', desc: 'Comparer des profils' },
+    { id: 'import', label: 'Données', icon: '📥', desc: 'Importer, exporter, sauvegarder, modèles' },
+    { id: 'settings', label: 'Paramètres', icon: '⚙️', desc: 'Catégories, membres, groupes, objectifs, seuils' },
   ];
 
   if (!q) {

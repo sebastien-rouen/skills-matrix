@@ -7,12 +7,12 @@
  *   5. Détail : Répartition par catégorie (collapsible) + Plan individuel
  */
 
-import { getState, togglePinnedSkill, togglePinnedMember } from '../state.js?v=2026.12.10.2';
-import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.2';
-import { escapeHtml, average, getSkillLabel, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.2';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.2';
-import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.2';
-import { buildMatrixHash } from './matrix.js?v=2026.12.10.2';
+import { getState, togglePinnedSkill, togglePinnedMember } from '../state.js?v=2026.12.10.3';
+import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.3';
+import { escapeHtml, average, getSkillLabel, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.3';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.3';
+import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.3';
+import { buildMatrixHash } from './matrix.js?v=2026.12.10.3';
 
 // ── Memoization getSkillStats ────────────────────────────────────────────────
 let _statsCacheRef = null;

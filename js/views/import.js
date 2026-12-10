@@ -3,16 +3,17 @@
  * Provides a textarea, preview, and import actions.
  */
 
-import { getState, addMembers, replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.2';
-import { navigateTo } from '../components/sidebar.js?v=2026.12.10.2';
-import { parseImportData, validateImport, generateTemplate } from '../services/importer.js?v=2026.12.10.2';
-import { buildCategories, getAllSkillNames } from '../models/data.js?v=2026.12.10.2';
-import { toastSuccess, toastWarning } from '../components/toast.js?v=2026.12.10.2';
-import { confirm, promptCreateTemplate } from '../components/modal.js?v=2026.12.10.2';
-import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.2';
-import { downloadFile, escapeHtml, SKILL_LEVELS, APPETENCE_LEVELS } from '../utils/helpers.js?v=2026.12.10.2';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.2';
-import { getCustomTemplates, loadCustomTemplate, deleteCustomTemplate, saveCustomTemplate, exportTemplateAsFile, importTemplateFromFile } from '../services/templates.js?v=2026.12.10.2';
+import { getState, addMembers, replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.3';
+import { navigateTo } from '../components/sidebar.js?v=2026.12.10.3';
+import { parseImportData, validateImport, generateTemplate } from '../services/importer.js?v=2026.12.10.3';
+import { buildCategories, getAllSkillNames } from '../models/data.js?v=2026.12.10.3';
+import { toastSuccess, toastWarning } from '../components/toast.js?v=2026.12.10.3';
+import { confirm, promptCreateTemplate } from '../components/modal.js?v=2026.12.10.3';
+import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.3';
+import { downloadFile, escapeHtml, SKILL_LEVELS, APPETENCE_LEVELS } from '../utils/helpers.js?v=2026.12.10.3';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.3';
+import { exportSectionHtml, sourcesSectionHtml, wireDataTransferSections } from './data-transfer.js?v=2026.12.10.3';
+import { getCustomTemplates, loadCustomTemplate, deleteCustomTemplate, saveCustomTemplate, exportTemplateAsFile, importTemplateFromFile } from '../services/templates.js?v=2026.12.10.3';
 
 
 /** @type {Object|null} Last parse result for preview */
@@ -30,7 +31,7 @@ export function renderImportView(container) {
     <div class="page-header">
       <div>
         <h1 class="page-header__title">Données</h1>
-        <p class="page-header__subtitle">Collez un tableur, ou chargez un modèle d’équipe ou une démo</p>
+        <p class="page-header__subtitle">Importer, exporter, sauvegarder ; modèles d’équipe et démos</p>
       </div>
       <div class="page-header__actions">
         <button class="btn btn--secondary btn--sm" id="import-template-btn">
@@ -152,6 +153,9 @@ Marie Martin;Tech Lead;Architecture, DevOps;Mission Y;3/2;4/3;2/0"
       </div>
     </div>
 
+    <!-- Exporter et sauvegarder (venu des Paramètres) -->
+    ${exportSectionHtml(state)}
+
     <!-- Custom Templates -->
     <div class="card" style="margin-bottom: var(--space-6);">
       <div class="card__header">
@@ -170,6 +174,9 @@ Marie Martin;Tech Lead;Architecture, DevOps;Mission Y;3/2;4/3;2/0"
         <p style="font-size: var(--font-size-xs); color: var(--color-text-tertiary);">Chargement...</p>
       </div>
     </div>
+
+    <!-- Sources externes (API) -->
+    ${sourcesSectionHtml()}
 
     <!-- Demo Scenarios -->
     <div class="card" style="margin-bottom: var(--space-6);">
@@ -200,6 +207,7 @@ Marie Martin;Tech Lead;Architecture, DevOps;Mission Y;3/2;4/3;2/0"
   `;
 
   bindImportEvents(container);
+  wireDataTransferSections(container, () => renderImportView(container));
 }
 
 /**

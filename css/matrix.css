@@ -1300,7 +1300,7 @@ th:hover .pin-btn,
   }
 
   /* Les exports passent dans le panneau */
-  .page-header:has(~ .matrix-tools-toggle) .page-header__actions {
+  .page-header:has(~ .matrix-tools-toggle) .matrix-header-exports {
     display: none;
   }
 

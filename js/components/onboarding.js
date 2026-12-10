@@ -3,13 +3,13 @@
  * Provides quick-start demos and a simple form to create a first matrix.
  */
 
-import { createMember, createSkillEntry } from '../models/data.js?v=2026.12.10.2';
-import { replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.2';
-import { navigateTo } from './sidebar.js?v=2026.12.10.2';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.2';
-import { toastSuccess } from './toast.js?v=2026.12.10.2';
-import { confirm } from './modal.js?v=2026.12.10.2';
-import { escapeHtml } from '../utils/helpers.js?v=2026.12.10.2';
+import { createMember, createSkillEntry } from '../models/data.js?v=2026.12.10.3';
+import { replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.3';
+import { navigateTo } from './sidebar.js?v=2026.12.10.3';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.3';
+import { toastSuccess } from './toast.js?v=2026.12.10.3';
+import { confirm } from './modal.js?v=2026.12.10.3';
+import { escapeHtml } from '../utils/helpers.js?v=2026.12.10.3';
 
 /** Pre-built skill packs for quick setup */
 const SKILL_TEMPLATES = {
@@ -95,10 +95,11 @@ function buildHTML(memberNames, selectedSkills, activeTemplates) {
 
         <!-- Members -->
         <div class="onboarding__field">
-          <label class="onboarding__label">Membres de l'équipe</label>
+          <label class="onboarding__label" for="onboarding-member-input">Membres de l’équipe</label>
+          <p class="onboarding__hint" id="onboarding-member-hint">Un nom, ou toute la liste d’un coup : « Alice, Bruno, Chloé » ou un nom par ligne.</p>
           <div class="onboarding__input-row">
             <input type="text" class="onboarding__input" id="onboarding-member-input"
-                   placeholder="Prénom Nom" maxlength="60" />
+                   placeholder="Prénom Nom" aria-describedby="onboarding-member-hint" />
             <button class="onboarding__add-btn" id="onboarding-add-member">Ajouter</button>
           </div>
           <div class="onboarding__chips" id="onboarding-member-chips">
@@ -193,14 +194,15 @@ function bindEvents(container, memberNames, selectedSkills, customSkills, active
   const memberInput = container.querySelector('#onboarding-member-input');
   const addMemberBtn = container.querySelector('#onboarding-add-member');
 
-  const addMember = () => {
-    const name = memberInput.value.trim();
-    if (!name) return;
-    if (memberNames.includes(name)) {
+  // Une liste collée (virgules, points-virgules, tabulations ou retours à la ligne) ajoute tout le monde d'un coup
+  const addNames = (raw) => {
+    const names = raw.split(/[,;\t\r\n]+/).map(n => n.trim().slice(0, 60)).filter(Boolean);
+    const fresh = [...new Set(names)].filter(n => !memberNames.includes(n));
+    if (fresh.length === 0) {
       memberInput.select();
       return;
     }
-    memberNames.push(name);
+    memberNames.push(...fresh);
     render();
     // Re-focus after render
     setTimeout(() => {
@@ -209,9 +211,18 @@ function bindEvents(container, memberNames, selectedSkills, customSkills, active
     }, 0);
   };
 
+  const addMember = () => addNames(memberInput.value);
+
   addMemberBtn?.addEventListener('click', addMember);
   memberInput?.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { e.preventDefault(); addMember(); }
+  });
+  // Un champ d'une ligne écrase les retours à la ligne collés : on lit le presse-papiers soi-même
+  memberInput?.addEventListener('paste', (e) => {
+    const text = e.clipboardData?.getData('text') || '';
+    if (!/[,;\t\n]/.test(text)) return;
+    e.preventDefault();
+    addNames(text); // pas via le champ : un champ d'une ligne retire les retours à la ligne
   });
 
   // --- Remove member ---
