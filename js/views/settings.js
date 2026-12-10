@@ -3,13 +3,14 @@
  * Exporter, sauvegarder et les sources externes vivent dans la page Données (views/data-transfer.js) depuis le 2026-12-10.
  */
 
-import { getState, updateState, updateCategories, updateSettings, updateMember, removeMember, replaceMembers, addMembers, removeSkill, renameGroup, removeGroup, isEquipeMode, isShareMode } from '../state.js?v=2026.12.10.5';
-import { getAllSkillNames, getCategorizedSkillNames, getAllGroups, getAllRoles, getAllAppetences, createMember, getSkillStats } from '../models/data.js?v=2026.12.10.5';
-import { toastSuccess, toastError, toastWarning, toastInfo, toastUndo } from '../components/toast.js?v=2026.12.10.5';
-import { updateCustomTemplate } from '../services/templates.js?v=2026.12.10.5';
-import { saveSharedCategories } from '../services/share.js?v=2026.12.10.5';
-import { showModal, closeModal } from '../components/modal.js?v=2026.12.10.5';
-import { escapeHtml, debounce } from '../utils/helpers.js?v=2026.12.10.5';
+import { getState, updateState, updateCategories, updateSettings, updateMember, removeMember, replaceMembers, addMembers, removeSkill, renameGroup, removeGroup, isEquipeMode, isShareMode } from '../state.js?v=2026.12.10.6';
+import { getAllSkillNames, getCategorizedSkillNames, getAllGroups, getAllRoles, getAllAppetences, createMember, getSkillStats } from '../models/data.js?v=2026.12.10.6';
+import { toastSuccess, toastError, toastWarning, toastInfo, toastUndo } from '../components/toast.js?v=2026.12.10.6';
+import { updateCustomTemplate } from '../services/templates.js?v=2026.12.10.6';
+import { saveSharedCategories } from '../services/share.js?v=2026.12.10.6';
+import { showModal, closeModal } from '../components/modal.js?v=2026.12.10.6';
+import { escapeHtml, debounce } from '../utils/helpers.js?v=2026.12.10.6';
+import { ICONS } from '../components/icons.js?v=2026.12.10.6';
 
 // ============================================================
 // Helpers
@@ -41,7 +42,7 @@ function deleteWithUndo(message, mutate) {
 function syncObjectivesToPb(objectives) {
   const state = getState();
   if (!isEquipeMode() || !state.equipeId) return;
-  import('../services/equipes.js?v=2026.12.10.5').then(({ updateObjectives }) => {
+  import('../services/equipes.js?v=2026.12.10.6').then(({ updateObjectives }) => {
     updateObjectives(state.equipeId, objectives)
       .catch(err => console.warn('[Settings] Sync objectifs PB echoue :', err));
   });
@@ -261,7 +262,7 @@ function renderShareReferentielView(container) {
 function renderSummary(hasData) {
   const links = SECTIONS
     .filter(s => !s.needsData || hasData)
-    .map(s => `<a class="settings-summary__link" href="#${s.id}" data-target="${s.id}"><span class="settings-summary__icon">${s.icon}</span><span class="settings-summary__label">${s.label}</span></a>`)
+    .map(s => `<a class="settings-summary__link" href="#${s.id}" data-target="${s.id}"><span class="settings-summary__label">${s.label}</span></a>`)
     .join('');
 
   return `
@@ -321,9 +322,9 @@ function renderCategoryCard(state) {
   return `
     <div class="card settings-card settings-card--categories" id="settings-categories">
       <div class="card__header">
-        <h3 class="card__title"><span class="card__title-icon">🏷️</span> Gestion des catégories</h3>
+        <h3 class="card__title">Gestion des catégories</h3>
         <div style="display: flex; gap: var(--space-2);">
-          <button class="btn btn--ghost btn--sm" id="settings-copy-slack" title="Copier le référentiel en texte, à coller dans Slack, Teams ou un e-mail">📋 Copier en texte</button>
+          <button class="btn btn--ghost btn--sm" id="settings-copy-slack" title="Copier le référentiel en texte, à coller dans Slack, Teams ou un e-mail">${ICONS.copy} Copier en texte</button>
           <button class="btn btn--secondary btn--sm" id="settings-auto-categorize">Auto-categoriser</button>
         </div>
       </div>
@@ -360,7 +361,7 @@ function renderMemberCard(state) {
             <button class="btn btn--ghost btn--sm member-edit-btn" aria-label="Modifier le membre" title="Modifier">✏️</button>
             <button class="btn btn--ghost btn--sm member-save-btn" aria-label="Enregistrer les modifications" title="Enregistrer" style="display: none;">✅</button>
             <button class="btn btn--ghost btn--sm member-cancel-btn" aria-label="Annuler les modifications" title="Annuler" style="display: none;">❌</button>
-            <button class="btn btn--ghost btn--sm member-delete-btn" aria-label="Supprimer le membre" title="Supprimer">🗑</button>
+            <button class="btn btn--ghost btn--sm member-delete-btn" aria-label="Supprimer le membre" title="Supprimer">${ICONS.trash}</button>
           </div>
         </div>
         <div class="settings-member-card__fields">
@@ -390,7 +391,7 @@ function renderMemberCard(state) {
   return `
     <div class="card settings-card settings-card--members" id="settings-members">
       <div class="card__header">
-        <h3 class="card__title"><span class="card__title-icon">👥</span> Gestion des membres</h3>
+        <h3 class="card__title">Gestion des membres</h3>
         <span class="badge badge--info">${state.members.length} membre${state.members.length > 1 ? 's' : ''}</span>
       </div>
       <div class="settings-members-grid">
@@ -448,7 +449,7 @@ function renderGroupsCard(state) {
         <div class="group-row__avatars">${avatars}${extra}</div>
         <div class="group-row__actions">
           <button class="btn btn--ghost btn--sm group-rename-btn" data-group="${escapeHtml(g)}" title="Renommer">✏️</button>
-          <button class="btn btn--ghost btn--sm group-delete-btn" data-group="${escapeHtml(g)}" title="Supprimer">🗑</button>
+          <button class="btn btn--ghost btn--sm group-delete-btn" data-group="${escapeHtml(g)}" title="Supprimer">${ICONS.trash}</button>
         </div>
       </div>
     `;
@@ -487,7 +488,7 @@ function renderGroupsCard(state) {
   return `
     <div class="card settings-card settings-card--groups" id="settings-groups">
       <div class="card__header">
-        <h3 class="card__title"><span class="card__title-icon">📂</span> Gestion des groupes</h3>
+        <h3 class="card__title">Gestion des groupes</h3>
         <span class="badge badge--info">${groups.length} groupe${groups.length > 1 ? 's' : ''}</span>
       </div>
 
@@ -590,7 +591,7 @@ function renderObjectivesCard(state) {
   return `
     <div class="card settings-card settings-card--objectives" id="settings-objectives">
       <div class="card__header">
-        <h3 class="card__title"><span class="card__title-icon">🎯</span> Objectifs d'équipe</h3>
+        <h3 class="card__title">Objectifs d'équipe</h3>
         <span class="badge badge--info">${defined.length} défini${defined.length > 1 ? 's' : ''}</span>
       </div>
       <p class="settings-card__description">Définissez un nombre minimum de Confirmés/Experts par compétence. La progression s’affiche dans le tableau de bord.</p>
@@ -617,7 +618,7 @@ function renderThresholdsCard(settings) {
   return `
     <div class="card settings-card settings-card--thresholds" id="settings-thresholds">
       <div class="card__header">
-        <h3 class="card__title"><span class="card__title-icon">⚙️</span> Seuils & Affichage</h3>
+        <h3 class="card__title">Seuils & Affichage</h3>
       </div>
       <div class="settings-thresholds-grid">
         <div class="settings-field">

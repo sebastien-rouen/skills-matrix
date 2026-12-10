@@ -4,14 +4,15 @@
  * and critical skill indicators.
  */
 
-import { getState } from '../state.js?v=2026.12.10.5';
-import { getCategorizedSkillNames, isSkillCritical, getSkillStats, getAllGroups } from '../models/data.js?v=2026.12.10.5';
-import { toastWarning, toastSuccess } from '../components/toast.js?v=2026.12.10.5';
+import { getState } from '../state.js?v=2026.12.10.6';
+import { ICONS } from '../components/icons.js?v=2026.12.10.6';
+import { getCategorizedSkillNames, isSkillCritical, getSkillStats, getAllGroups } from '../models/data.js?v=2026.12.10.6';
+import { toastWarning, toastSuccess } from '../components/toast.js?v=2026.12.10.6';
 import {
   getInitials, escapeHtml, getSkillLabel, getAppetenceIcon, average,
   SKILL_LEVELS, APPETENCE_LEVELS, MEMBER_COLORS,
-} from '../utils/helpers.js?v=2026.12.10.5';
-import { buildMatrixHash } from './matrix.js?v=2026.12.10.5';
+} from '../utils/helpers.js?v=2026.12.10.6';
+import { buildMatrixHash } from './matrix.js?v=2026.12.10.6';
 
 /** Max number of simultaneously selected members */
 const MAX_SELECTED = 5;
@@ -119,7 +120,7 @@ export function renderRadarView(container) {
         <p class="page-header__subtitle">Visualisation multi-profils et analyse des compétences</p>
       </div>
       <div class="page-header__actions">
-        <button class="btn btn--secondary btn--sm" id="radar-export-png">📷 Export PNG</button>
+        <button class="btn btn--secondary btn--sm" id="radar-export-png">${ICONS.camera} Export PNG</button>
       </div>
     </div>
 
@@ -261,7 +262,7 @@ function renderSingleProfile(member, radarSkills, criticalSet) {
         <div class="radar-profile-stat__label">Confirmé</div>
       </div>
       <div class="radar-profile-stat">
-        <div class="radar-profile-stat__value" style="color: #C4B5FD;">${motivatedCount}</div>
+        <div class="radar-profile-stat__value" style="color: #C2410C;">${motivatedCount}</div>
         <div class="radar-profile-stat__label">Motivé</div>
       </div>
       <div class="radar-profile-stat">
@@ -595,7 +596,7 @@ function drawRadarChart(selectedMembers, allMembers, skills, showAvg, criticalSe
 
   // Point label colors: red for critical skills
   const pointLabelColors = skills.map(s =>
-    criticalSet.has(s) ? '#EF4444' : '#334155'
+    criticalSet.has(s) ? '#B91C1C' : '#36433B'
   );
 
   const ctx = canvas.getContext('2d');

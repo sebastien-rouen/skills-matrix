@@ -1,22 +1,35 @@
-# 📊 Skills Matrix
+# Skills Matrix
 
-> La matrice de compétences de votre équipe, en un coup d'œil.
-> Repérez les compétences portées par une seule personne, comparez les profils, priorisez les formations.
-> Sans framework, sans étape de build, sans aucune dépendance npm.
+> **Qui sait quoi dans votre équipe ?** Une matrice de compétences à remplir ensemble, qui montre ce qui repose sur une
+> seule personne et dit qui former, avec qui.
+> Libre (MIT), auto-hébergée, en français, sans compte et sans aucune dépendance npm.
 
-![Matrice de compétences](screenshots/matrice.jpg)
+![La matrice de compétences : une ligne par personne, une colonne par compétence, du vert clair (débutant) au vert sapin (expert)](screenshots/matrice.jpg)
 
 ---
 
-## 💡 Pourquoi ?
+## En trois gestes
 
-Chaque équipe a un tableur de compétences qui dort dans un Drive. Skills Matrix en fait un outil vivant :
+1. **Créez l'équipe** : collez la liste des prénoms (« Alice, Bruno, Chloé » ou un nom par ligne), choisissez un pack
+   de compétences. Ou collez directement votre tableur Excel / Google Sheets.
+2. **Invitez l'équipe** : le bouton jaune « Inviter l'équipe » copie un lien. Chacun remplit **sa** fiche, sans
+   compte, même au téléphone : son niveau (0 à 4) et son envie d'apprendre (l'appétence, 0 à 3).
+3. **Lisez le tableau de bord ensemble** : les compétences tenues par une seule personne (le « bus factor »), les
+   actions prioritaires, et les personnes ressources vers qui se tourner.
 
-- 📋 **Collez votre tableur** depuis Excel ou Google Sheets : c'est importé ;
-- 🔍 **Voyez en deux secondes** qui maîtrise quoi, grâce à la carte de chaleur ;
-- 🚨 **Repérez les risques** : une compétence critique tenue par une seule personne (le « bus factor ») ;
-- 🎯 **Comparez les profils** sur des radars superposés ;
-- 🔗 **Faites remplir chacun sa fiche** par un lien de partage, sans compte.
+> 🎬 **Pas encore d'équipe ?** La **démo guidée** (2 minutes) vous fait visiter l'outil sur une équipe fictive, en
+> éclairant les vrais boutons : bouton « Voir la démo guidée » de l'accueil, ou l'adresse `http://localhost:5500/?demo`.
+> Rien n'est enregistré pendant la démo.
+
+![La démo guidée : Camille, manager fictive, présente le tableau de bord, avec le « pourquoi » et le « comment faire »](screenshots/demo.jpg)
+
+### Ce qui le distingue d'un tableur
+
+- **Le niveau ET l'envie** : on voit ce que chacun sait, et ce qu'il veut apprendre.
+- **Il dit quoi faire** : chaque compétence fragile vient avec une action (qui peut transmettre, qui est motivé).
+- **Il ne classe personne** : pas de podium ni de note ; on cherche qui peut aider, pas qui est le meilleur.
+- **Tout reste chez vous** : navigateur ou base locale, aucun appel extérieur, utilisable hors ligne.
+- **Lisible par tous** : une seule couleur en cinq clartés, le chiffre écrit dans chaque case (daltoniens compris).
 
 ---
 
@@ -71,31 +84,24 @@ L'application marche aussi comme un simple site statique : les données restent 
 
 ---
 
-## ✨ Fonctionnalités
+## ✨ Les écrans
 
-| Vue | Ce qu'on y fait |
+| Écran | Ce qu'on y fait |
 |---|---|
-| 🗂️ **Matrice** | Carte de chaleur membres × compétences, saisie directe (niveau et appétence), commentaires, tri sur plusieurs colonnes, vue transposée, mode compact |
-| 📈 **Tableau de bord** | Indicateurs de couverture, alertes « bus factor », appétences, comparaison entre groupes, priorités de formation, mentorat |
-| 🕸️ **Radar** | Profil d'un membre, comparaison jusqu'à cinq profils, moyenne de l'équipe en surimpression |
-| 📥 **Données** | Collage depuis un tableur, fichier CSV, démos, modèles d'équipe |
-| ⚙️ **Paramètres** | Seuils de criticité, objectifs par compétence, catégories et groupes, affectation en masse, exports |
+| **Matrice** | Remplir et lire : un clic sur une case (ou un chiffre au clavier), tri, filtres, vue transposée, mode compact |
+| **Tableau de bord** | Bus factor, actions prioritaires, appétences, personnes ressources, comparaison de groupes, plans de progression |
+| **Profil Radar** | Le profil d'une personne, jusqu'à cinq profils superposés, la moyenne de l'équipe |
+| **Données** | Importer (collage, CSV), exporter (CSV, JSON, Markdown, Excel), sauvegarder, modèles d'équipe, démos |
+| **Paramètres** | Catégories, membres, groupes, objectifs par compétence, seuils d'alerte |
 
-Et partout :
-
-- 🔎 filtres (recherche, catégorie, rôle, groupe, niveau, criticité), gardés dans l'adresse :
-  `#matrix?cat=Frontend&search=react` se partage tel quel ;
-- 📌 épingles : les compétences et les membres à surveiller, en haut du tableau de bord ;
-- ⌨️ palette de commandes (`Ctrl+K` / `Cmd+K`) ;
-- 📤 exports CSV, JSON (sauvegarde complète, réimportable), Markdown et Excel mis en forme ;
-- 🔗 **liens de partage** : chacun choisit son nom et remplit sa propre fiche, sans compte ;
-- 👥 **mode équipe** (`?equipe=CODE`) : l'équipe lue dans PocketBase, mise à jour en temps réel.
+Et partout : les filtres gardés dans l'adresse (`#matrix?cat=Frontend&search=react` se partage tel quel), les
+épingles, la palette de commandes (`Ctrl+K`), le **mode équipe** en temps réel (`?equipe=CODE`).
 
 ### 🖼️ Aperçu
 
-| Tableau de bord | Radar |
+| Tableau de bord : les actions prioritaires | Profil Radar |
 |---|---|
-| ![Tableau de bord](screenshots/dashboard.jpg) | ![Radar](screenshots/radar.jpg) |
+| ![Tableau de bord : chaque compétence à risque en lame de poteau jaune, avec qui peut transmettre et qui est motivé](screenshots/dashboard.jpg) | ![Profil radar d'une personne et ses compétences](screenshots/radar.jpg) |
 
 ---
 
@@ -135,14 +141,14 @@ Chaque cellule de compétence s'écrit **`niveau/appétence`** : `3/2` = Confirm
 ```
 skills-matrix/
 ├── index.html              Point d'entrée unique (navigation par #vue)
-├── css/                    Styles (variables, base, composants, matrice, graphiques) + fonts/ (Inter, en local)
+├── css/                    Styles (jetons dans variables.css) + fonts/ (Inter, Barlow Condensed, en local)
 ├── js/
 │   ├── app.js              Démarrage, navigation, modes partage et équipe
 │   ├── state.js            Magasin central (abonnement / publication)
 │   ├── models/data.js      Modèle de données, validation, statistiques
 │   ├── services/           Stockage, import, exports, PocketBase, partage, démos (sans accès au DOM)
 │   ├── views/              Une vue par écran : renderXxxView(container)
-│   ├── components/         Barre latérale, filtres, modales, notifications, palette de commandes
+│   ├── components/         Barre latérale, démo guidée, invitation, icônes, modales, notifications
 │   ├── utils/helpers.js    Fonctions utilitaires pures
 │   └── vendor/             Chart.js, SDK PocketBase, xlsx-js-style (versions figées, voir LICENCES.md)
 └── bdd/
@@ -153,7 +159,8 @@ skills-matrix/
 ```
 
 Aucune bibliothèque n'est chargée depuis Internet : l'application marche hors ligne. Pour contribuer, voir
-[CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](CONTRIBUTING.md) ; pour l'interface (couleurs, typographie, composants), [DESIGN.md](DESIGN.md) ; pour
+le produit (à qui il sert, ses principes), [PRODUCT.md](PRODUCT.md).
 
 ---
 
@@ -169,17 +176,17 @@ modèle) sont ouvertes à quiconque atteint le port. Gardez-le sur votre réseau
 n'ouvre à Internet que les routes des invités (`/api/share/<jeton>`).
 
 **Comment sauvegarder ?**
-Paramètres → Exporter → JSON : une sauvegarde complète, réimportable. Avec `npm start`, copiez aussi `bdd/pb_data/`.
+Données → Exporter et sauvegarder → JSON : une sauvegarde complète, réimportable. Avec `npm start`, copiez aussi `bdd/pb_data/`.
 
 **Comment repartir de zéro ?**
-Paramètres, tout en bas : « Réinitialiser les données ». Pour la base : arrêtez le site et supprimez `bdd/pb_data/`.
+Données → Exporter et sauvegarder : « Effacer toutes les données ». Pour la base : arrêtez le site et supprimez `bdd/pb_data/`.
 
 **Et sur téléphone ?**
-L'interface s'adapte ; la matrice défile horizontalement.
+Oui : la fiche de l'invité est pensée pour le téléphone ; la matrice défile horizontalement, les filtres se replient.
 
 ---
 
 ## 📄 Licence
 
 [MIT](LICENSE). Bibliothèques incluses : Chart.js (MIT), SDK PocketBase (MIT), xlsx-js-style (Apache 2.0),
-police Inter (SIL OFL 1.1) — détails dans [js/vendor/LICENCES.md](js/vendor/LICENCES.md).
+polices Inter et Barlow Condensed (SIL OFL 1.1) — détails dans [js/vendor/LICENCES.md](js/vendor/LICENCES.md).

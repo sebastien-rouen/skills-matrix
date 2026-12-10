@@ -45,11 +45,11 @@ export function getInitials(name) {
  */
 // Rampe d’une seule teinte : mêmes valeurs que --color-level-* (variables.css) et que l’export Excel
 export const SKILL_LEVELS = [
-  { value: 0, label: 'Aucun',          labelEn: 'None',         color: '#F1F5F9', textColor: '#475569' },
-  { value: 1, label: 'Débutant',       labelEn: 'Beginner',     color: '#CCFBF1', textColor: '#115E59' },
-  { value: 2, label: 'Intermédiaire',  labelEn: 'Intermediate', color: '#5EEAD4', textColor: '#134E4A' },
-  { value: 3, label: 'Confirmé',       labelEn: 'Confirmed',    color: '#0F766E', textColor: '#FFFFFF' },
-  { value: 4, label: 'Expert',         labelEn: 'Expert',       color: '#134E4A', textColor: '#FFFFFF' },
+  { value: 0, label: 'Aucun',          labelEn: 'None',         color: '#F1F4F2', textColor: '#4B5A51' },
+  { value: 1, label: 'Débutant',       labelEn: 'Beginner',     color: '#DCEEE2', textColor: '#134A31' },
+  { value: 2, label: 'Intermédiaire',  labelEn: 'Intermediate', color: '#8CC5A2', textColor: '#0F3B28' },
+  { value: 3, label: 'Confirmé',       labelEn: 'Confirmed',    color: '#1F7049', textColor: '#FFFFFF' },
+  { value: 4, label: 'Expert',         labelEn: 'Expert',       color: '#0E3523', textColor: '#FFFFFF' },
 ];
 
 /**
@@ -66,8 +66,8 @@ export const APPETENCE_LEVELS = [
  * Color palette for multi-member radar overlays (up to 6 members).
  */
 export const MEMBER_COLORS = [
-  { bg: 'rgba(59, 130, 246, 0.12)',  border: 'rgba(59, 130, 246, 0.8)',  point: '#3B82F6', label: 'Bleu' },
-  { bg: 'rgba(16, 185, 129, 0.12)',  border: 'rgba(16, 185, 129, 0.8)',  point: '#10B981', label: 'Vert' },
+  { bg: 'rgba(31, 112, 73, 0.12)',  border: 'rgba(31, 112, 73, 0.85)',  point: '#1F7049', label: 'Sapin' },
+  { bg: 'rgba(37, 99, 235, 0.12)',  border: 'rgba(37, 99, 235, 0.8)',  point: '#2563EB', label: 'Bleu' },
   { bg: 'rgba(245, 158, 11, 0.12)',  border: 'rgba(245, 158, 11, 0.8)',  point: '#F59E0B', label: 'Orange' },
   { bg: 'rgba(139, 92, 246, 0.12)',  border: 'rgba(139, 92, 246, 0.8)',  point: '#8B5CF6', label: 'Violet' },
   { bg: 'rgba(236, 72, 153, 0.12)',  border: 'rgba(236, 72, 153, 0.8)',  point: '#EC4899', label: 'Rose' },

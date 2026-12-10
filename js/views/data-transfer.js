@@ -4,19 +4,19 @@
  * pose ces sections avec exportSectionHtml() et sourcesSectionHtml(), puis les câble avec wireDataTransferSections().
  */
 
-import { getState, updateSettings, replaceMembers } from '../state.js?v=2026.12.10.5';
-import { getAllSkillNames } from '../models/data.js?v=2026.12.10.5';
-import { exportJSON, parseJSON, exportMarkdown } from '../services/exporter.js?v=2026.12.10.5';
-import { exportXLSX, loadXlsxLibrary } from '../services/exporter-xlsx.js?v=2026.12.10.5';
+import { getState, updateSettings, replaceMembers } from '../state.js?v=2026.12.10.6';
+import { getAllSkillNames } from '../models/data.js?v=2026.12.10.6';
+import { exportJSON, parseJSON, exportMarkdown } from '../services/exporter.js?v=2026.12.10.6';
+import { exportXLSX, loadXlsxLibrary } from '../services/exporter-xlsx.js?v=2026.12.10.6';
 import {
   loadApiSources, addApiSource, removeApiSource,
   testConnection, convertApiDataToMembers, convertApiDataToSkills,
   applyGroupsToMembers, SOURCE_TYPES, getSourceTypeLabel,
-} from '../services/api-source.js?v=2026.12.10.5';
-import { toastSuccess, toastError, toastWarning, toastInfo } from '../components/toast.js?v=2026.12.10.5';
-import { confirm, showModal } from '../components/modal.js?v=2026.12.10.5';
-import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.5';
-import { downloadFile, escapeHtml } from '../utils/helpers.js?v=2026.12.10.5';
+} from '../services/api-source.js?v=2026.12.10.6';
+import { toastSuccess, toastError, toastWarning, toastInfo } from '../components/toast.js?v=2026.12.10.6';
+import { confirm, showModal } from '../components/modal.js?v=2026.12.10.6';
+import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.6';
+import { downloadFile, escapeHtml } from '../utils/helpers.js?v=2026.12.10.6';
 
 /**
  * Affiche une modale de previsualisation avant telechargement.
@@ -154,7 +154,7 @@ function apiSourcesCardHtml() {
   return `
     <div class="card settings-card" id="data-sources">
       <div class="card__header">
-        <h3 class="card__title"><span class="card__title-icon">🔌</span> Sources externes (API)</h3>
+        <h3 class="card__title">Sources externes (API)</h3>
         <span class="badge badge--neutral">${sources.length}</span>
       </div>
       <p style="font-size: var(--font-size-xs); color: var(--color-text-secondary); margin-bottom: var(--space-4);">
@@ -223,7 +223,7 @@ function exportCardHtml(hasData, settings) {
   return `
     <div class="card settings-card" id="data-export">
       <div class="card__header">
-        <h3 class="card__title"><span class="card__title-icon">📤</span> Exporter et sauvegarder</h3>
+        <h3 class="card__title">Exporter et sauvegarder</h3>
       </div>
       ${hasData ? `
         <div class="export-formats">
@@ -342,7 +342,7 @@ export function wireDataTransferSections(container, rerender) {
       );
       if (!confirmed) return;
 
-      const { setState } = await import('../state.js?v=2026.12.10.5');
+      const { setState } = await import('../state.js?v=2026.12.10.6');
       setState(data);
       toastSuccess(`Sauvegarde importée : ${n} membre${n > 1 ? 's' : ''}.`);
     } catch (err) {
@@ -359,7 +359,7 @@ export function wireDataTransferSections(container, rerender) {
     );
     if (!confirmed) return;
 
-    const { resetState } = await import('../state.js?v=2026.12.10.5');
+    const { resetState } = await import('../state.js?v=2026.12.10.6');
     resetState();
     toastWarning('Toutes les données ont été effacées.');
   });

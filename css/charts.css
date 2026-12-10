@@ -137,15 +137,15 @@
   padding: 0 var(--space-3) var(--space-2);
 }
 
-.alert-group--info .alert-group__header { background: #DBEAFE; }
-.alert-group--info .alert-group__title { color: #1E40AF; }
-.alert-group--info .alert-group__count { background: #3B82F6; color: #fff; }
-.alert-group--info .alert-group__desc { color: #1D4ED8; }
+.alert-group--info .alert-group__header { background: var(--color-bg-tertiary); }
+.alert-group--info .alert-group__title { color: var(--color-primary-900); }
+.alert-group--info .alert-group__count { background: var(--color-primary-700); color: #fff; }
+.alert-group--info .alert-group__desc { color: var(--color-text-secondary); }
 
-.alert-group--success .alert-group__header { background: #D1FAE5; }
-.alert-group--success .alert-group__title { color: #065F46; }
-.alert-group--success .alert-group__count { background: #10B981; color: #fff; }
-.alert-group--success .alert-group__desc { color: #047857; }
+.alert-group--success .alert-group__header { background: var(--color-primary-100); }
+.alert-group--success .alert-group__title { color: var(--color-primary-800); }
+.alert-group--success .alert-group__count { background: var(--color-primary-500); color: #fff; }
+.alert-group--success .alert-group__desc { color: var(--color-primary-700); }
 
 .alert-group__items {
   display: grid;
@@ -178,8 +178,8 @@
   box-shadow: var(--shadow-sm);
 }
 
-.alert-card--info { border-color: #BFDBFE; background: #F8FAFF; }
-.alert-card--success { border-color: #A7F3D0; background: #F0FDF4; }
+.alert-card--info { border-color: var(--color-border); background: var(--color-surface); }
+.alert-card--success { border-color: var(--color-primary-200); background: var(--color-primary-50); }
 
 .alert-card__people {
   display: flex;
@@ -198,9 +198,9 @@
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
   white-space: nowrap;
-  background: #ECFDF5;
-  border: 1px solid #A7F3D0;
-  color: #065F46;
+  background: var(--color-primary-50);
+  border: 1px solid var(--color-primary-200);
+  color: var(--color-primary-800);
 }
 
 .alert-card__chip-avatar {
@@ -210,7 +210,7 @@
   width: 16px;
   height: 16px;
   border-radius: var(--radius-full);
-  background: #10B981;
+  background: var(--color-primary-500);
   color: #fff;
   font-size: 8px;
   font-weight: var(--font-weight-bold);
@@ -220,9 +220,9 @@
 .alert-card__chip-more {
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  color: #047857;
+  color: var(--color-primary-700);
   padding: 1px 6px;
-  background: #D1FAE5;
+  background: var(--color-primary-100);
   border-radius: var(--radius-full);
 }
 
@@ -270,16 +270,16 @@
 .alert-card__level-fill {
   height: 100%;
   border-radius: var(--radius-full);
-  background: linear-gradient(90deg, #93C5FD, #3B82F6);
+  background: var(--color-primary-600);
   transition: width var(--transition-base);
 }
 
 .alert-card__level-fill--success {
-  background: linear-gradient(90deg, #6EE7B7, #10B981);
+  background: var(--color-primary-500);
 }
 
 .alert-card__level-fill--info {
-  background: linear-gradient(90deg, #93C5FD, #3B82F6);
+  background: var(--color-primary-600);
 }
 
 .alert-card__level-value {
@@ -573,7 +573,7 @@
 }
 
 .training-card__candidates-label--trainer {
-  color: #059669;
+  color: var(--color-primary-600);
   font-weight: var(--font-weight-semibold);
 }
 
@@ -584,13 +584,13 @@
 
 /* Formateurs : pills vertes */
 .training-card__candidates--trainers .training-card__candidate {
-  background: #ECFDF5;
-  border-color: #A7F3D0;
-  color: #065F46;
+  background: var(--color-primary-50);
+  border-color: var(--color-primary-200);
+  color: var(--color-primary-800);
 }
 
 .training-card__candidates--trainers .training-card__candidate-avatar {
-  background: #059669;
+  background: var(--color-primary-600);
 }
 
 /* A former : pills orange */
@@ -644,9 +644,8 @@
   margin-bottom: var(--space-6);
   border-radius: var(--radius-xl);
   overflow: hidden;
-  background: linear-gradient(135deg, var(--color-primary-50) 0%, #FFFFFF 50%, #F0F9FF 100%);
+  background: var(--color-surface);
   border: 1px solid var(--color-primary-200);
-  box-shadow: var(--shadow-md);
 }
 
 .advice-panel__header {
@@ -654,7 +653,7 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--space-5) var(--space-6);
-  background: linear-gradient(135deg, var(--color-primary-700) 0%, var(--color-primary-500) 100%);
+  background: var(--color-primary-900);
   color: white;
 }
 
@@ -969,17 +968,17 @@
 
 .bus-factor-alert--critical {
   border-color: #FECACA;
-  background: linear-gradient(135deg, #FEF2F2 0%, #FFF7ED 100%);
+  background: #FEF2F2;
 }
 
 .bus-factor-alert--warning {
   border-color: #FDE68A;
-  background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+  background: var(--color-warning-bg);
 }
 
 .bus-factor-alert--minor {
   border-color: #FED7AA;
-  background: linear-gradient(135deg, #FFF7ED 0%, #FFFBEB 100%);
+  background: #FFF7ED;
 }
 
 .bus-factor-alert__header {
@@ -1002,7 +1001,8 @@
 }
 
 .bus-factor-alert__icon {
-  font-size: 1.25rem;
+  display: inline-flex;
+  color: var(--color-danger-text);
 }
 
 .bus-factor-alert__count {
@@ -1351,11 +1351,11 @@
 }
 
 .growth-card__gauge-fill--level {
-  background: linear-gradient(90deg, #93C5FD, #3B82F6);
+  background: var(--color-primary-600);
 }
 
 .growth-card__gauge-fill--appetence {
-  background: linear-gradient(90deg, #C4B5FD, #8B5CF6);
+  background: #C2410C;
 }
 
 .growth-card__gauge-value {
@@ -1540,8 +1540,8 @@
 }
 
 .dashboard-popin__highlight--success {
-  background: #D1FAE5;
-  color: #065F46;
+  background: var(--color-primary-100);
+  color: var(--color-primary-800);
 }
 
 .dashboard-popin__highlight--info {
@@ -1574,9 +1574,9 @@
 }
 
 .radar-chip:hover {
-  border-color: #94A3B8;
-  background: #F1F5F9;
-  color: #334155;
+  border-color: var(--color-neutral-400);
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-700);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
   transform: translateY(-1px);
 }
@@ -1775,8 +1775,8 @@
 .mentoring-card {
   padding: var(--space-3);
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, #F0FDF4 0%, #FEFCE8 100%);
-  border: 1px solid #BBF7D0;
+  background: var(--color-primary-50);
+  border: 1px solid var(--color-primary-200);
   transition: box-shadow var(--transition-fast), transform var(--transition-fast);
   display: flex;
   flex-direction: column;
@@ -1850,18 +1850,18 @@
 }
 
 .mentoring-card__role-badge--expert {
-  background: #E0E7FF;
-  color: #3730A3;
+  background: var(--color-primary-100);
+  color: var(--color-primary-800);
 }
 
 .mentoring-card__role-badge--confirmed {
-  background: #D1FAE5;
-  color: #065F46;
+  background: var(--color-primary-100);
+  color: var(--color-primary-800);
 }
 
 .mentoring-card__role-badge--learner {
-  background: #FCE7F3;
-  color: #9D174D;
+  background: #FFEBD9;
+  color: #8A3A06;
 }
 
 .mentoring-card__people {
@@ -1883,21 +1883,21 @@
 }
 
 .mentoring-card__person--expert {
-  background: #EEF2FF;
-  border: 1px solid #C7D2FE;
-  color: #3730A3;
+  background: var(--color-primary-50);
+  border: 1px solid var(--color-primary-200);
+  color: var(--color-primary-800);
 }
 
 .mentoring-card__person--confirmed {
-  background: #ECFDF5;
-  border: 1px solid #A7F3D0;
-  color: #065F46;
+  background: var(--color-primary-50);
+  border: 1px solid var(--color-primary-200);
+  color: var(--color-primary-800);
 }
 
 .mentoring-card__person--learner {
-  background: #FDF2F8;
-  border: 1px solid #FBCFE8;
-  color: #9D174D;
+  background: #FFF6EE;
+  border: 1px solid #F8C9A0;
+  color: #8A3A06;
 }
 
 .mentoring-card__avatar {
@@ -1913,17 +1913,17 @@
 }
 
 .mentoring-card__person--expert .mentoring-card__avatar {
-  background: #6366F1;
+  background: var(--color-primary-600);
   color: #fff;
 }
 
 .mentoring-card__person--confirmed .mentoring-card__avatar {
-  background: #10B981;
+  background: var(--color-primary-500);
   color: #fff;
 }
 
 .mentoring-card__person--learner .mentoring-card__avatar {
-  background: #EC4899;
+  background: #C2410C;
   color: #fff;
 }
 
@@ -1991,7 +1991,7 @@
   gap: var(--space-4);
   padding: var(--space-4) var(--space-5);
   margin: 0 var(--space-5) var(--space-4);
-  background: linear-gradient(135deg, var(--color-primary-50) 0%, #F0F9FF 100%);
+  background: var(--color-primary-50);
   border-radius: var(--radius-xl);
   border: 1px solid var(--color-primary-200);
 }
@@ -2042,13 +2042,13 @@
 }
 
 .dev-plan-profile__stat--expert {
-  background: #DCFCE7;
+  background: var(--color-primary-100);
   color: #166534;
 }
 
 .dev-plan-profile__stat--confirmed {
-  background: #DBEAFE;
-  color: #1E40AF;
+  background: var(--color-primary-100);
+  color: var(--color-primary-800);
 }
 
 .dev-plan-profile__stat--appetence {
@@ -2210,8 +2210,8 @@
   font-weight: var(--font-weight-semibold);
   padding: 1px 7px;
   border-radius: var(--radius-full);
-  background: #E0E7FF;
-  color: #3730A3;
+  background: var(--color-primary-100);
+  color: var(--color-primary-800);
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -2512,7 +2512,7 @@
   50% { opacity: 0.5; }
 }
 
-.health-banner--good { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+.health-banner--good { background: var(--color-primary-50); border-color: var(--color-primary-200); color: var(--color-primary-800); }
 .health-banner--warning { background: var(--color-warning-bg); border-color: var(--color-warning-border); color: var(--color-warning-text); }
 .health-banner--danger { background: #FEF2F2; border-color: #FECACA; color: var(--color-danger-text); }
 .health-banner__indicator { background: currentColor; }
@@ -2694,38 +2694,59 @@
   outline-offset: -2px;
 }
 
+/* Signature : chaque action est une lame de poteau directionnel, pointée vers la compétence à travailler.
+   Urgente = jaune balise plein ; moyenne = jaune pâle. Le mot « Urgente / Moyenne » reste écrit (jamais la couleur seule). */
 .action-card {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-3);
+  padding: 0 var(--space-3) var(--space-3);
   border-radius: var(--radius-lg);
-  background: white;
-  border: 1px solid var(--color-border-light);
-  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
 }
-
-.action-card:hover {
-  box-shadow: var(--shadow-sm);
-  transform: translateY(-1px);
-}
-
-.action-card--critical { border-top: 3px solid #DC2626; }
-.action-card--warning { border-top: 3px solid #D97706; }
 
 .action-card__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  margin: var(--space-3) 0 var(--space-1) calc(-1 * var(--space-3) - 1px);
+  padding: var(--space-2) calc(var(--space-3) + 14px) var(--space-2) var(--space-3);
+  background: var(--color-balise);
+  color: var(--color-on-balise);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+  transition: transform var(--transition-fast);
+}
+
+.action-card--warning .action-card__header {
+  background: var(--color-balise-soft);
+}
+
+.action-card:hover .action-card__header,
+.action-card:focus-within .action-card__header {
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-card__header {
+    transition: none;
+  }
+
+  .action-card:hover .action-card__header,
+  .action-card:focus-within .action-card__header {
+    transform: none;
+  }
 }
 
 .action-card__skill {
-  font-size: var(--font-size-sm);
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
-  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-display);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--color-on-balise);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2740,12 +2761,12 @@
 }
 
 .action-card__link:hover {
-  color: var(--color-primary-400);
-  border-bottom-color: var(--color-primary-400);
+  color: var(--color-primary-700);
+  border-bottom-color: currentColor;
 }
 
 .action-card__urgency {
-  font-size: 9px;
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-bold);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -2754,8 +2775,9 @@
   flex-shrink: 0;
 }
 
-.action-card__urgency--critical { color: #DC2626; background: #FEF2F2; }
-.action-card__urgency--warning { color: #D97706; background: #FFFBEB; }
+.action-card__urgency--critical,
+.action-card__urgency--warning { color: var(--color-on-balise); background: rgba(255, 255, 255, 0.7); }
+.action-card__urgency--critical { color: var(--color-danger-text); background: var(--color-surface); }
 
 .action-card__gauge {
   display: flex;
@@ -2771,8 +2793,7 @@
 }
 
 .action-card__dot--filled {
-  background: var(--color-primary-500);
-  box-shadow: 0 0 0 1px var(--color-primary-100);
+  background: var(--color-level-confirmed);
 }
 
 .action-card__gauge-label {
@@ -2802,7 +2823,7 @@
 }
 
 .action-card__role-badge {
-  font-size: 9px;
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-bold);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -2812,9 +2833,10 @@
   flex-shrink: 0;
 }
 
-.action-card__role-badge--expert { background: #E0E7FF; color: #3730A3; }
-.action-card__role-badge--confirmed { background: #D1FAE5; color: #065F46; }
-.action-card__role-badge--learner { background: #FCE7F3; color: #9D174D; }
+/* Qui transmet (verts de la rampe) → qui apprend (orange de l'appétence) */
+.action-card__role-badge--expert { background: var(--color-level-expert); color: var(--color-level-expert-text); }
+.action-card__role-badge--confirmed { background: var(--color-level-confirmed); color: var(--color-level-confirmed-text); }
+.action-card__role-badge--learner { background: #FFEBD9; color: #8A3A06; }
 
 .action-card__people {
   display: flex;
@@ -2834,9 +2856,9 @@
   white-space: nowrap;
 }
 
-.action-card__person--expert { background: #EEF2FF; border: 1px solid #C7D2FE; color: #3730A3; }
-.action-card__person--confirmed { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; }
-.action-card__person--learner { background: #FDF2F8; border: 1px solid #FBCFE8; color: #9D174D; }
+.action-card__person--expert,
+.action-card__person--confirmed { background: var(--color-primary-50); border: 1px solid var(--color-primary-200); color: var(--color-primary-800); }
+.action-card__person--learner { background: #FFF6EE; border: 1px solid #F8C9A0; color: #8A3A06; }
 
 .action-card__avatar {
   display: inline-flex;
@@ -2850,9 +2872,9 @@
   flex-shrink: 0;
 }
 
-.action-card__person--expert .action-card__avatar { background: #6366F1; color: #fff; }
-.action-card__person--confirmed .action-card__avatar { background: #10B981; color: #fff; }
-.action-card__person--learner .action-card__avatar { background: #EC4899; color: #fff; }
+.action-card__person--expert .action-card__avatar { background: var(--color-level-expert); color: #fff; }
+.action-card__person--confirmed .action-card__avatar { background: var(--color-level-confirmed); color: #fff; }
+.action-card__person--learner .action-card__avatar { background: #C2410C; color: #fff; }
 
 .action-card__no-mentor {
   font-size: var(--font-size-xs);

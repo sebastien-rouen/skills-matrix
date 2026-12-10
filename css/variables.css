@@ -1,77 +1,95 @@
 /* ============================================
-   CSS Custom Properties - Design Tokens
+   Jetons de design — univers « balisage de randonnée »
+   Vert sapin pour la structure, jaune balise pour l'action principale et le repère actif,
+   neutres gris-vert, angles nets, aucune ombre décorative (les ombres restent aux éléments qui flottent).
+   Contrastes mesurés (texte ≥ 4,5:1) ; direction : .impeccable/surfaces/index-html.md
    ============================================ */
 
 :root {
-  /* --- Primary Colors (Blue) --- */
-  --color-primary-50: #EFF6FF;
-  --color-primary-100: #DBEAFE;
-  --color-primary-200: #BFDBFE;
-  --color-primary-300: #93C5FD;
-  --color-primary-400: #60A5FA;
-  --color-primary-500: #3B82F6;
-  --color-primary-600: #2563EB;
-  --color-primary-700: #1D4ED8;
-  --color-primary-800: #1E40AF;
-  --color-primary-900: #1E3A8A;
-  --color-primary: var(--color-primary-600); /* alias : utilisé dans le CSS et le JS sans être défini jusqu’au 2026-12-10 */
+  /* --- Vert sapin (structure : menu, liens, sélection, graphiques) --- */
+  --color-primary-50: #F1F8F3;
+  --color-primary-100: #E2F2E8;
+  --color-primary-200: #BFE3CD;
+  --color-primary-300: #8CCBA9;
+  --color-primary-400: #5AAF83;
+  --color-primary-500: #3A9A6F;
+  --color-primary-600: #1F7049; /* texte ou fond sous texte blanc : 6:1 */
+  --color-primary-700: #165A3A; /* 8:1 sur blanc */
+  --color-primary-800: #134A31;
+  --color-primary-900: #10392A;
+  --color-primary-950: #0A2A1C; /* menu, en-têtes de la matrice */
+  --color-primary: var(--color-primary-600);
 
-  /* --- Neutral Colors (Slate) --- */
-  --color-neutral-50: #F8FAFC;
-  --color-neutral-100: #F1F5F9;
-  --color-neutral-200: #E2E8F0;
-  --color-neutral-300: #CBD5E1;
-  --color-neutral-400: #94A3B8;
-  --color-neutral-500: #64748B;
-  --color-neutral-600: #475569;
-  --color-neutral-700: #334155;
-  --color-neutral-800: #1E293B;
-  --color-neutral-900: #0F172A;
+  /* --- Jaune balise : l'action principale, la case active, les lames de poteau. Jamais pour du texte sur blanc. --- */
+  --color-balise: #F6C700;
+  --color-balise-hover: #E3B800;
+  --color-balise-soft: #FFF6CC;
+  --color-on-balise: #0A2A1C; /* 9,6:1 sur la balise */
 
-  /* --- Niveaux : une seule teinte (sarcelle), la clarté code le niveau (Aucun clair → Expert foncé).
+  /* --- Neutres gris-vert --- */
+  --color-neutral-50: #F6F8F7;
+  --color-neutral-100: #EEF2EF;
+  --color-neutral-200: #DDE4DF;
+  --color-neutral-300: #C3CDC6;
+  --color-neutral-400: #8E9A92;
+  --color-neutral-500: #5F6D65;
+  --color-neutral-600: #4B5A51;
+  --color-neutral-700: #36433B;
+  --color-neutral-800: #1F2A23;
+  --color-neutral-900: #121A15;
+
+  /* --- Niveaux : une seule teinte (vert, du lichen au sapin), la clarté code le niveau (Aucun clair → Expert foncé).
      Le rouge et l'orange restent aux alertes ; mêmes valeurs dans SKILL_LEVELS (helpers.js) et l'export Excel.
-     Contraste chiffre / fond ≥ 4,5:1 à chaque niveau. --- */
-  --color-level-none: #F1F5F9;
-  --color-level-beginner: #CCFBF1;
-  --color-level-intermediate: #5EEAD4;
-  --color-level-confirmed: #0F766E;
-  --color-level-expert: #134E4A;
+     Contraste chiffre / fond ≥ 4,5:1 à chaque niveau (6,6 · 8,5 · 6,3 · 6,1 · 13,5). --- */
+  --color-level-none: #F1F4F2;
+  --color-level-beginner: #DCEEE2;
+  --color-level-intermediate: #8CC5A2;
+  --color-level-confirmed: #1F7049;
+  --color-level-expert: #0E3523;
 
-  --color-level-none-text: #475569;
-  --color-level-beginner-text: #115E59;
-  --color-level-intermediate-text: #134E4A;
+  --color-level-none-text: #4B5A51;
+  --color-level-beginner-text: #134A31;
+  --color-level-intermediate-text: #0F3B28;
   --color-level-confirmed-text: #FFFFFF;
   --color-level-expert-text: #FFFFFF;
 
-  /* --- Semantic Colors --- */
-  --color-success: #10B981;
-  --color-success-text: #047857; /* texte de réussite sur fond clair : 5,5:1 */
-  --color-warning: #F59E0B;
-  --color-warning-bg: #FFFBEB;
-  --color-warning-border: #FDE68A;
-  --color-warning-text: #92400E; /* 7:1 sur --color-warning-bg */
-  --color-danger: #EF4444;
+  /* --- Couleurs de sens --- */
+  --color-success: #2E8B57;
+  --color-success-text: #1F7049; /* 6:1 sur blanc */
+  --color-warning: #E8890C;
+  --color-warning-bg: #FFF8E6;
+  --color-warning-border: #F5D98B;
+  --color-warning-text: #8A4A06; /* 6,9:1 sur --color-warning-bg */
+  --color-danger: #D93A2B;
   --color-danger-text: #B91C1C; /* texte d'erreur sur fond clair : 6,5:1 */
-  --color-critical-on-dark: #FCA5A5; /* ⚠ dans l'en-tête bleu nuit de la matrice : 7:1 */
-  --color-info: #3B82F6;
+  --color-critical-on-dark: #FCA5A5; /* ⚠ dans l'en-tête vert sapin de la matrice : 8:1 */
+  --color-info: #165A3A;
+  --color-info-bg: #E2F2E8;
 
-  /* --- Surface Colors --- */
+  /* --- Surfaces --- */
   --color-bg: #FFFFFF;
-  --color-bg-secondary: #F8FAFC;
-  --color-bg-tertiary: #F1F5F9;
+  --color-bg-secondary: #F6F8F7;
+  --color-bg-tertiary: #EEF2EF;
   --color-surface: #FFFFFF;
-  --color-surface-hover: #F8FAFC;
-  --color-border: #E2E8F0;
-  --color-border-light: #F1F5F9;
+  --color-surface-hover: #F6F8F7;
+  --color-border: #DDE4DF;
+  --color-border-strong: #C3CDC6;
+  --color-border-light: #EEF2EF;
 
-  /* --- Text Colors --- */
-  --color-text-primary: #1E293B;
-  --color-text-secondary: #64748B;
-  --color-text-tertiary: #94A3B8;
+  /* --- Texte --- */
+  --color-text-primary: #1F2A23;
+  --color-text-secondary: #4F5D55; /* 6,9:1 */
+  --color-text-tertiary: #5F6D65; /* 5,4:1 : jamais plus pâle pour du texte */
   --color-text-inverse: #FFFFFF;
 
-  /* --- Typography --- */
+  /* --- Focus : trait sapin sur fond clair, balise sur le menu sombre --- */
+  --color-focus: var(--color-primary-950);
+  --color-focus-on-dark: var(--color-balise);
+
+  /* --- Typographie : Inter pour lire, Barlow Condensed en capitales pour les titres de poteau --- */
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', 'Inter', sans-serif;
+  --letter-spacing-display: 0.04em;
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
@@ -87,7 +105,7 @@
   --line-height-normal: 1.5;
   --line-height-relaxed: 1.75;
 
-  /* --- Spacing --- */
+  /* --- Espacement --- */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -99,26 +117,26 @@
   --space-12: 3rem;
   --space-16: 4rem;
 
-  /* --- Border Radius --- */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
+  /* --- Angles nets, comme un panneau --- */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
   --radius-full: 9999px;
 
-  /* --- Shadows --- */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  /* --- Ombres : aucune sur ce qui est posé ; une seule, nette, sur ce qui flotte (menus, popins, toasts) --- */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 8px 24px rgba(10, 42, 28, 0.16);
+  --shadow-xl: 0 16px 40px rgba(10, 42, 28, 0.2);
 
   /* --- Transitions --- */
   --transition-fast: 150ms ease;
   --transition-base: 250ms ease;
   --transition-slow: 350ms ease;
 
-  /* --- Layout --- */
+  /* --- Mise en page --- */
   --sidebar-width: 240px;
   --sidebar-collapsed-width: 64px;
   --header-height: 64px;
@@ -133,4 +151,3 @@
   --z-toast: 10000;
   --z-tooltip: 10100;
 }
-

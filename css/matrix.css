@@ -80,18 +80,22 @@
 }
 
 /* --- Header --- */
+/* En-têtes : les lames du poteau, capitales condensées sur sapin profond */
 .matrix-table thead th {
   position: sticky;
   top: 0;
-  background: var(--color-primary-900);
+  background: var(--color-primary-950);
   color: var(--color-text-inverse);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-display);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-display);
+  text-transform: uppercase;
   padding: var(--space-2) var(--space-3);
   text-align: center;
   white-space: nowrap;
   z-index: var(--z-sticky);
-  border-bottom: 2px solid var(--color-primary-700);
+  border-bottom: 2px solid var(--color-primary-800);
 }
 
 .matrix-table thead th:first-child {
@@ -102,7 +106,7 @@
   width: 1%;
   min-width: var(--matrix-col1-width);
   white-space: nowrap;
-  background: var(--color-primary-900);
+  background: var(--color-primary-950);
 }
 
 .matrix-table thead th:nth-child(2) {
@@ -112,24 +116,25 @@
   text-align: left;
   width: 1%;
   white-space: nowrap;
-  background: var(--color-primary-900);
+  background: var(--color-primary-950);
 }
 
 .matrix-table thead th:nth-child(3) {
   text-align: left;
   width: 1%;
   white-space: nowrap;
-  background: var(--color-primary-900);
+  background: var(--color-primary-950);
 }
 
 /* --- Category Header Row --- */
+/* Catégorie = la destination écrite en jaune balise (9,6:1 sur le sapin) */
 .matrix-table .category-row th {
-  background: var(--color-primary-800);
-  font-size: var(--font-size-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  background: var(--color-primary-900);
+  color: var(--color-balise);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.08em;
   padding: var(--space-1) var(--space-3);
-  border-bottom: 1px solid var(--color-primary-700);
+  border-bottom: 1px solid var(--color-primary-800);
 }
 
 .matrix-table .category-row th.category-group {
@@ -143,7 +148,7 @@
 
 /* --- Category column separator (skill header + body cells) --- */
 .matrix-table thead th.category-start {
-  border-left: 2px solid var(--color-primary-700);
+  border-left: 2px solid var(--color-primary-800);
 }
 
 .matrix-table tbody td.category-start {
@@ -255,10 +260,11 @@
 .skill-cell--level-4 .skill-cell__level { color: var(--color-level-expert-text); }
 
 /* --- Focus clavier --- */
+/* Case active : cerclée de jaune balise, bordée de sapin pour rester visible sur les cases claires */
 .skill-cell--focused {
-  outline: 2px solid var(--color-primary-500);
-  outline-offset: -1px;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+  outline: 3px solid var(--color-balise);
+  outline-offset: -3px;
+  box-shadow: 0 0 0 2px var(--color-primary-950);
   z-index: 1;
   position: relative;
 }
@@ -389,9 +395,9 @@ th:hover .pin-btn,
 .matrix-skill-tooltip {
   position: fixed;
   z-index: var(--z-tooltip, 9999);
-  background: var(--color-neutral-900, #0f172a);
-  color: var(--color-neutral-50, #f8fafc);
-  border: 1px solid var(--color-neutral-700, #334155);
+  background: var(--color-neutral-900);
+  color: var(--color-neutral-50);
+  border: 1px solid var(--color-neutral-700);
   border-radius: var(--radius-md);
   padding: 5px 10px;
   font-size: var(--font-size-xs);
@@ -529,13 +535,14 @@ th:hover .pin-btn,
 }
 
 .cell-chip--appetence {
-  background: #F5D0FE;
-  color: #86198F;
+  background: #FFEBD9;
+  color: #8A3A06;
 }
 
 .cell-chip--group {
-  background: #DBEAFE;
-  color: #1E40AF;
+  background: var(--color-surface);
+  color: var(--color-primary-800);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
 }
 
 .cell-chip--empty {
@@ -557,7 +564,7 @@ th:hover .pin-btn,
 
 .inline-edit__input:focus {
   border-color: var(--color-primary-500);
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+  box-shadow: 0 0 0 2px rgba(31, 112, 73, 0.15);
 }
 
 .inline-edit__comment {
@@ -576,7 +583,7 @@ th:hover .pin-btn,
 
 .inline-edit__comment:focus {
   border-color: var(--color-primary-500);
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+  box-shadow: 0 0 0 2px rgba(31, 112, 73, 0.15);
 }
 
 /* --- Inline Edit: Chip Editor --- */
@@ -655,12 +662,12 @@ th:hover .pin-btn,
 }
 
 .matrix-table td.col-highlight {
-  box-shadow: inset 2px 0 0 rgba(59, 130, 246, 0.2), inset -2px 0 0 rgba(59, 130, 246, 0.2);
+  box-shadow: inset 2px 0 0 rgba(31, 112, 73, 0.2), inset -2px 0 0 rgba(31, 112, 73, 0.2);
 }
 
 .matrix-table .objectives-cell.col-highlight,
 .matrix-table .summary-cell.col-highlight {
-  background: rgba(59, 130, 246, 0.08);
+  background: rgba(31, 112, 73, 0.08);
 }
 
 /* --- Objectives Row --- */
@@ -700,7 +707,7 @@ th:hover .pin-btn,
 }
 
 .objectives-cell--editable:hover {
-  background: rgba(59, 130, 246, 0.08);
+  background: rgba(31, 112, 73, 0.08);
 }
 
 /* --- Objective Inline Editor --- */
@@ -853,7 +860,7 @@ th:hover .pin-btn,
 
 /* --- Share Mode : ligne du membre selectionne --- */
 .matrix-row--share-active {
-  background: rgba(59, 130, 246, 0.06);
+  background: rgba(31, 112, 73, 0.06);
   outline: 2px solid var(--color-primary-400);
   outline-offset: -1px;
 }
@@ -947,8 +954,8 @@ th:hover .pin-btn,
 
 @media print {
   .group-separator-row td {
-    background: #f3f4f6 !important;
-    border-bottom: 1px solid #d1d5db;
+    background: var(--color-neutral-100) !important;
+    border-bottom: 1px solid var(--color-neutral-300);
   }
 }
 
@@ -1046,7 +1053,7 @@ th:hover .pin-btn,
 
 .transposed-member-header--active {
   border-top-color: var(--color-primary-500) !important;
-  background: rgba(59, 130, 246, 0.08);
+  background: rgba(31, 112, 73, 0.08);
 }
 
 .transposed-member-card {
@@ -1442,7 +1449,7 @@ th:hover .pin-btn,
 
   /* Header : fond foncé lisible à l'impression */
   .matrix-table thead th {
-    background: #1e293b !important;
+    background: var(--color-neutral-800) !important;
     color: #fff !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -1473,14 +1480,14 @@ th:hover .pin-btn,
   .objectives-row td {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-    background: #f1f5f9 !important;
+    background: var(--color-neutral-100) !important;
   }
 
   /* Ligne synthèse */
   .summary-row td {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-    background: #f8fafc !important;
+    background: var(--color-neutral-50) !important;
   }
 
   .summary-cell__bar {

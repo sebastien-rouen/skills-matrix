@@ -3,48 +3,48 @@
  * Requires xlsx-js-style (drop-in SheetJS with cell style support).
  */
 
-import { getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.5';
-import { getOrderedSkills, computeTrainingPrioritiesForExport } from './exporter.js?v=2026.12.10.5';
+import { getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.6';
+import { getOrderedSkills, computeTrainingPrioritiesForExport } from './exporter.js?v=2026.12.10.6';
 
 // ═══════════════════════════════════════════════
 // Palette & styles
 // ═══════════════════════════════════════════════
 
 const LVL = [
-  { bg: 'F1F5F9', fg: '475569', name: 'Aucun' },
-  { bg: 'CCFBF1', fg: '115E59', name: 'Débutant' },
-  { bg: '5EEAD4', fg: '134E4A', name: 'Intermédiaire' },
-  { bg: '0F766E', fg: 'FFFFFF', name: 'Confirmé' },
-  { bg: '134E4A', fg: 'FFFFFF', name: 'Expert' },
+  { bg: 'F1F4F2', fg: '4B5A51', name: 'Aucun' },
+  { bg: 'DCEEE2', fg: '134A31', name: 'Débutant' },
+  { bg: '8CC5A2', fg: '0F3B28', name: 'Intermédiaire' },
+  { bg: '1F7049', fg: 'FFFFFF', name: 'Confirmé' },
+  { bg: '0E3523', fg: 'FFFFFF', name: 'Expert' },
 ];
 
 const APT = [
-  { bg: 'F1F5F9', fg: '94A3B8', name: 'Aucune' },
+  { bg: 'F1F4F2', fg: '5F6D65', name: 'Aucune' },
   { bg: 'FEF3C7', fg: '92400E', name: 'Faible' },
   { bg: 'FDBA74', fg: '7C2D12', name: 'Moyenne' },
   { bg: 'EA580C', fg: 'FFFFFF', name: 'Forte' },
 ];
 
-const thin = { style: 'thin', color: { rgb: 'CBD5E1' } };
+const thin = { style: 'thin', color: { rgb: 'C3CDC6' } };
 const border = { top: thin, bottom: thin, left: thin, right: thin };
 
 const sHead = {
-  fill: { fgColor: { rgb: '1E40AF' } },
+  fill: { fgColor: { rgb: '0A2A1C' } },
   font: { bold: true, color: { rgb: 'FFFFFF' }, sz: 11 },
   alignment: { horizontal: 'center', vertical: 'center' },
   border,
 };
 const sHeadLeft = { ...sHead, alignment: { horizontal: 'left', vertical: 'center' } };
 const sSum = {
-  fill: { fgColor: { rgb: 'EFF6FF' } },
-  font: { bold: true, color: { rgb: '1E3A5F' }, sz: 10 },
+  fill: { fgColor: { rgb: 'E2F2E8' } },
+  font: { bold: true, color: { rgb: '10392A' }, sz: 10 },
   alignment: { horizontal: 'left' },
   border,
 };
 const sSumC = { ...sSum, alignment: { horizontal: 'center' } };
 const sLegTitle = {
-  font: { bold: true, color: { rgb: '475569' }, sz: 10 },
-  fill: { fgColor: { rgb: 'F8FAFC' } },
+  font: { bold: true, color: { rgb: '4B5A51' }, sz: 10 },
+  fill: { fgColor: { rgb: 'F6F8F7' } },
 };
 const sBold = { font: { bold: true }, border };
 const sCenter = { alignment: { horizontal: 'center' }, border };
@@ -162,7 +162,7 @@ export function loadXlsxLibrary() {
   if (!xlsxLoading) {
     xlsxLoading = new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = new URL('../vendor/xlsx.bundle.js?v=2026.12.10.5', import.meta.url).href;
+      script.src = new URL('../vendor/xlsx.bundle.js?v=2026.12.10.6', import.meta.url).href;
       script.onload = () => resolve();
       script.onerror = () => { xlsxLoading = null; reject(new Error('Bibliothèque Excel introuvable (js/vendor/xlsx.bundle.js).')); };
       document.head.append(script);

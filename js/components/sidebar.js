@@ -3,14 +3,15 @@
  * Manages view switching and active state.
  */
 
-import { emit, getState, updateState, on, isShareMode, isEquipeMode, isSandbox } from '../state.js?v=2026.12.10.5';
-import { updateCustomTemplate, onTemplateSaveStatus } from '../services/templates.js?v=2026.12.10.5';
-import { confirm } from './modal.js?v=2026.12.10.5';
-import { listShareLinks, revokeShareLink } from '../services/share.js?v=2026.12.10.5';
-import { inviteTeam } from './invite.js?v=2026.12.10.5';
-import { escapeHtml } from '../utils/helpers.js?v=2026.12.10.5';
-import { toastSuccess } from './toast.js?v=2026.12.10.5';
-import { openPalette } from './command-palette.js?v=2026.12.10.5';
+import { emit, getState, updateState, on, isShareMode, isEquipeMode, isSandbox } from '../state.js?v=2026.12.10.6';
+import { updateCustomTemplate, onTemplateSaveStatus } from '../services/templates.js?v=2026.12.10.6';
+import { confirm } from './modal.js?v=2026.12.10.6';
+import { listShareLinks, revokeShareLink } from '../services/share.js?v=2026.12.10.6';
+import { inviteTeam } from './invite.js?v=2026.12.10.6';
+import { escapeHtml } from '../utils/helpers.js?v=2026.12.10.6';
+import { toastSuccess } from './toast.js?v=2026.12.10.6';
+import { openPalette } from './command-palette.js?v=2026.12.10.6';
+import { ICONS, baliseMark } from './icons.js?v=2026.12.10.6';
 
 /** @type {number|null} Debounce timer for auto-save */
 let autoSaveTimer = null;
@@ -38,12 +39,12 @@ let lastRenderedTemplateId = null;
 
 /** Navigation items configuration */
 const NAV_ITEMS = [
-  { id: 'my-profile', label: 'Ma fiche',       icon: '👤', shareOnly: true },
-  { id: 'dashboard',  label: 'Tableau de bord', icon: '📈' },
-  { id: 'matrix',     label: 'Matrice',        icon: '📊' },
-  { id: 'radar',      label: 'Profil Radar',   icon: '🎯' },
-  { id: 'import',     label: 'Données',         icon: '📥' },
-  { id: 'settings',   label: 'Paramètres',     shareLabel: 'Référentiel', icon: '⚙️' },
+  { id: 'my-profile', label: 'Ma fiche',       icon: ICONS.person, shareOnly: true },
+  { id: 'dashboard',  label: 'Tableau de bord', icon: ICONS.signpost },
+  { id: 'matrix',     label: 'Matrice',        icon: ICONS.grid },
+  { id: 'radar',      label: 'Profil Radar',   icon: ICONS.radar },
+  { id: 'import',     label: 'Données',         icon: ICONS.data },
+  { id: 'settings',   label: 'Paramètres',     shareLabel: 'Référentiel', icon: ICONS.sliders },
 ];
 
 /**
@@ -54,7 +55,7 @@ export function renderSidebar(container) {
   container.innerHTML = `
     <div class="sidebar">
       <div class="sidebar__brand">
-        <div class="sidebar__logo">SM</div>
+        <div class="sidebar__logo">${baliseMark()}</div>
         <div>
           <div class="sidebar__title">Skills Matrix</div>
           <div class="sidebar__subtitle">Suivi des compétences</div>
@@ -80,15 +81,13 @@ export function renderSidebar(container) {
       </nav>
 
       <button class="sidebar__search-hint" id="sidebar-search-btn" title="Recherche rapide (Ctrl+K)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink: 0;">
-          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-        </svg>
-        <span>Rechercher...</span>
+        ${ICONS.search}
+        <span>Rechercher…</span>
         <kbd class="sidebar__search-kbd">Ctrl+K</kbd>
       </button>
 
       ${isShareMode() || isEquipeMode() ? '' : `<button type="button" class="sidebar__tour-btn" id="sidebar-tour-btn">
-        <span aria-hidden="true">▶</span> Démo guidée <span class="sidebar__tour-time">2 min</span>
+        ${ICONS.play} Démo guidée <span class="sidebar__tour-time">2 min</span>
       </button>`}
 
       <div class="sidebar__bottom">
@@ -96,10 +95,10 @@ export function renderSidebar(container) {
         <div class="sidebar__footer">
           <a href="https://github.com/sebastien-rouen/skills-matrix" target="_blank" rel="noopener"
              class="sidebar__footer-link" title="Voir sur GitHub">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="flex-shrink: 0;">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" class="sidebar__footer-icon" aria-hidden="true">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/>
             </svg>
-            <span>Skills Matrix <span data-site-version>2026.12.10.5</span></span>
+            <span>Skills Matrix <span data-site-version>2026.12.10.6</span></span>
           </a>
         </div>
       </div>
@@ -133,7 +132,7 @@ function bindEvents(container) {
   // Bouton recherche rapide (Ctrl+K)
   // Démo jouée : chargée à la demande (rien à télécharger tant qu'on ne la lance pas)
   container.querySelector('#sidebar-tour-btn')?.addEventListener('click', async () => {
-    const { startTour } = await import('./tour.js?v=2026.12.10.5');
+    const { startTour } = await import('./tour.js?v=2026.12.10.6');
     startTour();
   });
 
@@ -204,8 +203,7 @@ function updateTemplatePanel() {
   panel.innerHTML = `
     <div class="sidebar__template-card">
       <div class="sidebar__template-header">
-        <span class="sidebar__template-icon">${isBuiltIn ? '📦' : '💾'}</span>
-        <div class="sidebar__template-info">
+                <div class="sidebar__template-info">
           <span class="sidebar__template-title">${escapeHtml(tpl.title)}</span>
           <span class="sidebar__template-badge">${isBuiltIn ? 'Intégré' : 'Personnalisé'}</span>
         </div>
@@ -221,7 +219,7 @@ function updateTemplatePanel() {
       `}
       <p class="sidebar__save-status" id="sidebar-save-status" role="status" aria-live="polite"></p>
       <button class="btn btn--sm sidebar__share-btn" id="sidebar-share-btn" title="Un lien pour que chacun remplisse sa fiche">
-        🔗 Inviter l’équipe
+        ${ICONS.link} Inviter l’équipe
       </button>
       <div id="sidebar-share-links" class="sidebar__share-links"></div>
     </div>

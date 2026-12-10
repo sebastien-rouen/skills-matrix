@@ -3,17 +3,18 @@
  * Provides a textarea, preview, and import actions.
  */
 
-import { getState, addMembers, replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.5';
-import { navigateTo } from '../components/sidebar.js?v=2026.12.10.5';
-import { parseImportData, validateImport, generateTemplate } from '../services/importer.js?v=2026.12.10.5';
-import { buildCategories, getAllSkillNames } from '../models/data.js?v=2026.12.10.5';
-import { toastSuccess, toastWarning } from '../components/toast.js?v=2026.12.10.5';
-import { confirm, promptCreateTemplate } from '../components/modal.js?v=2026.12.10.5';
-import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.5';
-import { downloadFile, escapeHtml, SKILL_LEVELS, APPETENCE_LEVELS } from '../utils/helpers.js?v=2026.12.10.5';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.5';
-import { exportSectionHtml, sourcesSectionHtml, wireDataTransferSections } from './data-transfer.js?v=2026.12.10.5';
-import { getCustomTemplates, loadCustomTemplate, deleteCustomTemplate, saveCustomTemplate, exportTemplateAsFile, importTemplateFromFile } from '../services/templates.js?v=2026.12.10.5';
+import { getState, addMembers, replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.6';
+import { navigateTo } from '../components/sidebar.js?v=2026.12.10.6';
+import { parseImportData, validateImport, generateTemplate } from '../services/importer.js?v=2026.12.10.6';
+import { buildCategories, getAllSkillNames } from '../models/data.js?v=2026.12.10.6';
+import { toastSuccess, toastWarning } from '../components/toast.js?v=2026.12.10.6';
+import { confirm, promptCreateTemplate } from '../components/modal.js?v=2026.12.10.6';
+import { confirmReplace, currentMembersLabel } from '../components/confirm-replace.js?v=2026.12.10.6';
+import { downloadFile, escapeHtml, SKILL_LEVELS, APPETENCE_LEVELS } from '../utils/helpers.js?v=2026.12.10.6';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.6';
+import { exportSectionHtml, sourcesSectionHtml, wireDataTransferSections } from './data-transfer.js?v=2026.12.10.6';
+import { ICONS } from '../components/icons.js?v=2026.12.10.6';
+import { getCustomTemplates, loadCustomTemplate, deleteCustomTemplate, saveCustomTemplate, exportTemplateAsFile, importTemplateFromFile } from '../services/templates.js?v=2026.12.10.6';
 
 
 /** @type {Object|null} Last parse result for preview */
@@ -83,7 +84,7 @@ Marie Martin;Tech Lead;Architecture, DevOps;Mission Y;3/2;4/3;2/0"
     <!-- Format Guide -->
     <div class="card" style="margin-bottom: var(--space-6);">
       <div class="card__header">
-        <h3 class="card__title"><button type="button" class="section-toggle" id="toggle-guide-btn" aria-expanded="false" aria-controls="format-guide">📋 Format attendu<span class="section-toggle__chevron" aria-hidden="true"></span></button></h3>
+        <h3 class="card__title"><button type="button" class="section-toggle" id="toggle-guide-btn" aria-expanded="false" aria-controls="format-guide">Format attendu<span class="section-toggle__chevron" aria-hidden="true"></span></button></h3>
         <button class="btn btn--ghost btn--icon" id="copy-template-btn" aria-label="Copier le gabarit CSV" title="Copier le gabarit CSV">
           <span id="copy-template-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
           <span id="copy-template-check" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
@@ -159,13 +160,13 @@ Marie Martin;Tech Lead;Architecture, DevOps;Mission Y;3/2;4/3;2/0"
     <!-- Custom Templates -->
     <div class="card" style="margin-bottom: var(--space-6);">
       <div class="card__header">
-        <h3 class="card__title"><button type="button" class="section-toggle" id="toggle-templates-btn" aria-expanded="true" aria-controls="custom-templates">💾 Modèles d’équipe<span class="section-toggle__chevron" aria-hidden="true"></span></button></h3>
+        <h3 class="card__title"><button type="button" class="section-toggle" id="toggle-templates-btn" aria-expanded="true" aria-controls="custom-templates">Modèles d’équipe<span class="section-toggle__chevron" aria-hidden="true"></span></button></h3>
         <div style="display: flex; gap: var(--space-2);">
           <button class="btn btn--secondary btn--sm" id="import-json-template-btn" title="Importer un fichier .json">
             ⬆ Importer .json
           </button>
           <button class="btn btn--secondary btn--sm" id="save-template-btn" title="Enregistrer les données actuelles comme modèle d’équipe">
-            💾 Sauvegarder
+            Sauvegarder
           </button>
           <input type="file" id="import-json-file" accept=".json" style="display: none;">
         </div>
@@ -224,11 +225,11 @@ function renderCustomTemplatesHTML(templates) {
       ${templates.map(tpl => `
         <div class="card card--flat import-card--hoverable" style="padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2);">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);">
-            <h4 style="font-size: var(--font-size-sm); margin: 0;">${tpl.builtIn ? '📦' : '💾'} ${escapeHtml(tpl.title)}</h4>
+            <h4 style="font-size: var(--font-size-sm); margin: 0;">${escapeHtml(tpl.title)}</h4>
             <div style="display: flex; gap: var(--space-1); flex-shrink: 0;">
               <button class="btn btn--secondary btn--sm" data-template-id="${escapeHtml(tpl.id)}">Charger</button>
               ${tpl.builtIn ? '' : `
-                <button class="btn btn--secondary btn--sm" data-template-export="${escapeHtml(tpl.id)}" aria-label="Exporter en fichier JSON" title="Exporter en fichier JSON">📤</button>
+                <button class="btn btn--secondary btn--sm" data-template-export="${escapeHtml(tpl.id)}" aria-label="Exporter en fichier JSON" title="Exporter en fichier JSON">${ICONS.download}</button>
                 <button class="btn btn--danger btn--sm" data-template-delete="${escapeHtml(tpl.id)}" aria-label="Supprimer le modèle" title="Supprimer le modèle">✕</button>
               `}
             </div>

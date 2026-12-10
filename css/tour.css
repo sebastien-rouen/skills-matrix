@@ -24,7 +24,7 @@
 
 /* Sans zone à éclairer (dernière étape), tout le fond s'assombrit */
 .tour:has(.tour__spot[hidden]) .tour__blocker {
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(10, 42, 28, 0.55);
 }
 
 .tour__spot {
@@ -34,7 +34,7 @@
   width: calc(var(--spot-w, 0px) + 12px);
   height: calc(var(--spot-h, 0px) + 12px);
   border-radius: var(--radius-lg);
-  box-shadow: 0 0 0 3px var(--color-primary-500), 0 0 0 9999px rgba(15, 23, 42, 0.55);
+  box-shadow: 0 0 0 3px var(--color-balise), 0 0 0 9999px rgba(10, 42, 28, 0.55);
   transition: left 0.3s ease, top 0.3s ease, width 0.3s ease, height 0.3s ease;
 }
 

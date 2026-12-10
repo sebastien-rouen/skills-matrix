@@ -4,10 +4,10 @@
  * Navigation clavier : flèches haut/bas, Entrée pour sélectionner, Échap pour fermer.
  */
 
-import { getState } from '../state.js?v=2026.12.10.5';
-import { getCategorizedSkillNames } from '../models/data.js?v=2026.12.10.5';
-import { escapeHtml, getInitials, getSkillLabel } from '../utils/helpers.js?v=2026.12.10.5';
-import { navigateTo } from './sidebar.js?v=2026.12.10.5';
+import { getState } from '../state.js?v=2026.12.10.6';
+import { getCategorizedSkillNames } from '../models/data.js?v=2026.12.10.6';
+import { escapeHtml, getInitials, getSkillLabel } from '../utils/helpers.js?v=2026.12.10.6';
+import { navigateTo } from './sidebar.js?v=2026.12.10.6';
 
 /** @type {HTMLElement|null} Overlay actuellement affiché */
 let overlay = null;

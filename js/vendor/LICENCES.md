@@ -6,6 +6,7 @@
 | `js/vendor/xlsx.bundle.js` | [xlsx-js-style](https://github.com/gitbrent/xlsx-js-style) (fork de SheetJS) | 1.2.0 | Apache-2.0 |
 | `js/vendor/pocketbase.es.js` | [SDK JavaScript PocketBase](https://github.com/pocketbase/js-sdk) | 0.29.0 | MIT |
 | `css/fonts/inter-*.woff2` | [Inter](https://rsms.me/inter/) via [Fontsource](https://fontsource.org/fonts/inter) | 5.3.1 | SIL OFL 1.1 |
+| `css/fonts/barlow-condensed-*.woff2` | [Barlow Condensed](https://github.com/jpt/barlow) (Jeremy Tribby) via Google Fonts | 1.422 | SIL OFL 1.1 |
 
 Mise à jour : `npm pack <paquet>@<version>` dans un dossier vide, recopier le fichier de `dist/`, retirer la ligne
 `//# sourceMappingURL`, puis changer la version ici.

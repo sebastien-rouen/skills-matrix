@@ -7,7 +7,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: var(--color-primary-900);
+  background: var(--color-primary-950);
   color: var(--color-text-inverse);
   padding: var(--space-6) 0;
   overflow-y: auto;
@@ -22,28 +22,26 @@
   margin-bottom: var(--space-4);
 }
 
+/* La balise de sentier (deux traits peints) tient lieu de logo */
 .sidebar__logo {
-  width: 36px;
-  height: 36px;
-  background: var(--color-primary-500);
-  border-radius: var(--radius-lg);
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
   flex-shrink: 0;
 }
 
 .sidebar__title {
-  font-size: var(--font-size-lg);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-display);
+  line-height: 1;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .sidebar__subtitle {
+  margin-top: 2px;
   font-size: var(--font-size-xs);
-  opacity: 0.6;
+  color: var(--color-primary-200); /* 12:1 sur le sapin */
   white-space: nowrap;
 }
 
@@ -52,11 +50,12 @@
 }
 
 .sidebar__section-label {
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-display);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: rgba(255, 255, 255, 0.7); /* 5,9:1 sur la barre (0.4 = 2,99:1, sous AA) */
+  letter-spacing: var(--letter-spacing-display);
+  color: var(--color-primary-200);
   padding: var(--space-4) var(--space-3) var(--space-2);
 }
 
@@ -66,28 +65,45 @@
   gap: var(--space-3);
   padding: var(--space-3) var(--space-3);
   border-radius: var(--radius-lg);
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--color-primary-100);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
   cursor: pointer;
   white-space: nowrap;
 }
 
 .sidebar__link:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--color-text-inverse);
 }
 
+/* Vue active : on y est, comme sur le poteau du carrefour — fond sapin clair, icône balise */
 .sidebar__link--active {
-  background: var(--color-primary-700);
+  background: var(--color-primary-800);
   color: var(--color-text-inverse);
+  font-weight: var(--font-weight-semibold);
+}
+
+.sidebar__link--active .sidebar__link-icon {
+  color: var(--color-balise);
+}
+
+.sidebar__link:focus-visible,
+.sidebar__search-hint:focus-visible,
+.sidebar__footer-link:focus-visible {
+  outline: 2px solid var(--color-focus-on-dark);
+  outline-offset: 2px;
 }
 
 .sidebar__link-icon {
-  font-size: var(--font-size-lg);
+  display: inline-flex;
   width: 24px;
-  text-align: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebar__footer-icon {
   flex-shrink: 0;
 }
 
@@ -314,23 +330,31 @@
   user-select: none;
 }
 
+/* Action principale : le jaune de la balise, texte sapin (9,6:1) — une seule par écran */
 .btn--primary {
-  background: var(--color-primary-600);
-  color: var(--color-text-inverse);
+  background: var(--color-balise);
+  color: var(--color-on-balise);
+  font-weight: var(--font-weight-semibold);
 }
 
 .btn--primary:hover {
-  background: var(--color-primary-700);
+  background: var(--color-balise-hover);
 }
 
 .btn--secondary {
-  background: var(--color-primary-50);
+  background: var(--color-surface);
   color: var(--color-primary-700);
-  border: 1px solid var(--color-primary-200);
+  border: 1px solid var(--color-primary-300);
 }
 
 .btn--secondary:hover {
-  background: var(--color-primary-100);
+  background: var(--color-primary-50);
+  border-color: var(--color-primary-600);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .btn--danger {
@@ -441,8 +465,13 @@
 }
 
 .card__title {
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-display);
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--color-primary-950);
 }
 
 .card__subtitle {
@@ -493,8 +522,8 @@
 }
 
 .kpi-card__icon--green {
-  background: #D1FAE5;
-  color: #065F46;
+  background: var(--color-primary-100);
+  color: var(--color-primary-800);
 }
 
 .kpi-card__icon--orange {
@@ -543,8 +572,8 @@
 }
 
 .badge--success {
-  background: #D1FAE5;
-  color: #065F46;
+  background: var(--color-primary-100);
+  color: var(--color-primary-800);
 }
 
 .badge--info {
@@ -675,7 +704,7 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(10, 42, 28, 0.5);
   backdrop-filter: blur(4px);
   z-index: var(--z-modal-backdrop);
   display: none;
@@ -860,47 +889,43 @@
 }
 
 .toast--success {
-  background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(34, 197, 94, 0.05));
-  border: 1px solid rgba(34, 197, 94, 0.3);
-  border-left: 4px solid var(--color-success);
+  background: var(--color-primary-50);
+  border: 1px solid var(--color-primary-300);
 }
 
 .toast--success .toast__icon {
-  color: #22c55e;
-  background: rgba(34, 197, 94, 0.2);
+  color: var(--color-primary-700);
+  background: var(--color-primary-100);
 }
 
 .toast--error {
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.05));
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  border-left: 4px solid var(--color-danger);
+  background: #FEF2F2;
+  border: 1px solid #F5A9A9;
 }
 
 .toast--error .toast__icon {
-  color: #ef4444;
-  background: rgba(239, 68, 68, 0.2);
+  color: var(--color-danger-text);
+  background: #FEE2E2;
 }
 
 .toast--warning {
-  background: linear-gradient(135deg, rgba(234, 179, 8, 0.15), rgba(234, 179, 8, 0.05));
-  border: 1px solid rgba(234, 179, 8, 0.3);
-  border-left: 4px solid var(--color-warning);
+  background: var(--color-warning-bg);
+  border: 1px solid var(--color-warning-border);
 }
 
 .toast--warning .toast__icon {
-  color: #eab308;
-  background: rgba(234, 179, 8, 0.2);
+  color: var(--color-warning-text);
+  background: var(--color-balise-soft);
 }
 
 .toast--info {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.05));
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  border-left: 4px solid var(--color-info);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
 }
 
 .toast--info .toast__icon {
-  color: #3b82f6;
-  background: rgba(59, 130, 246, 0.2);
+  color: var(--color-primary-500);
+  background: rgba(31, 112, 73, 0.2);
 }
 
 .toast__icon {
@@ -1121,16 +1146,36 @@
   margin-bottom: var(--space-8);
 }
 
+/* La balise peinte sur un tronc sapin : deux traits, blanc puis jaune */
 .onboarding__hero-icon {
-  font-size: 3.5rem;
-  margin-bottom: var(--space-3);
-  filter: drop-shadow(0 2px 8px rgba(59, 130, 246, 0.2));
+  display: inline-grid;
+  gap: 6px;
+  width: 72px;
+  margin-bottom: var(--space-4);
+  padding: 14px 12px;
+  background: var(--color-primary-950);
+  border-radius: var(--radius-lg);
+}
+
+.onboarding__hero-icon span {
+  display: block;
+  height: 12px;
+  border-radius: 2px;
+  background: #FFFFFF;
+}
+
+.onboarding__hero-icon span + span {
+  background: var(--color-balise);
 }
 
 .onboarding__hero-title {
-  font-size: var(--font-size-2xl);
+  font-family: var(--font-display);
+  font-size: 2.25rem;
   font-weight: var(--font-weight-bold);
-  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-display);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--color-primary-950);
   margin-bottom: var(--space-2);
 }
 
@@ -1277,7 +1322,7 @@
 .onboarding__input:focus {
   outline: none;
   border-color: var(--color-primary-400);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  box-shadow: 0 0 0 3px rgba(31, 112, 73, 0.1);
 }
 
 .onboarding__add-btn {
@@ -1329,8 +1374,8 @@
 }
 
 .onboarding__chip--skill {
-  background: #F0FDF4;
-  border-color: #BBF7D0;
+  background: var(--color-primary-50);
+  border-color: var(--color-primary-200);
   color: #15803D;
   padding-left: 8px;
 }
@@ -1416,7 +1461,7 @@
   border-color: var(--color-primary-500);
   background: var(--color-primary-500);
   color: #fff;
-  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 2px 6px rgba(31, 112, 73, 0.3);
 }
 
 .onboarding__template-btn--active:hover {
@@ -1432,19 +1477,16 @@
   padding: var(--space-4);
   border: none;
   border-radius: var(--radius-xl);
-  background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-primary-500) 100%);
-  color: #fff;
+  background: var(--color-balise);
+  color: var(--color-on-balise);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-bold);
   cursor: pointer;
-  transition: all var(--transition-fast);
-  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+  transition: background-color var(--transition-fast);
 }
 
 .onboarding__cta:hover {
-  background: linear-gradient(135deg, var(--color-primary-700) 0%, var(--color-primary-600) 100%);
-  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
-  transform: translateY(-1px);
+  background: var(--color-balise-hover);
 }
 
 .onboarding__cta--disabled {
@@ -1552,11 +1594,6 @@
   white-space: nowrap;
 }
 
-.settings-summary__icon {
-  font-size: var(--font-size-sm);
-  line-height: 1;
-}
-
 .settings-summary__link:hover {
   color: var(--color-text-primary);
   background: var(--color-surface);
@@ -1615,7 +1652,7 @@
 .skill-drop-zone--drag-over {
   background: rgba(99, 102, 241, 0.1);
   border-radius: var(--radius-md);
-  outline: 1px dashed var(--color-primary-300, #a5b4fc);
+  outline: 1px dashed var(--color-primary-300);
 }
 
 /* --- Settings Categories Grid (2 columns) --- */
@@ -1864,8 +1901,8 @@
   justify-content: space-between;
   gap: var(--space-4);
   padding: var(--space-3) var(--space-4);
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.05));
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  background: var(--color-primary-50);
+  border: 1px solid rgba(31, 112, 73, 0.25);
   border-radius: var(--radius-xl);
   margin-bottom: var(--space-4);
 }

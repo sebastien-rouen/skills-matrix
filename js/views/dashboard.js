@@ -7,12 +7,13 @@
  *   5. Détail : Répartition par catégorie (collapsible) + Plan individuel
  */
 
-import { getState, togglePinnedSkill, togglePinnedMember, isShareMode } from '../state.js?v=2026.12.10.5';
-import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.5';
-import { escapeHtml, average, getSkillLabel, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.5';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.5';
-import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.5';
-import { buildMatrixHash } from './matrix.js?v=2026.12.10.5';
+import { getState, togglePinnedSkill, togglePinnedMember, isShareMode } from '../state.js?v=2026.12.10.6';
+import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.6';
+import { escapeHtml, average, getSkillLabel, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.6';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.6';
+import { ICONS } from '../components/icons.js?v=2026.12.10.6';
+import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.6';
+import { buildMatrixHash } from './matrix.js?v=2026.12.10.6';
 
 // ── Memoization getSkillStats ────────────────────────────────────────────────
 let _statsCacheRef = null;
@@ -71,7 +72,7 @@ export function renderDashboardView(container) {
   const navLinks = DASH_SECTIONS
     .filter(s => !s.needsGroups || groups.length > 0)
     .filter(s => !s.hideInShare || !isShareMode())
-    .map(s => `<a class="settings-summary__link" href="#${s.id}" data-target="${s.id}"><span class="settings-summary__icon">${s.icon}</span><span class="settings-summary__label">${s.label}</span></a>`)
+    .map(s => `<a class="settings-summary__link" href="#${s.id}" data-target="${s.id}"><span class="settings-summary__label">${s.label}</span></a>`)
     .join('');
 
   container.innerHTML = `
@@ -420,7 +421,7 @@ function renderBusFactorAlerts(singlePoints, members) {
     <div class="bus-factor-alert bus-factor-alert--${severity}">
       <div class="bus-factor-alert__header">
         <div class="bus-factor-alert__icon-wrap">
-          <span class="bus-factor-alert__icon">🚌</span>
+          <span class="bus-factor-alert__icon">${ICONS.alert}</span>
           <span class="bus-factor-alert__count">${singlePoints.length}</span>
         </div>
         <div>
@@ -509,13 +510,13 @@ function renderEnrichedKpis(members, allSkills, criticalSkills, avgCoverage, cat
     : 100;
 
   // Score color
-  const avgColor = globals.globalAvg >= 3 ? '#10B981' : globals.globalAvg >= 2 ? '#3B82F6' : '#F59E0B';
-  const riskColor = globals.singlePoints.length > 3 ? '#DC2626' : globals.singlePoints.length > 0 ? '#F59E0B' : '#10B981';
+  const avgColor = globals.globalAvg >= 3 ? '#1F7049' : globals.globalAvg >= 2 ? '#3A9A6F' : '#E8890C';
+  const riskColor = globals.singlePoints.length > 3 ? '#DC2626' : globals.singlePoints.length > 0 ? '#E8890C' : '#1F7049';
 
   // Coverage ring
-  const coverageRing = miniRingSvg(Math.round(avgCoverage), '#3B82F6');
-  const healthRing = miniRingSvg(healthPct, healthPct >= 80 ? '#10B981' : healthPct >= 50 ? '#F59E0B' : '#DC2626');
-  const appetenceRing = miniRingSvg(globals.appetencePct, '#8B5CF6');
+  const coverageRing = miniRingSvg(Math.round(avgCoverage), '#1F7049');
+  const healthRing = miniRingSvg(healthPct, healthPct >= 80 ? '#1F7049' : healthPct >= 50 ? '#E8890C' : '#D93A2B');
+  const appetenceRing = miniRingSvg(globals.appetencePct, '#C2410C');
 
   // Critical skills popin
   const criticalList = criticalSkills.slice(0, 6);
@@ -568,7 +569,7 @@ function renderEnrichedKpis(members, allSkills, criticalSkills, avgCoverage, cat
 
       <!-- Score moyen (avec mini-barre) -->
       <div class="kpi-v2 dashboard-popin" tabindex="0">
-        <div class="kpi-v2__icon" style="background: ${avgColor}22; color: ${avgColor};">📈</div>
+        <div class="kpi-v2__icon" style="background: ${avgColor}22; color: ${avgColor};">${ICONS.signpost}</div>
         <div class="kpi-v2__body">
           <div class="kpi-v2__value">${globals.globalAvg.toFixed(1)}<span class="kpi-v2__suffix">/4</span></div>
           <div class="kpi-v2__label">Niveau moyen</div>
@@ -589,7 +590,7 @@ function renderEnrichedKpis(members, allSkills, criticalSkills, avgCoverage, cat
 
       <!-- Bus Factor : seulement quand tout va bien (sinon la carte dédiée, juste dessous, le détaille) -->
       ${globals.singlePoints.length > 0 ? '' : `<div class="kpi-v2 dashboard-popin" tabindex="0">
-        <div class="kpi-v2__icon" style="background: ${riskColor}22; color: ${riskColor};">🚌</div>
+        <div class="kpi-v2__icon" style="background: ${riskColor}22; color: ${riskColor};">${ICONS.alert}</div>
         <div class="kpi-v2__body">
           <div class="kpi-v2__value">${globals.singlePoints.length}</div>
           <div class="kpi-v2__label">À une seule personne</div>
@@ -964,7 +965,7 @@ function renderAppetenceAlerts(members, skills) {
     html += `
       <div class="alert-group alert-group--info" style="margin-top: var(--space-4);">
         <div class="alert-group__header">
-          <span class="alert-group__icon">💡</span>
+          <span class="alert-group__icon">${ICONS.alert}</span>
           <span class="alert-group__title">Risque appétence</span>
           <span class="alert-group__count">${risks.length}</span>
         </div>
@@ -1322,11 +1323,11 @@ function renderDevPlanContent(container, plan) {
   const priorityLabels = { 3: 'Haute', 2: 'Moyenne', 1: 'Basse' };
   const priorityIcons = { 3: '🔴', 2: '🟠', 1: '🔵' };
   const priorityGradients = {
-    3: 'linear-gradient(135deg, #FEF2F2 0%, #FFF7ED 100%)',
-    2: 'linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%)',
-    1: 'linear-gradient(135deg, #EFF6FF 0%, #F0F9FF 100%)',
+    3: '#FEF2F2',
+    2: '#FFF8E6',
+    1: '#F1F8F3',
   };
-  const priorityBorders = { 3: '#FECACA', 2: '#FDE68A', 1: '#BFDBFE' };
+  const priorityBorders = { 3: '#FECACA', 2: '#FDE68A', 1: '#BFE3CD' };
 
   container.innerHTML = `
     <div class="dev-plan-profile">
@@ -1587,7 +1588,7 @@ function renderDemoAdvice(state) {
     <div class="advice-panel">
       <div class="advice-panel__header">
         <div class="advice-panel__title">
-          <div class="advice-panel__title-icon">💡</div>
+          <div class="advice-panel__title-icon">${ICONS.signpost}</div>
           <span>Conseils - ${escapeHtml(scenario.title)}</span>
         </div>
         <span class="advice-panel__badge">Scénario démo</span>
