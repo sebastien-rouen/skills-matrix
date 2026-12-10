@@ -17,42 +17,7 @@
   max-width: 100%;
 }
 
-/* --- Tableau de bord : sections à déplier en tuiles ; une section ouverte prend toute la largeur --- */
-.dash-folds {
-  display: grid;
-  /* Quatre tuiles au plus par ligne : au-delà, une colonne resterait vide à côté des tuiles */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(26rem, (100% - 3 * var(--space-6)) / 4)), 1fr));
-  gap: var(--space-4) var(--space-6);
-  align-items: start;
-  margin-top: var(--space-6);
-}
-
-.dash-folds > .card:has(> .dash-section__body:not([hidden])) {
-  grid-column: 1 / -1;
-}
-
-/* La légende des niveaux n'a de sens que section ouverte : repliée, la tuile garde son seul titre */
-.dash-folds .dash-section__toggle:has(+ .dash-section__body[hidden]) .legend {
-  display: none;
-}
-
-/* Bus factor : sur grand écran, les personnes clés tiennent sur deux colonnes, à la hauteur des compétences */
-@media (min-width: 1600px) {
-  .bus-factor-alert__body {
-    grid-template-columns: minmax(0, 1fr) 28rem;
-  }
-
-  .bus-factor-alert__holders {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: var(--space-5);
-    align-content: start;
-  }
-
-  .bus-factor-alert__holders-title {
-    grid-column: 1 / -1;
-  }
-}
+/* Tableau de bord : en onglets, voir dashboard.css */
 
 /* --- Radar : le graphique grandit avec la hauteur de l'écran (il reste visible sans défiler) --- */
 .radar-chart-wrapper {

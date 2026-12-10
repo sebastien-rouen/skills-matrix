@@ -1,0 +1,388 @@
+/* ============================================
+   Tableau de bord en onglets : un onglet = un écran, la vue d'ensemble d'abord
+   Lu surtout par l'équipe ensemble, projeté : titres en capitales condensées, peu de blocs, rien de minuscule.
+   Contrat de direction : .impeccable/surfaces/js-views-dashboard-js.md
+   ============================================ */
+
+.dash-body {
+  margin-top: var(--space-5);
+}
+
+/* --- Barre d'onglets : des panneaux de carrefour, l'onglet ouvert souligné du jaune balise --- */
+.dash-tabs {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-border-strong);
+  overflow-x: auto;
+  scrollbar-width: thin; /* fine, et seulement quand les onglets ne tiennent pas : elle dit qu’il y en a d’autres */
+}
+
+.dash-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: -1px;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0; /* soulignement d’onglet droit : pas d’arrondi qui le tord */
+  background: none;
+  color: var(--color-text-secondary);
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.dash-tabs__tab:hover {
+  color: var(--color-primary-800);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.dash-tabs__tab[aria-selected="true"] {
+  color: var(--color-primary-950);
+  background: var(--color-surface);
+  border-bottom-color: var(--color-balise);
+}
+
+.dash-tabs__tab:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.dash-tabs__count {
+  min-width: 1.5rem;
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  background: var(--color-neutral-100);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.dash-tabs__tab[aria-selected="true"] .dash-tabs__count {
+  background: var(--color-balise);
+  color: var(--color-on-balise);
+}
+
+/* --- Panneau : il arrive sans chorégraphie (déjà lisible à 40 %, posé en 150 ms) --- */
+.dash-panel:not([hidden]) {
+  animation: dash-panel-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dash-panel:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+  border-radius: var(--radius-xl);
+}
+
+@keyframes dash-panel-in {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-panel:not([hidden]) { animation: none; }
+}
+
+/* Lien « Voir les N … → » : on suit la flèche vers l'onglet voisin */
+.dash-goto {
+  color: var(--color-primary-700);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dash-goto:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dash-empty {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* --- Vue d'ensemble : fragilités, actions à lancer d'abord, leviers ; tout sous le pli --- */
+.dash-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "fragile" "next" "levers";
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.dash-overview__fragile { grid-area: fragile; }
+.dash-overview__next { grid-area: next; }
+.dash-overview__levers { grid-area: levers; }
+
+/* Bureau : les fragilités à gauche, les actions puis les leviers à droite */
+@media (min-width: 1100px) {
+  .dash-overview {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "fragile next" "fragile levers";
+  }
+}
+
+/* Lu de loin, projeté : sur grand écran, indicateurs et vue d'ensemble grossissent (la place est là) */
+@media (min-width: 1800px) {
+  #dash-kpi,
+  #dash-panel-overview {
+    zoom: 1.12;
+  }
+}
+
+@media (min-width: 2200px) {
+  #dash-kpi,
+  #dash-panel-overview {
+    zoom: 1.4;
+  }
+}
+
+/* Grand écran : les trois blocs côte à côte */
+@media (min-width: 1800px) {
+  .dash-overview {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "fragile next levers";
+  }
+}
+
+/* Bus factor dans sa colonne : les compétences, puis les personnes clés sur une étroite colonne voisine */
+.dash-overview .bus-factor-alert {
+  margin-top: 0;
+}
+
+.dash-overview .bus-factor-alert__body {
+  grid-template-columns: minmax(0, 1fr) 13rem;
+}
+
+/* Deux colonnes (moins de 1 800 px) : la colonne est trop étroite pour deux, les personnes clés passent dessous */
+@media (max-width: 1799px) {
+  .dash-overview .bus-factor-alert__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dash-overview .bus-factor-alert__holders {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    column-gap: var(--space-5);
+  }
+
+  .dash-overview .bus-factor-alert__holders-title {
+    grid-column: 1 / -1;
+  }
+}
+
+.dash-calm {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--color-primary-50);
+  border-color: var(--color-primary-200);
+  color: var(--color-primary-800);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Pied du bloc Fragilités : la flèche vers la répartition */
+.bus-factor-alert__footer {
+  margin-top: var(--space-3);
+  text-align: right;
+}
+
+/* Qui tient quoi en solo : ordre alphabétique, pas de barre (on ne classe pas les personnes) */
+.bus-factor-holder__name {
+  flex: 1;
+  min-width: 0;
+}
+
+.bus-factor-holder__count {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+/* --- Tableau des actions : deux lames, une ligne par compétence --- */
+.action-board {
+  display: grid;
+  gap: var(--space-4);
+}
+
+#dash-actions .action-board {
+  grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr));
+  align-items: start;
+}
+
+.dash-actions__lead {
+  margin: calc(-1 * var(--space-2)) 0 var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* La lame, découpée en flèche comme un poteau : Former (personne ne sait) en balise pleine, Transmettre en balise pâle */
+.action-group__lame {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-1);
+  padding: var(--space-2) var(--space-8) var(--space-2) var(--space-3);
+  background: var(--color-balise);
+  color: var(--color-on-balise);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%);
+}
+
+.action-group--transmit .action-group__lame {
+  background: var(--color-balise-soft);
+}
+
+.action-group__title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-display);
+  text-transform: uppercase;
+}
+
+.action-group__hint {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.action-group__count {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.85);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.action-group__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  padding: 6px var(--space-2);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.action-row__skill {
+  font-weight: var(--font-weight-semibold);
+}
+
+.action-row__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.action-row__arrow {
+  margin: 0 var(--space-1);
+  color: var(--color-text-tertiary);
+}
+
+.action-row__none {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+}
+
+/* Vue d'ensemble en deux colonnes : trois lignes par lame et quatre leviers, pour tenir sous le pli */
+@media (max-width: 1799px) {
+  .dash-overview .action-group__rows > li:nth-child(n + 4),
+  .dash-overview .dash-levers > li:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+/* Leviers : une ligne par compétence, les personnes motivées au milieu, le niveau moyen au bout */
+.dash-levers__lead {
+  margin: calc(-1 * var(--space-2)) 0 var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.dash-levers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dash-levers__row {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 6px 0;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.dash-levers__skill {
+  font-weight: var(--font-weight-semibold);
+}
+
+.dash-levers__people {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+.dash-levers__level {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dash-levers__max {
+  color: var(--color-text-tertiary);
+}
+
+/* --- Onglet Appétence : les leviers d'un côté, ce qui est à surveiller de l'autre --- */
+.dash-appetence {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(34rem, 100%), 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.dash-appetence__col > .alert-group + .appetence-section,
+.dash-appetence__col > .appetence-section + .appetence-section {
+  margin-top: var(--space-5);
+}
+
+/* Dans une demi-largeur, deux cartes par ligne au plus */
+.dash-appetence .alert-group__items {
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+}
+
+/* Bureau étroit et téléphone : onglets resserrés ; au téléphone, la barre défile seule */
+@media (max-width: 1200px) {
+  .dash-tabs {
+    gap: 0;
+  }
+
+  .dash-tabs__tab {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-base);
+  }
+}

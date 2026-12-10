@@ -159,13 +159,24 @@ tableau de bord SaaS générique (bleu roi, dégradés décoratifs, emoji en gui
 - Grilles de cartes en `auto-fill` / `minmax(min(19rem, 100%), 1fr)` : aucun débordement à 360 px.
 - **La largeur porte les blocs** (`css/layout.css`) : au bureau et sur grand écran, les blocs courts se rangent
   côte à côte plutôt qu'en longues bandes presque vides :
-  - sections repliées du tableau de bord en tuiles (une section ouverte prend toute la largeur) ;
   - trio groupes, objectifs et seuils ;
   - deux colonnes pour Données (importer | conserver) ;
   - accueil en deux colonnes ;
   - radar à la hauteur de l'écran.
 
   Au téléphone, une seule colonne.
+- **Tableau de bord en onglets** (`css/dashboard.css`, `js/views/dashboard-tabs.js`) : un onglet = un écran, lu par
+  l'équipe ensemble, souvent projeté. Indicateurs au-dessus, puis les onglets Vue d'ensemble, Actions, Appétence,
+  Ressources, Groupes, Répartition, Plans. La vue d'ensemble tient en trois blocs :
+  - fragilités (bus factor, personnes clés) ;
+  - quatre actions à lancer d'abord ;
+  - leviers (envies d'apprendre).
+
+  Disposition : trois colonnes dès 1 800 px, deux en dessous, une au téléphone. Chaque bloc finit par « Voir les N … → »,
+  qui ouvre l'onglet voisin.
+  Actions : un tableau à deux lames, Transmettre (balise pâle : qui sait → qui a envie) et Former (balise pleine :
+  personne ne sait), une ligne par compétence en alerte. En grand écran, la vue d'ensemble et les indicateurs grossissent
+  (`zoom`), pour une lecture de loin.
 
 ## Elevation & Depth
 
@@ -194,11 +205,19 @@ flèche (`clip-path`) et pointe vers la compétence à travailler.
 - **Étiquettes de rôle et de groupe** : une teinte par valeur, la même sur tous les écrans (`teamTagHues`) ; rôle en
   étiquette pleine, groupe en contour coloré, pastille de couleur devant les noms de groupe. Dix teintes hors de la
   rampe des niveaux (jamais rouge, orange, jaune ni vert).
-- **Lame d'action (signature)** : en-tête de la carte d'action en flèche jaune ; « Urgente » = balise pleine,
-  « Moyenne » = balise pâle, le mot reste écrit. Au survol ou au focus, la lame glisse de 2 px (coupé avec
-  `prefers-reduced-motion`).
+- **Lame d'action (signature)** :
+  - en-tête de groupe du tableau d'actions, découpé en flèche ;
+  - « Former » (personne ne sait) = balise pleine, « Transmettre » (quelqu'un sait) = balise pâle ;
+  - le mot et le compteur restent écrits ;
+  - en dessous, une ligne par compétence : qui sait → qui a envie.
 - **Toasts** : fond teinté et filet complet de la couleur du sens, sans barre latérale.
 - **Focus** : trait de 2 px sapin profond sur fond clair, jaune balise sur le menu sombre.
+- **Onglets** (tableau de bord) :
+  - libellé en capitales condensées, compteur en pastille ;
+  - onglet ouvert sur fond blanc, souligné de 3 px jaune balise, compteur en balise ;
+  - angles droits (un soulignement d'onglet, pas un liseré de boîte) ;
+  - contrôle standard : tablist ARIA, flèches, Début et Fin ;
+  - le panneau arrive par un fondu de 150 ms à partir de 40 %, coupé avec `prefers-reduced-motion`.
 
 ## Do's and Don'ts
 

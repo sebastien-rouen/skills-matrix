@@ -5,7 +5,7 @@
  * Accès par code équipe (URL ?equipe=CODE) → pas d'authentification requise.
  */
 
-import { getPb } from './pb-client.js?v=2026.12.10.11';
+import { getPb } from './pb-client.js?v=2026.12.10.12';
 
 // ── Équipes ───────────────────────────────────────────────────────────────────
 

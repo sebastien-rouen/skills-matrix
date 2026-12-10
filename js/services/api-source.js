@@ -3,8 +3,8 @@
  * Gere une liste de sources configurables (URL + token + type).
  */
 
-import { createSkillEntry } from '../models/data.js?v=2026.12.10.11';
-import { generateId } from '../utils/helpers.js?v=2026.12.10.11';
+import { createSkillEntry } from '../models/data.js?v=2026.12.10.12';
+import { generateId } from '../utils/helpers.js?v=2026.12.10.12';
 
 const STORAGE_KEY = 'skills-matrix-api-sources';
 

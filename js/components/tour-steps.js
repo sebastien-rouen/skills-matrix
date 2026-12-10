@@ -9,6 +9,8 @@
  * Les textes disent ce que l'on voit à l'écran : si l'interface change, relire ce fichier.
  */
 
+import { showDashTab } from '../views/dashboard-tabs.js?v=2026.12.10.12';
+
 /** Au téléphone, une liste haute de plusieurs écrans s'éclaire par son premier élément. */
 const narrow = () => window.innerWidth <= 768;
 const pick = (wide, small) => () => document.querySelector(narrow() ? small : wide);
@@ -19,11 +21,8 @@ function openMatrixTools() {
   if (toggle && toggle.offsetParent && toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
 }
 
-/** Open the « Personnes ressources » card when it is folded (phone). */
-function openResources() {
-  const toggle = document.querySelector('#dash-experts .dash-section__toggle');
-  if (toggle && toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
-}
+/** Le tableau de bord est en onglets : chaque étape ouvre le sien avant d'éclairer. */
+const openDashTab = (id) => () => showDashTab(id);
 
 export const TOUR_NARRATOR = 'Camille, manager de l’équipe';
 
@@ -74,6 +73,7 @@ export const TOUR_STEPS = [
   {
     view: 'dashboard',
     target: '.bus-factor-alert',
+    prepare: openDashTab('overview'),
     face: 'doute',
     say: 'Le tableau de bord fait le tri pour moi : voici tout ce qui repose sur une seule personne.',
     why: 'On voit d’un coup d’œil où l’équipe est fragile, et qui porte trop de choses à lui seul.',
@@ -81,16 +81,17 @@ export const TOUR_STEPS = [
   },
   {
     view: 'dashboard',
-    target: pick('#dash-actions .action-list', '#dash-actions .action-card'),
+    target: pick('#dash-actions .action-board', '#dash-actions .action-group'),
+    prepare: openDashTab('actions'),
     face: 'idee',
     say: 'Et voici quoi faire : qui former en priorité, et qui peut transmettre.',
     why: 'Mettre en binôme quelqu’un qui sait et quelqu’un qui a envie coûte moins cher qu’une formation, et ça soude l’équipe.',
-    how: 'Les plus urgentes d’abord ; « Voir les autres actions » déplie la suite.',
+    how: '« Transmettre » : quelqu’un sait déjà, voici qui a envie d’apprendre. « Former » : personne ne sait encore.',
   },
   {
     view: 'dashboard',
     target: pick('#dash-experts', '#dash-experts .resources__domain'),
-    prepare: openResources,
+    prepare: openDashTab('resources'),
     face: 'coach',
     say: 'Les personnes ressources, domaine par domaine : vers qui se tourner pour une question ou un binôme.',
     why: 'Pas de classement ni de médaille : il s’agit de savoir qui peut aider, pas qui est le meilleur.',

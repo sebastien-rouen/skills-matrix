@@ -5,8 +5,8 @@
  * du partage (share-bar.js, PUT /api/share/<jeton>/skills). Critique Impeccable F30.
  */
 
-import { updateSkill } from '../state.js?v=2026.12.10.11';
-import { SKILL_LEVELS, APPETENCE_LEVELS, escapeHtml } from '../utils/helpers.js?v=2026.12.10.11';
+import { updateSkill } from '../state.js?v=2026.12.10.12';
+import { SKILL_LEVELS, APPETENCE_LEVELS, escapeHtml } from '../utils/helpers.js?v=2026.12.10.12';
 
 /** @type {string|null} Radio à reprendre au clavier après le re-rendu de la vue */
 let focusAfterRender = null;
