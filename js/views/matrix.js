@@ -199,7 +199,7 @@ export function renderMatrixView(container) {
         <h1 class="page-header__title">Matrice de compétences</h1>
         <p class="page-header__subtitle">${hasActiveFilters
           ? `${filteredMembers.length}/${state.members.length} membres · ${filteredSkills.length}/${allSkills.length} compétences`
-          : `${state.members.length} membre(s) · ${allSkills.length} compétence(s)`
+          : `${state.members.length} membre${state.members.length > 1 ? 's' : ''} · ${allSkills.length} compétence${allSkills.length > 1 ? 's' : ''}`
         }${inShareMode && shareMember ? ` · Édition : ${escapeHtml(shareMember)}` : ''}</p>
       </div>
       ${inShareMode ? '' : `
@@ -224,7 +224,7 @@ export function renderMatrixView(container) {
       <div class="legend__separator"></div>
       <div class="legend__item">
         <span style="color: var(--color-level-beginner); font-size: var(--font-size-base);">&#9888;</span>
-        <span>Critique (&lt; ${threshold} expert(s))</span>
+        <span>Critique (&lt; ${threshold} expert${threshold > 1 ? 's' : ''})</span>
       </div>
       <div class="matrix-layout-toggle" style="margin-left: auto;">
         <label class="matrix-compact-toggle" title="Mode compact : cellules réduites pour voir plus de colonnes">
@@ -395,7 +395,7 @@ function renderTable(members, groupedSkills, state) {
   </th>`;
   html += `<th>
     <span class="sort-header" data-sort="role" style="cursor: pointer;">
-      Ownership ${getSortIndicator('role')}
+      Rôle ${getSortIndicator('role')}
     </span>
   </th>`;
   html += `<th>
@@ -451,7 +451,7 @@ function renderTable(members, groupedSkills, state) {
         const statusClass = met ? 'met' : close ? 'warn' : 'danger';
         html += `<td class="objectives-cell objectives-cell--${statusClass} objectives-cell--editable${catStart}"
           data-col-highlight="${escapeHtml(skill)}" data-objective-skill="${escapeHtml(skill)}"
-          title="${escapeHtml(skill)} : ${current}/${target} Confirmé(s)+Expert(s) - Cliquer pour modifier">
+          title="${escapeHtml(skill)} : ${current} sur ${target} attendus (Confirmés et Experts) — cliquer pour modifier">
           <span class="objectives-cell__value">${current}/${target}</span>
         </td>`;
       } else {
@@ -533,7 +533,7 @@ function renderTable(members, groupedSkills, state) {
     const catStart = categoryStartSkills.has(skill) ? ' category-start' : '';
     const barColor = coverage >= 75 ? 'var(--color-success)' : coverage >= 40 ? 'var(--color-warning)' : 'var(--color-danger)';
     html += `<td class="summary-cell${catStart}" data-col-highlight="${escapeHtml(skill)}"
-      title="${escapeHtml(skill)} : ${ce} Confirmé(s)+Expert(s), couverture ${coverage}%">
+      title="${escapeHtml(skill)} : ${ce} Confirmé${ce > 1 ? 's' : ''} ou Expert${ce > 1 ? 's' : ''}, couverture ${coverage} %">
       <div class="summary-cell__inner">
         <span class="summary-cell__value">${ce}</span>
         <div class="summary-cell__bar" style="width: ${coverage}%; background: ${barColor};"></div>
@@ -961,7 +961,7 @@ function openInlineEditor(cell, viewContainer) {
       `).join('')}
     </div>
     <div class="inline-edit__label" style="margin-top: 8px;">Note</div>
-    <textarea class="inline-edit__comment" placeholder="Contexte, formation prevue..." rows="2">${escapeHtml(currentComment)}</textarea>
+    <textarea class="inline-edit__comment" placeholder="Contexte, formation prévue..." rows="2">${escapeHtml(currentComment)}</textarea>
   `;
 
   positionEditor(editor, cell);
@@ -1184,7 +1184,7 @@ function openChipEditor(cell, memberId, field, state, viewContainer) {
   const editor = document.createElement('div');
   editor.className = 'inline-edit inline-edit--chips';
 
-  const label = field === 'role' ? 'Ownership' : 'Appétences';
+  const label = field === 'role' ? 'Rôle' : 'Centres d’intérêt';
 
   const renderEditorContent = () => {
     editor.innerHTML = `
@@ -1426,7 +1426,7 @@ function openObjectiveEditor(cell, skillName, viewContainer) {
       <div class="inline-edit__label">${escapeHtml(skillName)}</div>
       <div class="objective-editor">
         <div class="objective-editor__status">
-          Actuellement <strong>${current}</strong> Confirmé(s)+Expert(s)
+          Actuellement <strong>${current}</strong> Confirmé${current > 1 ? 's' : ''} ou Expert${current > 1 ? 's' : ''}
         </div>
         <div class="objective-editor__stepper">
           <button class="objective-editor__btn" data-delta="-1" ${val <= 0 ? 'disabled' : ''}>−</button>

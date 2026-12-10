@@ -317,7 +317,7 @@ function bindEvents(container, memberNames, selectedSkills, customSkills, active
     replaceMembers(members);
     updateCategories(categories);
     updateState({ activeDemo: null });
-    toastSuccess(`Matrice créée : ${members.length} membre(s) × ${selectedSkills.length} compétence(s)`);
+    toastSuccess(`Matrice créée : ${members.length} membre${members.length > 1 ? 's' : ''} × ${selectedSkills.length} compétence${selectedSkills.length > 1 ? 's' : ''}`);
     navigateTo('matrix');
   });
 }

@@ -130,7 +130,7 @@ export async function fetchSource(url, token) {
  */
 export function validateApiData(data, type) {
   if (!data || typeof data !== 'object') {
-    return { valid: false, error: 'Reponse invalide (pas un objet JSON)' };
+    return { valid: false, error: 'Réponse invalide (pas un objet JSON)' };
   }
 
   if (type === 'members') {
@@ -149,7 +149,7 @@ export function validateApiData(data, type) {
     }
     return {
       valid: true,
-      summary: `${data.members.length} membre(s), ${allSkills.size} competence(s)`,
+      summary: `${data.members.length} membre${data.members.length > 1 ? 's' : ''}, ${allSkills.size} compétence${allSkills.size > 1 ? 's' : ''}`,
     };
   }
 
@@ -159,7 +159,7 @@ export function validateApiData(data, type) {
     }
     return {
       valid: true,
-      summary: `${data.skills.length} competence(s)`,
+      summary: `${data.skills.length} compétence${data.skills.length > 1 ? 's' : ''}`,
     };
   }
 
@@ -175,7 +175,7 @@ export function validateApiData(data, type) {
     const totalMembers = new Set(data.groups.flatMap(g => g.members || [])).size;
     return {
       valid: true,
-      summary: `${data.groups.length} groupe(s), ${totalMembers} membre(s)`,
+      summary: `${data.groups.length} groupe${data.groups.length > 1 ? 's' : ''}, ${totalMembers} membre${totalMembers > 1 ? 's' : ''}`,
     };
   }
 

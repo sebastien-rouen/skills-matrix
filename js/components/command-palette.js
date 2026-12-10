@@ -200,7 +200,7 @@ function renderResults(query, container) {
           type: 'skill',
           icon: '🎯',
           label: skill,
-          desc: `${count} membre(s) · Meilleur : ${getSkillLabel(best)}`,
+          desc: `${count} membre${count > 1 ? 's' : ''} · Meilleur : ${getSkillLabel(best)}`,
           action: () => {
             closePalette();
             navigateTo('matrix');
@@ -216,7 +216,7 @@ function renderResults(query, container) {
           type: 'category',
           icon: '📁',
           label: catName,
-          desc: `${skills.length} compétence(s)`,
+          desc: `${skills.length} compétence${skills.length > 1 ? 's' : ''}`,
           action: () => {
             closePalette();
             navigateTo('settings');

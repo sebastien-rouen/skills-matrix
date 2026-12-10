@@ -38,7 +38,7 @@ export function getDemoScenarios() {
       title: '⚖️ Équipe mature - Feature Team e-commerce',
       description: 'Équipe de 8 personnes bien rodée avec une bonne couverture globale. Idéale pour montrer les subtilités (appétences vs compétences, redondance).',
       advice: [
-        'Couverture solide : chaque compétence clé a au moins 2 experts. Le <strong>bus factor est maîtrisé</strong>.',
+        'Couverture solide : presque toutes les compétences clés ont au moins 2 experts. <strong>Seule la gestion de produit repose sur une personne</strong> : c’est la relève à préparer.',
         'Attention cependant : <strong>les appétences sont faibles sur React et CSS</strong> - risque de désengagement à moyen terme malgré le bon niveau technique.',
         'Opportunité : <strong>3 personnes montrent une appétence forte pour le Product Management</strong> - envisagez des formations pour renforcer l\'autonomie de l\'équipe.',
       ],

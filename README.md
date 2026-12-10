@@ -108,12 +108,12 @@ point-virgule ou virgule, détecté tout seul.
 |---|---|:---:|
 | 1 | Nom | ✅ |
 | 2 | Rôle | ✅ |
-| 3 | Appétences générales | ❌ |
+| 3 | Centres d'intérêt (texte libre : « IA, Cloud ») | ❌ |
 | 4 | Groupes (missions, tribus…) | ❌ |
 | 5 et suivantes | Une compétence par colonne | ✅ (au moins une) |
 
 ```
-Nom;Rôle;Appétences;Groupes;JavaScript;React;Python
+Nom;Rôle;Centres d'intérêt;Groupes;JavaScript;React;Python
 Jeanne Exemple;Développeuse;IA, Cloud;Mission X, Tribu Data;4/3;3/2;1/1
 Marc Modèle;Tech Lead;Architecture;Mission Y;3/2;4/3;2/0
 ```

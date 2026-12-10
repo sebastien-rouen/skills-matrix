@@ -76,7 +76,7 @@ export function renderDashboardView(container) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <h1 class="page-header__title">Dashboard</h1>
+        <h1 class="page-header__title">Tableau de bord</h1>
         <p class="page-header__subtitle">Vue d'ensemble des compétences de l'équipe</p>
       </div>
     </div>
@@ -346,7 +346,7 @@ function renderAppetenceHeatmap(members, allSkills, categories) {
             </h4>
             <p class="appetence-section__desc">Niveau bas + appétence forte = candidats idéaux pour formation.</p>
             <div class="appetence-heatmap-grid">${oppHtml}</div>
-            ${opportunities.length > 12 ? `<p class="appetence-section__more">+ ${opportunities.length - 12} autre(s)...</p>` : ''}
+            ${opportunities.length > 12 ? `<p class="appetence-section__more">+ ${opportunities.length - 12} autre${(opportunities.length - 12) > 1 ? 's' : ''}...</p>` : ''}
           </div>
         ` : ''}
         ${underused.length > 0 ? `
@@ -357,7 +357,7 @@ function renderAppetenceHeatmap(members, allSkills, categories) {
             </h4>
             <p class="appetence-section__desc">Niveau haut + appétence basse = risque de désengagement.</p>
             <div class="appetence-heatmap-grid">${underHtml}</div>
-            ${underused.length > 8 ? `<p class="appetence-section__more">+ ${underused.length - 8} autre(s)...</p>` : ''}
+            ${underused.length > 8 ? `<p class="appetence-section__more">+ ${underused.length - 8} autre${(underused.length - 8) > 1 ? 's' : ''}...</p>` : ''}
           </div>
         ` : ''}
       </div>
@@ -423,7 +423,7 @@ function renderBusFactorAlerts(singlePoints, members) {
           <span class="bus-factor-alert__count">${singlePoints.length}</span>
         </div>
         <div>
-          <strong class="bus-factor-alert__title">Bus Factor : ${singlePoints.length} compétence${singlePoints.length > 1 ? 's' : ''} à risque</strong>
+          <strong class="bus-factor-alert__title">${singlePoints.length} compétence${singlePoints.length > 1 ? 's' : ''} tenue${singlePoints.length > 1 ? 's' : ''} par une seule personne (bus factor)</strong>
           <p class="bus-factor-alert__desc">Compétences reposant sur une seule personne Confirmé/Expert.</p>
         </div>
       </div>
@@ -450,38 +450,36 @@ function renderHealthBanner(members, allSkills, criticalSkills, globals, state) 
     ? Math.round(((allSkills.length - criticalSkills.length) / allSkills.length) * 100)
     : 100;
 
-  let level, color, bgColor, borderColor, message;
-  if (healthPct >= 80 && globals.singlePoints.length <= 1) {
+  // Couleurs portées par les classes health-banner--good / --warning / --danger (charts.css)
+  const single = globals.singlePoints.length;
+  const singleText = `${single} compétence${single > 1 ? 's' : ''} repose${single > 1 ? 'nt' : ''} sur une seule personne`;
+  const critText = `${criticalSkills.length} compétence${criticalSkills.length > 1 ? 's' : ''} critique${criticalSkills.length > 1 ? 's' : ''}`;
+  let level, message;
+  if (healthPct >= 80 && single <= 1) {
     level = 'good';
-    color = '#065F46';
-    bgColor = '#ECFDF5';
-    borderColor = '#A7F3D0';
-    message = `Équipe en bonne santé - ${allSkills.length} compétences suivies, couverture solide.`;
+    // Avant (critique F10) : « bonne santé, couverture solide » même avec une compétence sans relève
+    message = single === 0
+      ? `Équipe en bonne santé : ${allSkills.length} compétences suivies, chacune avec une relève.`
+      : `Équipe solide : ${allSkills.length} compétences suivies ; ${singleText}.`;
   } else if (healthPct >= 50) {
     level = 'warning';
-    color = '#92400E';
-    bgColor = '#FFFBEB';
-    borderColor = '#FDE68A';
     const parts = [];
-    if (criticalSkills.length > 0) parts.push(`${criticalSkills.length} compétence(s) critique(s)`);
-    if (globals.singlePoints.length > 0) parts.push(`${globals.singlePoints.length} SPOF`);
-    message = `Points d'attention : ${parts.join(', ')}.`;
+    if (criticalSkills.length > 0) parts.push(critText);
+    if (single > 0) parts.push(singleText);
+    message = `Points d’attention : ${parts.join(', ')}.`;
   } else {
     level = 'danger';
-    color = '#991B1B';
-    bgColor = '#FEF2F2';
-    borderColor = '#FECACA';
-    message = `Situation critique - ${criticalSkills.length} compétence(s) en alerte, actions requises.`;
+    message = `Situation critique : ${critText} en alerte, des actions sont à prévoir.`;
   }
 
   // Si un démo est chargé, on ajoute un badge
   const demoBadge = state.activeDemo
-    ? '<span class="health-banner__demo">Demo</span>'
+    ? '<span class="health-banner__demo">Démo</span>'
     : '';
 
   return `
-    <div class="health-banner health-banner--${level}" style="background: ${bgColor}; border-color: ${borderColor}; color: ${color};">
-      <span class="health-banner__indicator" style="background: ${color};"></span>
+    <div class="health-banner health-banner--${level}" role="status">
+      <span class="health-banner__indicator" aria-hidden="true"></span>
       <span class="health-banner__message">${message}</span>
       ${demoBadge}
     </div>
@@ -575,10 +573,10 @@ function renderEnrichedKpis(members, allSkills, criticalSkills, avgCoverage, cat
         <div class="kpi-v2__body">
           <div class="kpi-v2__value">${healthPct}%</div>
           <div class="kpi-v2__label">Santé équipe</div>
-          <div class="kpi-v2__detail">${criticalSkills.length > 0 ? criticalSkills.length + ' alerte(s)' : 'Aucune alerte'}</div>
+          <div class="kpi-v2__detail">${criticalSkills.length > 0 ? criticalSkills.length + (criticalSkills.length > 1 ? ' alertes' : ' alerte') : 'Aucune alerte'}</div>
         </div>
         ${renderKpiPopin('Compétences critiques', `
-          <div class="dashboard-popin__desc">Moins de ${threshold} Confirmé(s)/Expert(s)</div>
+          <div class="dashboard-popin__desc">Moins de ${threshold} Confirmé${threshold > 1 ? 's' : ''}/Expert${threshold > 1 ? 's' : ''}</div>
           ${criticalList.length > 0 ? `
             <div class="dashboard-popin__list">
               ${criticalList.map(s => {
@@ -599,7 +597,7 @@ function renderEnrichedKpis(members, allSkills, criticalSkills, avgCoverage, cat
         <div class="kpi-v2__icon" style="background: ${avgColor}22; color: ${avgColor};">📈</div>
         <div class="kpi-v2__body">
           <div class="kpi-v2__value">${globals.globalAvg.toFixed(1)}<span class="kpi-v2__suffix">/4</span></div>
-          <div class="kpi-v2__label">Score moyen</div>
+          <div class="kpi-v2__label">Niveau moyen</div>
           <div class="kpi-v2__mini-bar">
             <div class="kpi-v2__mini-bar-fill" style="width: ${(globals.globalAvg / 4 * 100).toFixed(0)}%; background: ${avgColor};"></div>
           </div>
@@ -620,8 +618,8 @@ function renderEnrichedKpis(members, allSkills, criticalSkills, avgCoverage, cat
         <div class="kpi-v2__icon" style="background: ${riskColor}22; color: ${riskColor};">🚌</div>
         <div class="kpi-v2__body">
           <div class="kpi-v2__value">${globals.singlePoints.length}</div>
-          <div class="kpi-v2__label">Bus Factor</div>
-          <div class="kpi-v2__detail">${globals.singlePoints.length > 0 ? 'SPOF détectés' : 'Aucun risque'}</div>
+          <div class="kpi-v2__label">À une seule personne</div>
+          <div class="kpi-v2__detail">${globals.singlePoints.length > 0 ? 'compétences sans relève (bus factor)' : 'Chaque compétence a une relève'}</div>
         </div>
         ${renderKpiPopin('Single Point of Failure', `
           <div class="dashboard-popin__desc">Compétences avec exactement 1 seul Confirmé/Expert</div>
@@ -634,7 +632,7 @@ function renderEnrichedKpis(members, allSkills, criticalSkills, avgCoverage, cat
                 </div>
               `).join('')}
             </div>
-            ${globals.singlePoints.length > 6 ? `<div style="font-size: var(--font-size-xs); color: var(--color-text-tertiary); margin-top: var(--space-2);">+ ${globals.singlePoints.length - 6} autre(s)…</div>` : ''}
+            ${globals.singlePoints.length > 6 ? `<div style="font-size: var(--font-size-xs); color: var(--color-text-tertiary); margin-top: var(--space-2);">+ ${globals.singlePoints.length - 6} autre${(globals.singlePoints.length - 6) > 1 ? 's' : ''}…</div>` : ''}
           ` : `<div class="dashboard-popin__highlight dashboard-popin__highlight--success">Aucun risque de dépendance individuelle</div>`}
         `)}
       </div>
@@ -741,7 +739,7 @@ function renderActionsSection(members, allSkills, threshold, objectives, categor
       <div class="card__header">
         <h3 class="card__title">Actions prioritaires</h3>
         <span class="badge ${criticalSkills.length > 0 ? 'badge--critical' : 'badge--success'}">
-          ${criticalSkills.length > 0 ? criticalSkills.length + ' alerte(s)' : 'OK'}
+          ${criticalSkills.length > 0 ? criticalSkills.length + (criticalSkills.length > 1 ? ' alertes' : ' alerte') : 'OK'}
         </span>
       </div>
 
@@ -832,7 +830,7 @@ function renderActionCard(item) {
         <span class="action-card__urgency action-card__urgency--${urgClass}">${urgLabel}</span>
       </div>
 
-      <div class="action-card__gauge" title="${item.confirmedOrExpert} Confirmé(s)/Expert(s)">
+      <div class="action-card__gauge" title="${item.confirmedOrExpert} Confirmé${item.confirmedOrExpert > 1 ? 's' : ''}/Expert${item.confirmedOrExpert > 1 ? 's' : ''}">
         ${Array.from({ length: maxDots }, (_, i) =>
           `<span class="action-card__dot ${i < filledDots ? 'action-card__dot--filled' : ''}"></span>`
         ).join('')}
@@ -905,7 +903,7 @@ function renderObjectivesBlock(members, allSkills, entries, threshold) {
       <div class="objective-row objective-row--expandable">
         <div class="objective-row__info">
           <a class="objective-row__skill action-card__link" href="${buildMatrixHash('default', { search: skill })}">${escapeHtml(skill)}</a>
-          <span class="objective-row__target">${current} / ${target} Confirmé(s)/Expert(s)</span>
+          <span class="objective-row__target">${current} / ${target} Confirmé${target > 1 ? 's' : ''}/Expert${target > 1 ? 's' : ''}</span>
         </div>
         <div class="objective-row__bar">
           <div class="objective-row__bar-fill" style="width: ${pct}%; background: ${barColor};"></div>
@@ -980,7 +978,7 @@ function renderAppetenceAlerts(members, skills) {
       <div class="alert-card alert-card--success">
         <div class="alert-card__header">
           <a class="alert-card__skill action-card__link" href="${buildMatrixHash('default', { search: a.skill })}">${escapeHtml(a.skill)}</a>
-          <span class="alert-card__badge badge badge--success">${a.count} motivé(s)</span>
+          <span class="alert-card__badge badge badge--success">${a.count} motivé${a.count > 1 ? 's' : ''}</span>
         </div>
         <div class="alert-card__people">${chips}</div>
         <div class="alert-card__level-gauge">
@@ -1241,7 +1239,7 @@ function renderCriticalityByCategory(members, allSkills, categories, threshold) 
       <div class="category-group">
         <div class="category-group__header" data-collapse="cat-${catName.replace(/\s+/g, '-')}">
           <span class="category-group__name">${escapeHtml(catName)}</span>
-          <span class="category-group__meta">${inCategory.length} comp. ${critCount > 0 ? `· <span style="color: var(--color-danger);">${critCount} critique(s)</span>` : ''}</span>
+          <span class="category-group__meta">${inCategory.length} comp. ${critCount > 0 ? `· <span style="color: var(--color-danger);">${critCount} critique${critCount > 1 ? 's' : ''}</span>` : ''}</span>
           <span class="category-group__chevron">▾</span>
         </div>
         <div class="category-group__body" id="cat-${catName.replace(/\s+/g, '-')}">

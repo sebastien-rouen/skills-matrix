@@ -77,7 +77,7 @@ export function parseImportData(text) {
   const headers = lines[0].split(delimiter).map(h => h.trim());
 
   if (headers.length < 4) {
-    errors.push('L\'en-tête doit contenir au moins : Nom, Ownership, Appétences et une compétence (ou Groupes + une compétence).');
+    errors.push('L\'en-tête doit contenir au moins : Nom, Rôle, Centres d’intérêt et une compétence (Groupes est facultatif).');
     return { members: [], skills: [], errors };
   }
 
@@ -132,7 +132,7 @@ export function generateTemplate(skillNames = []) {
     ? skillNames
     : ['JavaScript', 'TypeScript', 'React', 'Node.js', 'Python', 'SQL', 'Docker', 'Git'];
 
-  const header = ['Nom', 'Ownership', 'Appétences', 'Groupes', ...defaultSkills].join(';');
+  const header = ['Nom', 'Rôle', 'Centres d’intérêt', 'Groupes', ...defaultSkills].join(';');
   const example1 = ['Jean Dupont', 'Développeur', 'IA, Cloud', 'Mission X, Tribu Data', ...defaultSkills.map(() =>
     `${Math.floor(Math.random() * 5)}/${Math.floor(Math.random() * 4)}`)].join(';');
   const example2 = ['Marie Martin', 'Tech Lead', 'Architecture, DevOps', 'Mission Y', ...defaultSkills.map(() =>
@@ -164,7 +164,7 @@ export function validateImport(parseResult) {
     errorCount: errors.length,
     errors,
     summary: members.length > 0
-      ? `${members.length} membre(s) avec ${skills.length} compétence(s) détectée(s).`
+      ? `${members.length} membre${members.length > 1 ? 's' : ''} avec ${skills.length} compétence${skills.length > 1 ? 's' : ''} détectée${skills.length > 1 ? 's' : ''}.`
       : 'Aucun membre détecté.',
   };
 }

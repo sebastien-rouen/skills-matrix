@@ -69,12 +69,12 @@ export function renderImportView(container) {
     <!-- Custom Templates -->
     <div class="card" style="margin-bottom: var(--space-6);">
       <div class="card__header">
-        <h3 class="card__title" id="toggle-templates-btn" style="cursor: pointer;">💾 Templates personnalisés</h3>
+        <h3 class="card__title" id="toggle-templates-btn" style="cursor: pointer;">💾 Modèles d’équipe</h3>
         <div style="display: flex; gap: var(--space-2);">
           <button class="btn btn--secondary btn--sm" id="import-json-template-btn" title="Importer un fichier .json">
             ⬆ Importer .json
           </button>
-          <button class="btn btn--secondary btn--sm" id="save-template-btn" title="Sauvegarder les données actuelles comme template">
+          <button class="btn btn--secondary btn--sm" id="save-template-btn" title="Enregistrer les données actuelles comme modèle d’équipe">
             💾 Sauvegarder
           </button>
           <input type="file" id="import-json-file" accept=".json" style="display: none;">
@@ -89,23 +89,23 @@ export function renderImportView(container) {
     <div class="card" style="margin-bottom: var(--space-6);">
       <div class="card__header">
         <h3 class="card__title" id="toggle-guide-btn" style="cursor: pointer;">📋 Format attendu</h3>
-        <button class="btn btn--ghost btn--icon" id="copy-template-btn" aria-label="Copier le template" title="Copier le template">
+        <button class="btn btn--ghost btn--icon" id="copy-template-btn" aria-label="Copier le gabarit CSV" title="Copier le gabarit CSV">
           <span id="copy-template-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
           <span id="copy-template-check" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
         </button>
       </div>
       <div id="format-guide" style="display: block;">
         <p style="margin-bottom: var(--space-3); font-size: var(--font-size-sm);">
-          La première ligne contient les en-têtes. Les trois premières colonnes sont <strong>Nom</strong>, <strong>Ownership</strong> et <strong>Appétences</strong>.<br>
-          La 4e colonne <strong>Groupes</strong> est optionnelle (missions, tribus…). Les colonnes suivantes sont les compétences. Chaque cellule contient <code>niveau/appétence</code>.
+          La première ligne contient les en-têtes. Les trois premières colonnes sont <strong>Nom</strong>, <strong>Rôle</strong> et <strong>Centres d’intérêt</strong> (texte libre : « IA, Cloud »).<br>
+          La 4e colonne <strong>Groupes</strong> est facultative (missions, tribus…). Les colonnes suivantes sont les compétences ; chaque cellule contient <code>niveau/appétence</code> (niveau 0 à 4, appétence 0 à 3).
         </p>
         <div style="overflow-x: auto; margin-bottom: var(--space-4);">
           <table style="font-size: var(--font-size-xs); border: 1px solid var(--color-border); border-radius: var(--radius-md);">
             <thead>
               <tr style="background: var(--color-bg-tertiary);">
                 <th style="padding: 6px 12px; text-align: left; border-bottom: 1px solid var(--color-border);">Nom</th>
-                <th style="padding: 6px 12px; text-align: left; border-bottom: 1px solid var(--color-border);">Ownership</th>
-                <th style="padding: 6px 12px; text-align: left; border-bottom: 1px solid var(--color-border);">Appétences</th>
+                <th style="padding: 6px 12px; text-align: left; border-bottom: 1px solid var(--color-border);">Rôle</th>
+                <th style="padding: 6px 12px; text-align: left; border-bottom: 1px solid var(--color-border);">Centres d’intérêt</th>
                 <th style="padding: 6px 12px; text-align: left; border-bottom: 1px solid var(--color-border); color: var(--color-text-secondary); font-style: italic;">Groupes</th>
                 <th style="padding: 6px 12px; text-align: center; border-bottom: 1px solid var(--color-border);">JavaScript</th>
                 <th style="padding: 6px 12px; text-align: center; border-bottom: 1px solid var(--color-border);">React</th>
@@ -171,7 +171,7 @@ export function renderImportView(container) {
         id="import-textarea"
         placeholder="Collez ici le contenu copié depuis Excel, Google Sheets ou un fichier CSV...
 
-Nom;Ownership;Appétences;Groupes;JavaScript;React;Python
+Nom;Rôle;Centres d’intérêt;Groupes;JavaScript;React;Python
 Jean Dupont;Développeur;IA, Cloud;Mission X, Tribu Data;4/3;3/2;1/1
 Marie Martin;Tech Lead;Architecture, DevOps;Mission Y;3/2;4/3;2/0"
         rows="12"
@@ -210,7 +210,7 @@ Marie Martin;Tech Lead;Architecture, DevOps;Mission Y;3/2;4/3;2/0"
  */
 function renderCustomTemplatesHTML(templates) {
   if (templates.length === 0) {
-    return '<p style="font-size: var(--font-size-xs); color: var(--color-text-tertiary); font-style: italic;">Aucun template sauvegardé.</p>';
+    return '<p style="font-size: var(--font-size-xs); color: var(--color-text-tertiary); font-style: italic;">Aucun modèle d’équipe enregistré.</p>';
   }
   return `
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-3);">
@@ -288,7 +288,7 @@ function bindTemplateButtons(container, templates) {
         activeDemo: null,
         activeTemplate: tpl ? { id: tpl.id, title: tpl.title, description: tpl.description || '', builtIn: !!tpl.builtIn } : null,
       });
-      toastSuccess('Template chargé avec succès.');
+      toastSuccess('Modèle d’équipe chargé.');
       navigateTo('dashboard');
     });
   });
@@ -300,7 +300,7 @@ function bindTemplateButtons(container, templates) {
       const tpl = templates.find(t => t.id === tplId);
       if (tpl) {
         exportTemplateAsFile(tpl);
-        toastSuccess('Template exporté en fichier JSON.');
+        toastSuccess('Modèle exporté en fichier JSON.');
       }
     });
   });
@@ -313,9 +313,9 @@ function bindTemplateButtons(container, templates) {
       if (!confirmed) return;
       const delResult = await deleteCustomTemplate(tplId);
       if (delResult.success) {
-        toastSuccess(delResult.fromServer ? 'Template supprimé (fichier).' : 'Template supprimé (local).');
+        toastSuccess(delResult.fromServer ? 'Modèle supprimé.' : 'Modèle supprimé de ce navigateur.');
       } else {
-        toastWarning('Impossible de supprimer ce template.');
+        toastWarning('Ce modèle n’a pas pu être supprimé (les modèles intégrés ne se suppriment pas).');
       }
       refreshTemplates(container);
     });
@@ -461,7 +461,7 @@ function bindImportEvents(container) {
     addMembers(lastParseResult.members);
     syncCategories(lastParseResult.skills);
     updateState({ activeDemo: null });
-    toastSuccess(`${lastParseResult.members.length} membre(s) ajouté(s).`);
+    toastSuccess(`${lastParseResult.members.length} membre${lastParseResult.members.length > 1 ? 's' : ''} ajouté${lastParseResult.members.length > 1 ? 's' : ''}.`);
     textarea.value = '';
     lastParseResult = null;
     container.querySelector('#import-preview').style.display = 'none';
@@ -481,7 +481,7 @@ function bindImportEvents(container) {
     replaceMembers(lastParseResult.members);
     syncCategories(lastParseResult.skills, true);
     updateState({ activeDemo: null });
-    toastSuccess(`Données remplacées : ${lastParseResult.members.length} membre(s).`);
+    toastSuccess(`Données remplacées : ${lastParseResult.members.length} membre${lastParseResult.members.length > 1 ? 's' : ''}.`);
     textarea.value = '';
     lastParseResult = null;
     container.querySelector('#import-preview').style.display = 'none';
@@ -494,7 +494,7 @@ function bindImportEvents(container) {
     const existingSkills = getAllSkillNames(state.members);
     const template = generateTemplate(existingSkills);
     downloadFile(template, 'skills-matrix-template.csv');
-    toastSuccess('Template téléchargé.');
+    toastSuccess('Gabarit CSV téléchargé.');
   });
 
   copyTemplateBtn?.addEventListener('click', async (e) => {
@@ -513,7 +513,7 @@ function bindImportEvents(container) {
       copyIcon.hidden = false;
       checkIcon.hidden = true;
     }, 1500);
-    toastSuccess('Template copié dans le presse-papiers.');
+    toastSuccess('Gabarit copié dans le presse-papiers.');
   });
 
   pasteDataBtn?.addEventListener('click', async (e) => {
@@ -552,7 +552,7 @@ function showPreview(container, parseResult, validation) {
   let html = '<table style="width: 100%; font-size: var(--font-size-xs);">';
   html += '<thead><tr style="background: var(--color-bg-tertiary);">';
   html += '<th style="padding: 6px 10px; text-align: left; position: sticky; left: 0; background: var(--color-bg-tertiary);">Nom</th>';
-  html += '<th style="padding: 6px 10px; text-align: left;">Ownership</th>';
+  html += '<th style="padding: 6px 10px; text-align: left;">Rôle</th>';
   html += '<th style="padding: 6px 10px; text-align: left;">Appétences</th>';
 
   for (const skill of parseResult.skills) {

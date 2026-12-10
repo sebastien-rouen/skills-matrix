@@ -22,7 +22,7 @@ export function exportCSV(members, categories = {}, delimiter = ';') {
   const rows = [];
 
   // Header row
-  rows.push(['Nom', 'Ownership', 'Appétences', 'Groupes', ...skills].join(delimiter));
+  rows.push(['Nom', 'Rôle', 'Centres d’intérêt', 'Groupes', ...skills].join(delimiter));
 
   // Data rows
   for (const member of members) {
@@ -147,7 +147,7 @@ export function exportDetailedCSV(members, categories = {}, delimiter = ';', thr
   blank();
 
   // Header: Nom | Ownership | Appétences | Groupes | Skill1 (Niveau) | Skill1 (Appétence) | ...
-  const headerParts = ['Nom', 'Ownership', 'Appétences', 'Groupes'];
+  const headerParts = ['Nom', 'Rôle', 'Centres d’intérêt', 'Groupes'];
   for (const skill of skills) {
     headerParts.push(`${skill} (Niveau)`, `${skill} (Appétence)`);
   }
@@ -222,7 +222,7 @@ export function exportDetailedCSV(members, categories = {}, delimiter = ';', thr
   blank();
 
   const memberHeader = [
-    'Membre', 'Ownership', 'Appétences', 'Groupes',
+    'Membre', 'Rôle', 'Centres d’intérêt', 'Groupes',
     'Nb compétences', 'Niveau moyen', 'Couverture',
     'Expert (4)', 'Confirmé (3)', 'Intermédiaire (2)', 'Débutant (1)', 'Aucun (0)',
     'Critiques couvertes', 'Critiques non couvertes',

@@ -266,7 +266,7 @@ function renderSingleProfile(member, radarSkills, criticalSet) {
       </div>
       <div class="radar-profile-stat">
         <div class="radar-profile-stat__value" style="color: var(--color-primary-400);">${avgLevel}</div>
-        <div class="radar-profile-stat__label">Score moyen</div>
+        <div class="radar-profile-stat__label">Niveau moyen</div>
       </div>
       <div class="radar-profile-stat">
         <div class="radar-profile-stat__value" style="color: ${criticalCovered === totalCritical ? '#6EE7B7' : '#FCA5A5'};">${criticalCovered}/${totalCritical}</div>

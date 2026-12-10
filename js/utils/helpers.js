@@ -175,7 +175,7 @@ export function timeAgo(isoDate) {
   const months = Math.floor(days / 30);
   if (months < 12) return `il y a ${months} mois`;
 
-  return `il y a ${Math.floor(months / 12)} an(s)`;
+  return `il y a ${Math.floor(months / 12)} an${(Math.floor(months / 12)) > 1 ? 's' : ''}`;
 }
 
 /**

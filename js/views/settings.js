@@ -193,7 +193,7 @@ function showExportPreview(formatLabel, textContent, filename, mimeType, blob = 
           <p>Fichier Excel avec 5 onglets :</p>
           <ul>
             <li><strong>Matrice</strong> - niveaux par membre (avec couleurs)</li>
-            <li><strong>Appétences</strong> - appétences par membre</li>
+            <li><strong>Appétences</strong> - appétence (0 à 3) par membre et compétence</li>
             <li><strong>Analyse</strong> - statistiques par compétence</li>
             <li><strong>Formations</strong> - priorités de formation</li>
             <li><strong>Objectifs</strong> - objectifs d'équipe</li>
@@ -272,8 +272,8 @@ export function renderSettingsView(container) {
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <h1 class="page-header__title">Parametres</h1>
-        <p class="page-header__subtitle">Configuration de l'application et gestion des donnees</p>
+        <h1 class="page-header__title">Paramètres</h1>
+        <p class="page-header__subtitle">Configuration de l'application et gestion des données</p>
       </div>
     </div>
 
@@ -397,9 +397,9 @@ function renderCategoryCard(state) {
   return `
     <div class="card settings-card settings-card--categories" id="settings-categories">
       <div class="card__header">
-        <h3 class="card__title"><span class="card__title-icon">🏷️</span> Gestion des categories</h3>
+        <h3 class="card__title"><span class="card__title-icon">🏷️</span> Gestion des catégories</h3>
         <div style="display: flex; gap: var(--space-2);">
-          <button class="btn btn--ghost btn--sm" id="settings-copy-slack" title="Copier le référentiel formaté pour Slack">📋 Copier pour Slack</button>
+          <button class="btn btn--ghost btn--sm" id="settings-copy-slack" title="Copier le référentiel en texte, à coller dans Slack, Teams ou un e-mail">📋 Copier en texte</button>
           <button class="btn btn--secondary btn--sm" id="settings-auto-categorize">Auto-categoriser</button>
         </div>
       </div>
@@ -407,7 +407,7 @@ function renderCategoryCard(state) {
         ${catHtml}
       </div>
       <div style="display: flex; gap: var(--space-2); margin-top: var(--space-3);">
-        <input type="text" class="form-input" id="settings-new-category" placeholder="Nouvelle categorie..." style="flex: 1; max-width: 250px;" />
+        <input type="text" class="form-input" id="settings-new-category" placeholder="Nouvelle catégorie..." style="flex: 1; max-width: 250px;" />
         <button class="btn btn--secondary btn--sm" id="settings-add-category">Ajouter</button>
       </div>
     </div>
@@ -441,7 +441,7 @@ function renderMemberCard(state) {
         </div>
         <div class="settings-member-card__fields">
           <div class="settings-member-card__field">
-            <span class="settings-member-card__label">Appétences</span>
+            <span class="settings-member-card__label">Centres d’intérêt</span>
             <span class="member-display" data-field="appetences">${escapeHtml(m.appetences || '-')}</span>
             <input class="form-input member-edit-input" data-field="appetences" type="text"
                    value="${escapeHtml(m.appetences)}" style="display: none;" />
@@ -467,7 +467,7 @@ function renderMemberCard(state) {
     <div class="card settings-card settings-card--members" id="settings-members">
       <div class="card__header">
         <h3 class="card__title"><span class="card__title-icon">👥</span> Gestion des membres</h3>
-        <span class="badge badge--info">${state.members.length} membre(s)</span>
+        <span class="badge badge--info">${state.members.length} membre${state.members.length > 1 ? 's' : ''}</span>
       </div>
       <div class="settings-members-grid">
         ${membersHtml}
@@ -583,7 +583,7 @@ function renderGroupsCard(state) {
           <div class="group-bulk-panel__toolbar">
             <button class="btn btn--ghost btn--sm" id="bulk-select-all">Tout cocher</button>
             <button class="btn btn--ghost btn--sm" id="bulk-select-none">Tout decocher</button>
-            <span class="bulk-count" id="bulk-count">0 selectionne(s)</span>
+            <span class="bulk-count" id="bulk-count">0 sélectionné</span>
           </div>
           <div class="group-bulk-panel__list" id="bulk-members-list">
             ${bulkMembersHtml}
@@ -595,8 +595,8 @@ function renderGroupsCard(state) {
               <option value="__new__">-- Nouveau groupe --</option>
             </select>
             <input type="text" class="form-input" id="bulk-new-group-name" placeholder="Nom du nouveau groupe" style="display: none; max-width: 180px;" />
-            <button class="btn btn--primary btn--sm" id="bulk-add-to-group" title="Ajouter la selection au groupe">+ Ajouter au groupe</button>
-            <button class="btn btn--ghost btn--sm" id="bulk-remove-from-group" title="Retirer la selection du groupe" style="color: var(--color-danger-500);">Retirer du groupe</button>
+            <button class="btn btn--primary btn--sm" id="bulk-add-to-group" title="Ajouter la sélection au groupe">+ Ajouter au groupe</button>
+            <button class="btn btn--ghost btn--sm" id="bulk-remove-from-group" title="Retirer la sélection du groupe" style="color: var(--color-danger-500);">Retirer du groupe</button>
           </div>
         </div>
       </details>
@@ -605,7 +605,7 @@ function renderGroupsCard(state) {
         <summary class="btn btn--secondary btn--sm" style="cursor: pointer; margin-top: var(--space-2);">Importer via coller</summary>
         <div class="group-import-panel">
           <p class="settings-card__description">
-            Collez des donnees au format <strong>Membre ; Groupe</strong> ou <strong>Membre \\t Groupe</strong> (un par ligne).
+            Collez des données au format <strong>Membre ; Groupe</strong> ou <strong>Membre \\t Groupe</strong> (un par ligne).
           </p>
           <textarea class="form-input group-import-textarea" id="group-import-textarea" rows="6" placeholder="Alice Dupont ; Squad A&#10;Bob Martin ; Squad B&#10;Charlie ; Squad A, Squad C"></textarea>
           <div class="group-import-preview" id="group-import-preview"></div>
@@ -666,17 +666,17 @@ function renderObjectivesCard(state) {
   return `
     <div class="card settings-card settings-card--objectives" id="settings-objectives">
       <div class="card__header">
-        <h3 class="card__title"><span class="card__title-icon">🎯</span> Objectifs d'equipe</h3>
-        <span class="badge badge--info">${defined.length} defini(s)</span>
+        <h3 class="card__title"><span class="card__title-icon">🎯</span> Objectifs d'équipe</h3>
+        <span class="badge badge--info">${defined.length} défini${defined.length > 1 ? 's' : ''}</span>
       </div>
-      <p class="settings-card__description">Definissez un nombre minimum de Confirmes/Experts par competence. La progression s'affiche dans le Dashboard.</p>
+      <p class="settings-card__description">Définissez un nombre minimum de Confirmés/Experts par compétence. La progression s’affiche dans le tableau de bord.</p>
       <div class="objectives-settings-list">
         ${rowsHtml || '<p class="settings-card__empty">Aucun objectif defini.</p>'}
       </div>
       ${available.length > 0 ? `
         <div class="objective-add-row">
           <select class="form-select objective-add-row__select" id="objective-add-skill">
-            <option value="">Ajouter une competence...</option>
+            <option value="">Ajouter une compétence…</option>
             ${available.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('')}
           </select>
           <button class="btn btn--sm btn--primary" id="objective-add-btn">+ Ajouter</button>
@@ -698,7 +698,7 @@ function renderThresholdsCard(settings) {
       <div class="settings-thresholds-grid">
         <div class="settings-field">
           <label class="settings-field__label">Seuil d'alerte critique</label>
-          <p class="settings-field__hint">Nombre minimum de Confirmes/Experts requis.</p>
+          <p class="settings-field__hint">Nombre minimum de Confirmés/Experts requis.</p>
           <select class="form-select settings-field__select" id="setting-critical-threshold">
             ${[1, 2, 3].map(v => `
               <option value="${v}" ${settings.criticalThreshold === v ? 'selected' : ''}>${v} personne${v > 1 ? 's' : ''}</option>
@@ -706,7 +706,7 @@ function renderThresholdsCard(settings) {
           </select>
         </div>
         <div class="settings-field">
-          <label class="settings-field__label">Troncature des noms de competence</label>
+          <label class="settings-field__label">Troncature des noms de compétence</label>
           <p class="settings-field__hint">Longueur max. dans les en-tetes de la matrice.</p>
           <select class="form-select settings-field__select" id="setting-skill-max-length">
             ${[
@@ -742,7 +742,7 @@ function renderExportCard(settings) {
         <h3 class="card__title"><span class="card__title-icon">📤</span> Export CSV</h3>
       </div>
       <div class="settings-field">
-        <label class="settings-field__label">Separateur CSV</label>
+        <label class="settings-field__label">Séparateur CSV</label>
         <div class="settings-radio-group">
           ${options.map(opt => `
             <label class="settings-radio-group__option">
@@ -794,7 +794,7 @@ function renderApiSourcesCard() {
         <span class="badge badge--neutral">${sources.length}</span>
       </div>
       <p style="font-size: var(--font-size-xs); color: var(--color-text-secondary); margin-bottom: var(--space-4);">
-        Configurez des endpoints JSON pour alimenter la matrice en membres, competences ou groupes.
+        Configurez des endpoints JSON pour alimenter la matrice en membres, compétences ou groupes.
       </p>
 
       <div class="api-source-list" id="api-source-list">
@@ -807,7 +807,7 @@ function renderApiSourcesCard() {
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);">
             <div>
               <label style="font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); display: block; margin-bottom: var(--space-1);">Nom</label>
-              <input type="text" class="form-input" id="new-source-name" placeholder="Ex: Skills Equipe X" />
+              <input type="text" class="form-input" id="new-source-name" placeholder="Ex: Skills Équipe X" />
             </div>
             <div>
               <label style="font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); display: block; margin-bottom: var(--space-1);">Type</label>
@@ -856,7 +856,7 @@ function renderBackupCard(hasData) {
   return `
     <div class="card settings-card settings-card--backup" id="settings-backup">
       <div class="card__header">
-        <h3 class="card__title"><span class="card__title-icon">💾</span> Sauvegarde & Donnees</h3>
+        <h3 class="card__title"><span class="card__title-icon">💾</span> Sauvegarde & Données</h3>
       </div>
       ${hasData ? `
         <div class="export-formats">
@@ -887,7 +887,7 @@ function renderBackupCard(hasData) {
         </label>
         ${hasData ? `
           <div class="settings-backup__spacer"></div>
-          <button class="btn btn--ghost settings-backup__reset-btn" id="settings-reset-btn">Reinitialiser les donnees</button>
+          <button class="btn btn--ghost settings-backup__reset-btn" id="settings-reset-btn">Effacer toutes les données</button>
         ` : ''}
       </div>
     </div>
@@ -911,7 +911,7 @@ function bindSettingsEvents(container) {
       .map(([cat, skills]) => `## ${cat}\n${skills.map(s => `- ${s}`).join('\n')}`);
     if (!lines.length) { toastWarning('Aucune catégorie à copier.'); return; }
     navigator.clipboard.writeText(lines.join('\n\n'))
-      .then(() => toastSuccess('Référentiel copié pour Slack !'))
+      .then(() => toastSuccess('Référentiel copié en texte.'))
       .catch(() => toastError('Impossible d\'accéder au presse-papiers.'));
   });
 
@@ -1005,7 +1005,7 @@ function bindSettingsEvents(container) {
     const state = getState();
     const allSkills = getAllSkillNames(state.members);
     if (allSkills.length === 0) {
-      toastWarning('Aucune competence a categoriser. Importez des donnees d\'abord.');
+      toastWarning('Aucune compétence a catégoriser. Importez des données d\'abord.');
       return;
     }
     const currentCats = state.categories || {};
@@ -1014,7 +1014,7 @@ function bindSettingsEvents(container) {
     // Construire le comparatif avant / apres
     const renderCatList = (cats) => {
       const entries = Object.entries(cats);
-      if (entries.length === 0) return '<em style="color: var(--color-text-tertiary);">Aucune categorie</em>';
+      if (entries.length === 0) return '<em style="color: var(--color-text-tertiary);">Aucune catégorie</em>';
       return entries.map(([name, skills]) =>
         `<div style="margin-bottom: var(--space-2);">
           <strong style="color: var(--color-text-primary);">${escapeHtml(name)}</strong>
@@ -1027,7 +1027,7 @@ function bindSettingsEvents(container) {
     };
 
     showModal({
-      title: 'Auto-categoriser les competences',
+      title: 'Classer automatiquement les compétences',
       body: `
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); max-height: 400px; padding: 0 10px; overflow-y: auto;">
           <div>
@@ -1037,7 +1037,7 @@ function bindSettingsEvents(container) {
             </div>
           </div>
           <div>
-            <div style="font-weight: var(--font-weight-semibold); color: var(--color-primary); margin-bottom: var(--space-2); font-size: var(--font-size-sm);">Apres</div>
+            <div style="font-weight: var(--font-weight-semibold); color: var(--color-primary); margin-bottom: var(--space-2); font-size: var(--font-size-sm);">Après</div>
             <div style="padding: var(--space-3); background: rgba(99, 102, 241, 0.05); border-radius: var(--radius-md); border: 1px solid var(--color-primary-200);">
               ${renderCatList(newCats)}
             </div>
@@ -1049,7 +1049,7 @@ function bindSettingsEvents(container) {
       onConfirm: () => {
         updateCategories(newCats);
         saveActiveTemplate();
-        toastSuccess('Categories auto-generees et sauvegardees.');
+        toastSuccess('Catégories classées et enregistrées.');
       },
     });
   });
@@ -1064,7 +1064,7 @@ function bindSettingsEvents(container) {
     updateCategories(cats);
     saveActiveTemplate();
     input.value = '';
-    toastSuccess(`Categorie "${name}" ajoutee.`);
+    toastSuccess(`Catégorie "${name}" ajoutée.`);
   });
 
   container.querySelectorAll('.category-remove-btn').forEach(btn => {
@@ -1075,7 +1075,7 @@ function bindSettingsEvents(container) {
       delete cats[catName];
       updateCategories(cats);
       saveActiveTemplate();
-      toastSuccess(`Categorie "${catName}" supprimee.`);
+      toastSuccess(`Catégorie "${catName}" supprimée.`);
     });
   });
 
@@ -1091,7 +1091,7 @@ function bindSettingsEvents(container) {
       const cats = { ...state.categories };
       if (!cats[catName]) cats[catName] = [];
       if (cats[catName].includes(skillName)) {
-        toastWarning(`« ${skillName} » existe deja dans ${catName}.`);
+        toastWarning(`« ${skillName} » existe déjà dans ${catName}.`);
         return;
       }
       cats[catName] = [...cats[catName], skillName];
@@ -1150,7 +1150,7 @@ function bindSettingsEvents(container) {
       const cats = Object.keys(state.categories || {});
 
       if (cats.length === 0) {
-        toastWarning('Aucune categorie disponible. Creez-en une d\'abord.');
+        toastWarning('Aucune catégorie disponible. Créez-en une d\'abord.');
         return;
       }
 
@@ -1162,7 +1162,7 @@ function bindSettingsEvents(container) {
         title: `Assigner « ${skillName} »`,
         body: `
           <p style="font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--space-3);">
-            Choisissez la categorie de destination :
+            Choisissez la catégorie de destination :
           </p>
           <div class="cat-assign-list">${optionsHtml}</div>
         `,
@@ -1194,8 +1194,8 @@ function bindSettingsEvents(container) {
       e.stopPropagation();
       const skillName = btn.dataset.skill;
       const confirmed = await confirm(
-        'Supprimer la competence',
-        `Supprimer « ${skillName} » de tous les membres ? Cette action est irreversible.`
+        'Supprimer la compétence',
+        `Supprimer « ${skillName} » de tous les membres ? Cette action est irréversible.`
       );
       if (!confirmed) return;
       removeSkill(skillName);
@@ -1228,13 +1228,13 @@ function bindSettingsEvents(container) {
       const groups = groupsRaw ? groupsRaw.split(',').map(g => g.trim()).filter(Boolean) : [];
 
       if (!name) {
-        toastError('Le nom ne peut pas etre vide.');
+        toastError('Le nom ne peut pas être vide.');
         return;
       }
 
       updateMember(memberId, { name, role, appetences, groups });
       saveActiveTemplate();
-      toastSuccess(`Membre "${name}" mis a jour.`);
+      toastSuccess(`Membre "${name}" mis à jour.`);
     });
   });
 
@@ -1250,7 +1250,7 @@ function bindSettingsEvents(container) {
 
       const confirmed = await confirm(
         'Supprimer le membre',
-        `Supprimer definitivement « ${name} » et toutes ses competences ?`
+        `Supprimer définitivement « ${name} » et toutes ses compétences ?`
       );
       if (!confirmed) return;
 
@@ -1344,12 +1344,12 @@ function bindSettingsEvents(container) {
   // --- Thresholds & Display ---
   container.querySelector('#setting-critical-threshold')?.addEventListener('change', (e) => {
     updateSettings({ criticalThreshold: parseInt(e.target.value, 10) });
-    toastSuccess('Seuil critique mis a jour.');
+    toastSuccess('Seuil critique mis à jour.');
   });
 
   container.querySelector('#setting-skill-max-length')?.addEventListener('change', (e) => {
     updateSettings({ skillNameMaxLength: parseInt(e.target.value, 10) });
-    toastSuccess('Troncature mise a jour.');
+    toastSuccess('Troncature mise à jour.');
   });
 
   // --- CSV delimiter ---
@@ -1357,7 +1357,7 @@ function bindSettingsEvents(container) {
     radio.addEventListener('change', (e) => {
       const value = e.target.value === 'tab' ? '\t' : e.target.value;
       updateSettings({ csvDelimiter: value });
-      toastSuccess('Separateur CSV mis a jour.');
+      toastSuccess('Séparateur CSV mis à jour.');
     });
   });
 
@@ -1458,7 +1458,7 @@ function bindApiSourcesEvents(container) {
     }
 
     addApiSource({ name, url, token, type });
-    toastSuccess(`Source "${name}" ajoutee.`);
+    toastSuccess(`Source "${name}" ajoutée.`);
     renderSettingsView(container);
   });
 
@@ -1501,13 +1501,13 @@ function bindApiSourcesEvents(container) {
         const members = convertApiDataToMembers(result.data);
         const confirmed = await confirm(
           'Importer les membres',
-          `Importer ${members.length} membre(s) ? Cela remplacera les donnees existantes.`
+          `Importer ${members.length} membre${members.length > 1 ? 's' : ''} ? Cela remplacera les données existantes.`
         );
         if (!confirmed) { setStatus(sourceId, 'Import annule', 'info'); return; }
 
         replaceMembers(members);
-        setStatus(sourceId, `${members.length} membre(s) importes`, 'success');
-        toastSuccess(`${members.length} membre(s) importes depuis "${source.name}".`);
+        setStatus(sourceId, `${members.length} membre${members.length > 1 ? 's' : ''} importes`, 'success');
+        toastSuccess(`${members.length} membre${members.length > 1 ? 's' : ''} importes depuis "${source.name}".`);
 
       } else if (source.type === 'skills') {
         const skills = convertApiDataToSkills(result.data);
@@ -1516,7 +1516,7 @@ function bindApiSourcesEvents(container) {
         const newSkills = skills.filter(s => !existingSkills.includes(s));
 
         if (newSkills.length === 0) {
-          setStatus(sourceId, 'Toutes les competences existent deja', 'info');
+          setStatus(sourceId, 'Toutes les compétences existent déjà', 'info');
           return;
         }
 
@@ -1529,8 +1529,8 @@ function bindApiSourcesEvents(container) {
           return { ...m, skills: memberSkills };
         });
         replaceMembers(updatedMembers);
-        setStatus(sourceId, `${newSkills.length} compétence(s) ajoutée(s)`, 'success');
-        toastSuccess(`${newSkills.length} compétence(s) ajoutée(s) depuis "${source.name}".`);
+        setStatus(sourceId, `${newSkills.length} compétence${newSkills.length > 1 ? 's' : ''} ajoutée${newSkills.length > 1 ? 's' : ''}`, 'success');
+        toastSuccess(`${newSkills.length} compétence${newSkills.length > 1 ? 's' : ''} ajoutée${newSkills.length > 1 ? 's' : ''} depuis "${source.name}".`);
 
       } else if (source.type === 'groups') {
         const state = getState();
@@ -1541,8 +1541,8 @@ function bindApiSourcesEvents(container) {
         const updatedMembers = applyGroupsToMembers(result.data, state.members);
         replaceMembers(updatedMembers);
         const groupCount = result.data.groups.length;
-        setStatus(sourceId, `${groupCount} groupe(s) applique(s)`, 'success');
-        toastSuccess(`${groupCount} groupe(s) applique(s) depuis "${source.name}".`);
+        setStatus(sourceId, `${groupCount} groupe${groupCount > 1 ? 's' : ''} appliqué${groupCount > 1 ? 's' : ''}`, 'success');
+        toastSuccess(`${groupCount} groupe${groupCount > 1 ? 's' : ''} appliqué${groupCount > 1 ? 's' : ''} depuis "${source.name}".`);
       }
     });
   });
@@ -1552,7 +1552,7 @@ function bindApiSourcesEvents(container) {
     btn.addEventListener('click', () => {
       const sourceId = btn.dataset.sourceId;
       removeApiSource(sourceId);
-      toastInfo('Source supprimee.');
+      toastInfo('Source supprimée.');
       renderSettingsView(container);
     });
   });
@@ -1575,7 +1575,7 @@ function bindGroupsEvents(container) {
     if (!name) return;
     const groups = getAllGroups(getState().members);
     if (groups.includes(name)) {
-      toastWarning(`Le groupe « ${name} » existe deja.`);
+      toastWarning(`Le groupe « ${name} » existe déjà.`);
       return;
     }
     // Creer le groupe en l'ajoutant a un membre fictif? Non : on l'ajoute a aucun membre,
@@ -1615,13 +1615,13 @@ function bindGroupsEvents(container) {
         }
         const groups = getAllGroups(getState().members);
         if (groups.includes(newName)) {
-          toastError(`Le groupe « ${newName} » existe deja.`);
+          toastError(`Le groupe « ${newName} » existe déjà.`);
           renderSettingsView(container);
           return;
         }
         renameGroup(oldName, newName);
         saveActiveTemplate();
-        toastSuccess(`Groupe renomme en « ${newName} ».`);
+        toastSuccess(`Groupe renommé en « ${newName} ».`);
       };
 
       input.addEventListener('blur', commit);
@@ -1640,7 +1640,7 @@ function bindGroupsEvents(container) {
       const count = state.members.filter(m => (m.groups || []).includes(groupName)).length;
       const confirmed = await confirm(
         'Supprimer le groupe',
-        `Supprimer « ${groupName} » ? Il sera retire de ${count} membre(s).`
+        `Supprimer « ${groupName} » ? Il sera retire de ${count} membre${count > 1 ? 's' : ''}.`
       );
       if (!confirmed) return;
       removeGroup(groupName);
@@ -1653,7 +1653,7 @@ function bindGroupsEvents(container) {
   const updateBulkCount = () => {
     const checks = container.querySelectorAll('.bulk-member-check:checked');
     const countEl = container.querySelector('#bulk-count');
-    if (countEl) countEl.textContent = `${checks.length} selectionne(s)`;
+    if (countEl) countEl.textContent = `${checks.length} sélectionné${checks.length > 1 ? 's' : ''}`;
   };
   container.querySelectorAll('.bulk-member-check').forEach(cb => {
     cb.addEventListener('change', updateBulkCount);
@@ -1684,7 +1684,7 @@ function bindGroupsEvents(container) {
     if (!groupName) { toastWarning('Choisissez un groupe.'); return; }
 
     const ids = [...container.querySelectorAll('.bulk-member-check:checked')].map(cb => cb.dataset.memberId);
-    if (ids.length === 0) { toastWarning('Selectionnez au moins un membre.'); return; }
+    if (ids.length === 0) { toastWarning('Sélectionnez au moins un membre.'); return; }
 
     const state = getState();
     let changed = 0;
@@ -1697,10 +1697,10 @@ function bindGroupsEvents(container) {
         }
       }
     }
-    if (changed === 0) { toastInfo('Tous les membres selectionnes sont deja dans ce groupe.'); return; }
+    if (changed === 0) { toastInfo('Tous les membres sélectionnés sont déjà dans ce groupe.'); return; }
     replaceMembers(state.members);
     saveActiveTemplate();
-    toastSuccess(`${changed} membre(s) ajoute(s) au groupe « ${groupName} ».`);
+    toastSuccess(`${changed} membre${changed > 1 ? 's' : ''} ajouté${changed > 1 ? 's' : ''} au groupe « ${groupName} ».`);
   });
 
   // --- Bulk : retirer du groupe ---
@@ -1710,7 +1710,7 @@ function bindGroupsEvents(container) {
     if (!groupName || groupName === '__new__') { toastWarning('Choisissez un groupe existant.'); return; }
 
     const ids = [...container.querySelectorAll('.bulk-member-check:checked')].map(cb => cb.dataset.memberId);
-    if (ids.length === 0) { toastWarning('Selectionnez au moins un membre.'); return; }
+    if (ids.length === 0) { toastWarning('Sélectionnez au moins un membre.'); return; }
 
     const state = getState();
     let changed = 0;
@@ -1720,10 +1720,10 @@ function bindGroupsEvents(container) {
         if (idx !== -1) { m.groups.splice(idx, 1); changed++; }
       }
     }
-    if (changed === 0) { toastInfo('Aucun des membres selectionnes n\'est dans ce groupe.'); return; }
+    if (changed === 0) { toastInfo('Aucun des membres sélectionnés n\'est dans ce groupe.'); return; }
     replaceMembers(state.members);
     saveActiveTemplate();
-    toastSuccess(`${changed} membre(s) retire(s) du groupe « ${groupName} ».`);
+    toastSuccess(`${changed} membre${changed > 1 ? 's' : ''} retiré${changed > 1 ? 's' : ''} du groupe « ${groupName} ».`);
   });
 
   // --- Import coller : preview en temps reel ---
@@ -1739,7 +1739,7 @@ function bindGroupsEvents(container) {
     const result = [];
     for (const line of lines) {
       const sep = line.includes(';') ? ';' : line.includes('\t') ? '\t' : null;
-      if (!sep) { result.push({ raw: line, error: 'Format invalide (separateur ; ou tab attendu)' }); continue; }
+      if (!sep) { result.push({ raw: line, error: 'Format invalide (séparateur ; ou tab attendu)' }); continue; }
       const parts = line.split(sep).map(p => p.trim());
       if (parts.length < 2 || !parts[0]) { result.push({ raw: line, error: 'Nom de membre manquant' }); continue; }
       const memberName = parts[0];
@@ -1765,8 +1765,8 @@ function bindGroupsEvents(container) {
     const valid = parsedImport.filter(p => !p.error && p.matched);
     previewEl.innerHTML = `
       <div class="group-import-preview__summary">
-        <span class="badge badge--info">${valid.length} valide(s)</span>
-        ${hasErrors ? `<span class="badge badge--warning">${parsedImport.length - valid.length} probleme(s)</span>` : ''}
+        <span class="badge badge--info">${valid.length} valide${valid.length > 1 ? 's' : ''}</span>
+        ${hasErrors ? `<span class="badge badge--warning">${parsedImport.length - valid.length} problème${(parsedImport.length - valid.length) > 1 ? 's' : ''}</span>` : ''}
       </div>
       <div class="group-import-preview__rows">
         ${parsedImport.map(p => {
@@ -1796,7 +1796,7 @@ function bindGroupsEvents(container) {
     }
     replaceMembers(state.members);
     saveActiveTemplate();
-    toastSuccess(`${valid.length} affectation(s) appliquee(s).`);
+    toastSuccess(`${valid.length} affectation${valid.length > 1 ? 's' : ''} appliquée${valid.length > 1 ? 's' : ''}.`);
   });
 
   // --- Import coller : effacer ---
@@ -1951,10 +1951,10 @@ function autoCategorize(skills) {
     { name: 'DevOps & CI/CD', patterns: [/docker/i, /kubernetes/i, /k8s/i, /ci.?cd/i, /jenkins/i, /gitlab.?ci/i, /github.?actions/i, /devops/i, /argocd/i, /helm/i] },
     { name: 'Cloud & Infra', patterns: [/aws/i, /azure/i, /gcp/i, /terraform/i, /terragrunt/i, /ansible/i, /openstack/i, /api.?cloud/i, /proxmox/i, /vmware/i, /vagrant/i] },
     { name: 'Observabilite', patterns: [/observa/i, /grafana/i, /prometheus/i, /elk/i, /kibana/i, /logstash/i, /datadog/i, /new.?relic/i, /splunk/i, /monitoring/i, /alerting/i] },
-    { name: 'Reseau & Securite', patterns: [/ssh/i, /vpn/i, /firewall/i, /ssl/i, /tls/i, /dns/i, /proxy/i, /nginx/i, /haproxy/i, /reseau/i, /network/i, /securite/i, /security/i, /iam/i, /oauth/i] },
+    { name: 'Réseau & Sécurité', patterns: [/ssh/i, /vpn/i, /firewall/i, /ssl/i, /tls/i, /dns/i, /proxy/i, /nginx/i, /haproxy/i, /reseau/i, /network/i, /securite/i, /security/i, /iam/i, /oauth/i] },
     { name: 'SRE & Pratiques', patterns: [/sre/i, /devex/i, /incident/i, /postmortem/i, /reliability/i, /toil/i, /slo\b/i, /sli\b/i, /sla\b/i, /chaos/i, /on.?call/i] },
     { name: 'Methodo & Soft Skills', patterns: [/agile/i, /scrum/i, /kanban/i, /management/i, /communication/i, /leadership/i, /design.?thinking/i, /product/i, /ux/i, /\bui\b/i, /soft.?skill/i, /coach/i, /mentor/i, /facilitat/i, /okr/i, /lean/i, /safe/i] },
-    { name: 'Strategie & Conseil', patterns: [/strateg/i, /conseil/i, /consulting/i, /audit/i, /governance/i, /roadmap/i, /vision/i, /innovation/i, /transformation/i] },
+    { name: 'Stratégie & Conseil', patterns: [/strateg/i, /conseil/i, /consulting/i, /audit/i, /governance/i, /roadmap/i, /vision/i, /innovation/i, /transformation/i] },
   ];
 
   const categories = {};

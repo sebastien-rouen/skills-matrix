@@ -78,7 +78,7 @@ export function renderMyProfileView(container) {
     <div class="page-header">
       <div>
         <h1 class="page-header__title">Mon profil</h1>
-        <p class="page-header__subtitle">Votre bilan de competences personnel</p>
+        <p class="page-header__subtitle">Votre bilan de compétences personnel</p>
       </div>
     </div>
 
@@ -119,11 +119,11 @@ function renderProfileHeader(member, avgLevel, expertCount, confirmedCount, high
         </div>
         <div class="my-profile-stat">
           <div class="my-profile-stat__value" style="color: ${SKILL_LEVELS[3].color};">${confirmedCount}</div>
-          <div class="my-profile-stat__label">Confirme</div>
+          <div class="my-profile-stat__label">Confirmé</div>
         </div>
         <div class="my-profile-stat">
           <div class="my-profile-stat__value">${highAppCount}</div>
-          <div class="my-profile-stat__label">Motive</div>
+          <div class="my-profile-stat__label">Motivé</div>
         </div>
         <div class="my-profile-stat">
           <div class="my-profile-stat__value">${avgLevel.toFixed(1)}</div>
@@ -134,7 +134,7 @@ function renderProfileHeader(member, avgLevel, expertCount, confirmedCount, high
         <div class="my-profile-gauge">
           <div class="my-profile-gauge__bar" style="width: ${filledPct}%;"></div>
         </div>
-        <div class="my-profile-gauge__label">${filledCount}/${totalSkills} competences renseignees (${filledPct}%)</div>
+        <div class="my-profile-gauge__label">${filledCount}/${totalSkills} compétences renseignées (${filledPct}%)</div>
       </div>
     </div>`;
 }

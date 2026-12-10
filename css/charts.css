@@ -2742,7 +2742,16 @@
   50% { opacity: 0.5; }
 }
 
+.health-banner--good { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+.health-banner--warning { background: var(--color-warning-bg); border-color: var(--color-warning-border); color: var(--color-warning-text); }
+.health-banner--danger { background: #FEF2F2; border-color: #FECACA; color: var(--color-danger-text); }
+.health-banner__indicator { background: currentColor; }
 .health-banner--good .health-banner__indicator { animation: none; }
+
+/* Critique F44 : pas de pulsation pour qui a demandé moins de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  .health-banner__indicator { animation: none; }
+}
 
 .health-banner__message {
   flex: 1;

@@ -42,7 +42,7 @@ export function renderFilters(container) {
       <div class="filters-bar__divider"></div>
 
       <select class="filters-bar__select" id="filter-role">
-        <option value="">Tous ownerships</option>
+        <option value="">Tous les rôles</option>
         ${roles.map(role =>
           `<option value="${role}" ${state.filters.role === role ? 'selected' : ''}>${role}</option>`
         ).join('')}
