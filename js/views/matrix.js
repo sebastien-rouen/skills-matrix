@@ -3,19 +3,19 @@
  * Supports inline editing, sorting, and filtering.
  */
 
-import { inviteTeam } from '../components/invite.js?v=2026.12.10.12';
-import { ICONS } from '../components/icons.js?v=2026.12.10.12';
-import { getState, updateState, updateSkill, updateMember, renameSkill, updateFilters, isShareMode, isEquipeMode, getShareMemberName, on, togglePinnedSkill, togglePinnedMember } from '../state.js?v=2026.12.10.12';
-import { getCategorizedSkillNames, getAllRoles, getAllGroups, isSkillCritical, getSkillStats } from '../models/data.js?v=2026.12.10.12';
-import { renderFilters, applyFilters } from '../components/filters.js?v=2026.12.10.12';
-import { toastSuccess } from '../components/toast.js?v=2026.12.10.12';
+import { inviteTeam } from '../components/invite.js?v=2026.12.10.13';
+import { ICONS } from '../components/icons.js?v=2026.12.10.13';
+import { getState, updateState, updateSkill, updateMember, renameSkill, updateFilters, isShareMode, isEquipeMode, getShareMemberName, on, togglePinnedSkill, togglePinnedMember } from '../state.js?v=2026.12.10.13';
+import { getCategorizedSkillNames, getAllRoles, getAllGroups, isSkillCritical, getSkillStats } from '../models/data.js?v=2026.12.10.13';
+import { renderFilters, applyFilters } from '../components/filters.js?v=2026.12.10.13';
+import { toastSuccess } from '../components/toast.js?v=2026.12.10.13';
 import {
   getInitials, getSkillLabel, getAppetenceIcon, escapeHtml,
   SKILL_LEVELS, APPETENCE_LEVELS, downloadFile, timeAgo, roleTokens, teamTagHues,
-} from '../utils/helpers.js?v=2026.12.10.12';
-import { exportCSV, exportDetailedCSV } from '../services/exporter.js?v=2026.12.10.12';
-import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.12';
-import { renderShareMemberBanner } from '../components/share-bar.js?v=2026.12.10.12';
+} from '../utils/helpers.js?v=2026.12.10.13';
+import { exportCSV, exportDetailedCSV } from '../services/exporter.js?v=2026.12.10.13';
+import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.13';
+import { renderShareMemberBanner } from '../components/share-bar.js?v=2026.12.10.13';
 
 /** @type {Object|null} Current sort configuration */
 let sortConfig = { key: null, ascending: true };
@@ -1444,7 +1444,7 @@ function openGroupsEditor(cell, memberId, state, viewContainer) {
 function persistObjectives(objectives) {
   updateState({ objectives });
   if (isEquipeMode()) {
-    import('../services/equipes.js?v=2026.12.10.12').then(({ updateObjectives }) => {
+    import('../services/equipes.js?v=2026.12.10.13').then(({ updateObjectives }) => {
       const state = getState();
       if (state.equipeId) {
         updateObjectives(state.equipeId, objectives)
@@ -1454,7 +1454,7 @@ function persistObjectives(objectives) {
   }
   const state = getState();
   if (state.activeTemplate && !isShareMode()) {
-    import('../services/templates.js?v=2026.12.10.12').then(({ updateCustomTemplate }) => {
+    import('../services/templates.js?v=2026.12.10.13').then(({ updateCustomTemplate }) => {
       updateCustomTemplate(state.activeTemplate.id, {
         members: state.members,
         categories: state.categories || {},

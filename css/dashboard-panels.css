@@ -1,0 +1,726 @@
+/* ============================================
+   Contenus des onglets Ressources, Groupes et Plans du tableau de bord
+   (la barre d'onglets, la vue d'ensemble, les actions et les pastilles de personne : dashboard.css)
+   ============================================ */
+
+/* --- Personnes ressources : un domaine = un poteau (titre condensé), chaque compétence à la couleur de son niveau --- */
+.resources__lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: calc(-1 * var(--space-2)) 0 var(--space-5);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.resources {
+  columns: 19rem;
+  column-gap: var(--space-8);
+}
+
+.resources__domain {
+  break-inside: avoid;
+  margin-bottom: var(--space-5);
+}
+
+.resources__domain-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--color-primary-200);
+  color: var(--color-primary-950);
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-display);
+  text-transform: uppercase;
+}
+
+.resources__domain-count {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.resources__people {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resources__person {
+  display: grid;
+  grid-template-columns: 24px minmax(4.5rem, auto) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.resources__avatar {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-100);
+  color: var(--color-primary-800);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.resources__name {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+  line-height: 24px;
+}
+
+.resources__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding-top: 2px;
+}
+
+.resources__skill {
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 18px;
+}
+
+.resources__skill--confirmed {
+  background: var(--color-level-confirmed);
+  color: var(--color-level-confirmed-text);
+}
+
+.resources__skill--expert {
+  background: var(--color-level-expert);
+  color: var(--color-level-expert-text);
+  font-weight: var(--font-weight-bold);
+}
+
+.resources__empty {
+  padding: var(--space-4);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* --- Comparaison des groupes : une ligne se déplie au clic sur un détail --- */
+.group-compare-table-wrap {
+  overflow-x: auto;
+  container-type: inline-size; /* le détail déplié se cale sur la largeur visible, pas sur celle du tableau */
+}
+
+.group-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.group-compare-table th[scope="col"] {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.group-compare-table td,
+.group-compare-row > th {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border-light);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.group-compare-row {
+  cursor: pointer;
+}
+
+.group-compare-row:hover > * {
+  background: var(--color-surface-hover);
+}
+
+.group-compare-row--open > * {
+  background: var(--color-primary-50);
+  border-bottom-color: transparent;
+}
+
+.group-compare-row__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary-950);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.group-compare-row__toggle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Chevron dessiné : pointe à droite, se tourne vers le bas quand le détail est ouvert */
+.group-compare-row__chevron {
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--transition-fast);
+}
+
+.group-compare-row__toggle[aria-expanded="true"] .group-compare-row__chevron {
+  transform: rotate(45deg);
+}
+
+.group-compare-row__num {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-semibold);
+}
+
+.group-compare-row__max {
+  color: var(--color-text-tertiary);
+  font-weight: var(--font-weight-normal);
+}
+
+.group-compare-row__meter {
+  display: inline-block;
+  width: 6rem;
+  height: 8px;
+  margin-right: var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-neutral-100);
+  vertical-align: middle;
+}
+
+.group-compare-row__meter-fill {
+  display: block;
+  height: 100%;
+}
+
+.group-compare-row__meter-fill--good { background: var(--color-level-expert-ink); }
+.group-compare-row__meter-fill--mid { background: var(--color-level-intermediate-ink); }
+.group-compare-row__meter-fill--low { background: var(--color-level-beginner-ink); }
+
+.group-compare-row__pct {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.group-compare-row__critical {
+  color: var(--color-danger-text);
+}
+
+.group-compare-row__top {
+  color: var(--color-text-secondary);
+}
+
+.group-compare-detail > td {
+  padding: 0 var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-primary-50);
+}
+
+.group-detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: var(--space-5) var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-primary-200);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  animation: dash-panel-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  /* Au téléphone, le tableau défile de côté : le détail reste dans la partie visible */
+  position: sticky;
+  left: var(--space-3);
+  width: calc(100cqi - 2 * var(--space-3));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group-detail { animation: none; }
+}
+
+.group-detail__block--people,
+.group-detail__open {
+  grid-column: 1 / -1;
+}
+
+.group-detail__open {
+  justify-self: end;
+}
+
+.group-detail__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  color: var(--color-primary-900);
+  font-family: var(--font-display);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-display);
+  text-transform: uppercase;
+}
+
+.group-detail__count {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0;
+}
+
+.group-detail__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.group-detail__bar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.group-detail__seg--l0 { background: var(--color-level-none); }
+.group-detail__seg--l1 { background: var(--color-level-beginner); }
+.group-detail__seg--l2 { background: var(--color-level-intermediate); }
+.group-detail__seg--l3 { background: var(--color-level-confirmed); }
+.group-detail__seg--l4 { background: var(--color-level-expert); }
+
+.group-detail__legend {
+  display: grid;
+  gap: 2px;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.group-detail__legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.group-detail__legend strong {
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.group-detail__swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(10, 42, 28, 0.12);
+}
+
+.group-detail__pct {
+  margin-left: auto;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.group-detail__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: 1.25em;
+  font-size: var(--font-size-sm);
+}
+
+.group-detail__list span {
+  margin-left: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.group-detail__risk-label {
+  margin: var(--space-2) 0 var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.group-detail__risk-label:first-of-type {
+  margin-top: 0;
+}
+
+.group-detail__risk {
+  padding: 1px var(--space-2);
+  border: 1px solid;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.group-detail__risk--none {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+.group-detail__risk--few {
+  border-color: var(--color-warning-border);
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+
+.group-detail__risk:hover {
+  text-decoration: underline;
+}
+
+.group-detail__more {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+/* --- Plan individuel : un sentier balisé, une borne numérotée par étape --- */
+.dev-plan-picker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.dev-plan-picker__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dev-plan-picker__select {
+  max-width: 18rem;
+}
+
+.dev-plan-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-4);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.dev-plan-empty-state__icon {
+  color: var(--color-primary-600);
+}
+
+.dev-plan-empty-state__icon .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.dev-plan-empty-state__text {
+  max-width: 42ch;
+  font-size: var(--font-size-sm);
+}
+
+.dev-profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-primary-200);
+  border-radius: var(--radius-xl);
+  background: var(--color-primary-50);
+}
+
+.dev-profile__avatar {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-700);
+  color: var(--color-text-inverse);
+  font-weight: var(--font-weight-bold);
+}
+
+.dev-profile__id {
+  flex: 1;
+  min-width: 10rem;
+}
+
+.dev-profile__name {
+  color: var(--color-primary-950);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-display);
+  text-transform: uppercase;
+}
+
+.dev-profile__role {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.dev-profile__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.dev-profile__facts strong {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.dev-profile__score {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  column-gap: 2px;
+}
+
+.dev-profile__score strong {
+  color: var(--color-primary-700);
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.dev-profile__score span {
+  color: var(--color-text-tertiary);
+}
+
+.dev-profile__score small {
+  grid-column: 1 / -1;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+/* Le sentier : un trait pointillé relie les bornes */
+.dev-trail {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dev-trail::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 17px;
+  border-left: 2px dashed var(--color-primary-300);
+}
+
+.dev-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+}
+
+/* La borne : jaune balise plein si la priorité est haute, pâle si moyenne, blanche sinon */
+.dev-step__marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--color-primary-300);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  color: var(--color-primary-800);
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.dev-step--high .dev-step__marker {
+  border-color: var(--color-balise);
+  background: var(--color-balise);
+  color: var(--color-on-balise);
+}
+
+.dev-step--mid .dev-step__marker {
+  border-color: var(--color-balise-hover);
+  background: var(--color-balise-soft);
+  color: var(--color-on-balise);
+}
+
+.dev-step__card {
+  display: grid;
+  grid-template-areas: "head" "ladder" "reason" "who";
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.dev-step__head {
+  grid-area: head;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.dev-step__skill {
+  font-weight: var(--font-weight-bold);
+}
+
+.dev-step__priority {
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.dev-step__priority--high {
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+.dev-step__priority--mid {
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+
+.dev-step__priority--low {
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+}
+
+/* Les quatre marches : acquises à la couleur du niveau, l'objectif cerclé de balise, les autres en attente */
+.dev-step__ladder {
+  grid-area: ladder;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dev-step__rung {
+  padding: 3px var(--space-1);
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dev-step__rung-short {
+  display: none;
+}
+
+/* Téléphone : les marches gardent leur nom abrégé (le nom entier reste lu par les lecteurs d'écran) */
+@media (max-width: 560px) {
+  .dev-step__rung-full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .dev-step__rung-short {
+    display: inline;
+  }
+}
+
+.dev-step__rung--todo {
+  border-color: var(--color-neutral-200);
+  background: var(--color-neutral-50);
+  color: var(--color-text-tertiary);
+}
+
+.dev-step__rung--target {
+  border: 2px solid var(--color-balise-hover);
+  background: var(--color-balise-soft);
+  color: var(--color-on-balise);
+}
+
+.dev-step__rung--l1 { background: var(--color-level-beginner); color: var(--color-level-beginner-text); }
+.dev-step__rung--l2 { background: var(--color-level-intermediate); color: var(--color-level-intermediate-text); }
+.dev-step__rung--l3 { background: var(--color-level-confirmed); color: var(--color-level-confirmed-text); }
+.dev-step__rung--l4 { background: var(--color-level-expert); color: var(--color-level-expert-text); }
+
+.dev-step__reason {
+  grid-area: reason;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.dev-step__reason strong {
+  color: var(--color-text-primary);
+}
+
+.dev-step__who {
+  grid-area: who;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.dev-step__with {
+  margin-right: 2px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+/* Bureau : chaque étape tient sur une ligne (compétence et raison · marches · avec qui) */
+@media (min-width: 1200px) {
+  .dev-step__card {
+    grid-template-columns: minmax(12rem, 1fr) minmax(22rem, 1.4fr) minmax(12rem, 1fr);
+    grid-template-areas: "head ladder who" "reason ladder who";
+    align-items: center;
+    column-gap: var(--space-6);
+  }
+}

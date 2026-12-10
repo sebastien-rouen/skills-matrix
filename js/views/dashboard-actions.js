@@ -6,31 +6,32 @@
  * Remplace les cartes d'action qui répétaient « Urgente · 0 couvert · formation externe » sur chaque compétence.
  */
 
-import { escapeHtml } from '../utils/helpers.js?v=2026.12.10.12';
-import { buildMatrixHash } from './matrix.js?v=2026.12.10.12';
+import { escapeHtml } from '../utils/helpers.js?v=2026.12.10.13';
+import { buildMatrixHash } from './matrix.js?v=2026.12.10.13';
+import { personPillHtml } from '../components/person-pill.js?v=2026.12.10.13';
 
-/** Une pastille de personne (initiales + nom) ; `kind` = holder | learner. */
-const personChip = (p, kind) => {
-  const cls = kind === 'holder' ? 'action-card__person--expert' : 'action-card__person--learner';
-  return `<span class="action-card__person ${cls}"><span class="action-card__avatar">${p.initials}</span>${escapeHtml(p.name)}</span>`;
-};
+/** Le passage de relais : un bout de sentier pointillé qui finit en flèche (dessin, pas un caractère). */
+const RELAY = `<svg class="action-row__relay" viewBox="0 0 40 12" aria-hidden="true" focusable="false">
+  <path d="M1 6 H32" stroke-dasharray="3 3"/><path d="M30 1.5 L37 6 L30 10.5"/></svg><span class="sr-only">peut former</span>`;
+
+const pills = (people, kind) => people.map(p => personPillHtml(p.name, kind)).join('');
 
 /** Ligne « Transmettre » : compétence · qui sait → qui a envie. */
 function transmitRowHtml(item) {
-  const holders = [...item.experts, ...item.confirmed].map(p => personChip(p, 'holder')).join('');
-  const learners = item.learners.length > 0
-    ? `<span class="action-row__arrow" aria-hidden="true">→</span><span class="sr-only">peut former</span>${item.learners.map(p => personChip(p, 'learner')).join('')}`
+  const holders = pills([...item.experts, ...item.confirmed], 'holder');
+  const next = item.learners.length > 0
+    ? `${RELAY}<span class="action-row__group">${pills(item.learners, 'learner')}</span>`
     : '<span class="action-row__none">personne de motivé pour l’instant</span>';
   return `<li class="action-row">
     <a class="action-row__skill action-card__link" href="${buildMatrixHash('default', { search: item.skill })}">${escapeHtml(item.skill)}</a>
-    <span class="action-row__who">${holders}${learners}</span>
+    <span class="action-row__who"><span class="action-row__group">${holders}</span>${next}</span>
   </li>`;
 }
 
 /** Ligne « Former » : compétence · qui a envie (sinon formation externe). */
 function trainRowHtml(item) {
   const who = item.learners.length > 0
-    ? `<span class="sr-only">motivés :</span>${item.learners.map(p => personChip(p, 'learner')).join('')}`
+    ? `<span class="sr-only">motivés :</span><span class="action-row__group">${pills(item.learners, 'learner')}</span>`
     : '<span class="action-row__none">aucun motivé : formation externe ou recrutement</span>';
   return `<li class="action-row">
     <a class="action-row__skill action-card__link" href="${buildMatrixHash('default', { search: item.skill })}">${escapeHtml(item.skill)}</a>

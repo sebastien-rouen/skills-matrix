@@ -3,13 +3,13 @@
  * Provides quick-start demos and a simple form to create a first matrix.
  */
 
-import { createMember, createSkillEntry } from '../models/data.js?v=2026.12.10.12';
-import { replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.12';
-import { navigateTo } from './sidebar.js?v=2026.12.10.12';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.12';
-import { toastSuccess } from './toast.js?v=2026.12.10.12';
-import { confirm } from './modal.js?v=2026.12.10.12';
-import { escapeHtml } from '../utils/helpers.js?v=2026.12.10.12';
+import { createMember, createSkillEntry } from '../models/data.js?v=2026.12.10.13';
+import { replaceMembers, updateCategories, updateState } from '../state.js?v=2026.12.10.13';
+import { navigateTo } from './sidebar.js?v=2026.12.10.13';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.13';
+import { toastSuccess } from './toast.js?v=2026.12.10.13';
+import { confirm } from './modal.js?v=2026.12.10.13';
+import { escapeHtml } from '../utils/helpers.js?v=2026.12.10.13';
 
 /** Pre-built skill packs for quick setup */
 const SKILL_TEMPLATES = {
@@ -188,7 +188,7 @@ function bindEvents(container, memberNames, selectedSkills, customSkills, active
   });
 
   container.querySelector('#onboarding-tour')?.addEventListener('click', async () => {
-    const { startTour } = await import('./tour.js?v=2026.12.10.12');
+    const { startTour } = await import('./tour.js?v=2026.12.10.13');
     startTour();
   });
 

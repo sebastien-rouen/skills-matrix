@@ -279,30 +279,52 @@
   grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
   align-items: center;
   gap: var(--space-3);
-  padding: 6px var(--space-2);
+  padding: var(--space-2);
   border-bottom: 1px solid var(--color-border-light);
+}
+
+@media (max-width: 560px) {
+  .action-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
 }
 
 .action-row__skill {
   font-weight: var(--font-weight-semibold);
 }
 
-.action-row__who {
+/* Qui sait ┈┈› qui a envie : le relais se lit d'un coup d'œil, même de loin */
+.action-row__who,
+.action-row__group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1);
 }
 
-.action-row__arrow {
-  margin: 0 var(--space-1);
-  color: var(--color-text-tertiary);
+.action-row__who {
+  column-gap: var(--space-2);
 }
 
-.action-row__none {
+.action-row__relay {
+  flex: none;
+  width: 40px;
+  height: 12px;
+  fill: none;
+  stroke: var(--color-primary-500);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.action-row__none,
+.dev-step__external {
+  padding: 2px var(--space-3);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-full);
   color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
-  font-style: italic;
+  font-size: var(--font-size-xs);
 }
 
 /* Vue d'ensemble en deux colonnes : trois lignes par lame et quatre leviers, pour tenir sous le pli */
@@ -385,4 +407,153 @@
     padding: var(--space-2) var(--space-3);
     font-size: var(--font-size-base);
   }
+}
+
+/* --- Pastille de personne : qui sait (sapin plein), qui a envie (contour d'appétence), simple membre --- */
+.person-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--space-3) 2px 3px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: 20px;
+  white-space: nowrap;
+  max-width: 100%; /* un nom long ne pousse jamais la ligne hors de l'écran : il se coupe en « … » */
+  min-width: 0;
+}
+
+.person-pill__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.person-pill__avatar {
+  flex: none;
+}
+
+.person-pill__avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.02em;
+}
+
+.person-pill--holder {
+  background: var(--color-primary-700);
+  color: var(--color-text-inverse);
+}
+
+.person-pill--holder .person-pill__avatar {
+  background: var(--color-surface);
+  color: var(--color-primary-800);
+}
+
+.person-pill--learner {
+  background: var(--color-appetence-bg);
+  border-color: var(--color-appetence-border);
+  color: var(--color-appetence-text);
+}
+
+.person-pill--learner .person-pill__avatar {
+  background: var(--color-appetence);
+  color: var(--color-text-inverse);
+}
+
+.person-pill--neutral {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.person-pill--neutral .person-pill__avatar {
+  background: var(--color-primary-100);
+  color: var(--color-primary-800);
+}
+
+/* --- Jauge de niveau moyen : la barre à l'encre du niveau, le chiffre à côté (jamais posé sur la couleur) --- */
+.level-meter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  font-size: var(--font-size-xs);
+}
+
+.level-meter__label {
+  color: var(--color-text-secondary);
+}
+
+.level-meter__track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-neutral-100);
+  box-shadow: inset 0 0 0 1px var(--color-neutral-200);
+}
+
+.level-meter__fill {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  border-radius: inherit;
+}
+
+.level-meter__fill--l0 { background: var(--color-level-none-ink); }
+.level-meter__fill--l1 { background: var(--color-level-beginner-ink); }
+.level-meter__fill--l2 { background: var(--color-level-intermediate-ink); }
+.level-meter__fill--l3 { background: var(--color-level-confirmed-ink); }
+.level-meter__fill--l4 { background: var(--color-level-expert-ink); }
+
+.level-meter__value {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.level-meter__max {
+  color: var(--color-text-tertiary);
+  font-weight: var(--font-weight-normal);
+}
+
+/* --- Liens et listes dépliables communs au tableau de bord --- */
+.action-card__link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dashed transparent;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.action-card__link:hover {
+  color: var(--color-primary-700);
+  border-bottom-color: currentColor;
+}
+
+.action-list__more {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.action-list__more-toggle {
+  padding: var(--space-3) var(--space-5);
+  color: var(--color-primary-700);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.action-list__more-toggle:hover {
+  background: var(--color-bg-secondary);
+}
+
+.action-list__more-toggle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
 }

@@ -31,6 +31,15 @@ colors:
   attention-texte: "#8A4A06"
   attention-fond: "#FFF8E6"
   appetence: "#C2410C"
+  appetence-fond: "#FFF4EA"
+  appetence-filet: "#F3B98A"
+  appetence-texte: "#8A3A06"
+  alerte-filet: "#FECACA"
+  niveau-aucun-encre: "#5F6D65"
+  niveau-debutant-encre: "#B42318"
+  niveau-intermediaire-encre: "#B45309"
+  niveau-confirme-encre: "#8A6A00"
+  niveau-expert-encre: "#1F7A45"
 typography:
   display:
     fontFamily: "Barlow Condensed, Arial Narrow, Inter, sans-serif"
@@ -54,6 +63,11 @@ typography:
     fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1.25
+  initials:
+    fontFamily: "Inter, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "0.625rem"
+    fontWeight: 700
+    lineHeight: 1
 rounded:
   sm: "2px"
   md: "3px"
@@ -139,15 +153,21 @@ tableau de bord SaaS générique (bleu roi, dégradés décoratifs, emoji en gui
   et Expert ne se confondent pas pour un daltonien. Contraste chiffre / fond : 6,2 · 6,0 · 6,3 · 7,0 · 5,2. Pour écrire
   un niveau en texte sur fond blanc : l'« encre » de `SKILL_LEVELS[n].ink` (≥ 4,5:1). Mêmes valeurs dans `SKILL_LEVELS`
   (`js/utils/helpers.js`) et l'export Excel (`js/services/exporter-xlsx.js`).
-- **Alertes** : rouge `#B91C1C` (texte) sur `#FEF2F2` ; ⚠ critique `#FCA5A5` sur les en-têtes sombres.
-- **Appétence** : orange brûlé `#C2410C` (personnes motivées, anneau d'appétence), fond `#FFEBD9`.
+- **Alertes** : rouge `#B91C1C` (texte) sur `#FEF2F2`, filet `#FECACA` (`--color-danger-*`) ; ⚠ critique `#FCA5A5`
+  sur les en-têtes sombres.
+- **Appétence** : orange brûlé `#C2410C` (personnes motivées, anneau d'appétence) ; pastille « a envie d'apprendre »
+  en fond `#FFF4EA`, filet `#F3B98A`, texte `#8A3A06` (`--color-appetence-*`).
+- **Encres des niveaux** (`--color-level-*-ink`) : la couleur d'un niveau quand elle remplit une jauge fine sur fond
+  blanc (rouge `#B42318`, orange `#B45309`, ocre `#8A6A00`, vert `#1F7A45`). Le chiffre s'écrit à côté de la jauge,
+  jamais dessus : pas de texte sombre sur un remplissage foncé.
 
 ## Typography
 
 - **Barlow Condensed 700, capitales, interlettrage 0,04 em** : titres de page (2 rem), titres de carte (1,125 rem),
   en-têtes de colonnes de la matrice (0,875 rem), noms de compétence dans les lames d'action, nom du site.
   Police locale (`css/fonts/`, licence SIL OFL).
-- **Inter** : tout le reste (corps 1 rem, libellés 0,75 rem au minimum). Police locale, variable.
+- **Inter** : tout le reste (corps 1 rem, libellés 0,75 rem au minimum). Police locale, variable. Seule exception :
+  les initiales dans une pastille de 20 à 24 px (0,625 rem, `--font-size-2xs`).
 - Les catégories de la matrice s'écrivent en jaune balise sur sapin, comme la destination sur un poteau.
 
 ## Layout
@@ -210,6 +230,24 @@ flèche (`clip-path`) et pointe vers la compétence à travailler.
   - « Former » (personne ne sait) = balise pleine, « Transmettre » (quelqu'un sait) = balise pâle ;
   - le mot et le compteur restent écrits ;
   - en dessous, une ligne par compétence : qui sait → qui a envie.
+- **Pastille de personne** (`js/components/person-pill.js`) : initiales dans un rond, puis le prénom ; trois rôles :
+  - sait déjà (fond sapin, texte blanc) ;
+  - a envie d'apprendre (fond et filet d'appétence, texte brun) ;
+  - simple membre (fond neutre).
+
+  Entre qui sait et qui a envie, un sentier pointillé fléché (« peut former » pour les lecteurs d'écran). Un nom trop
+  long se coupe en « … », le nom entier reste dans l'infobulle.
+- **Jauge de niveau** (risques et forces de l'appétence) : libellé, jauge fine teintée à l'encre du niveau, valeur
+  « x/4 » à côté.
+- **Détail d'un groupe** (onglet Groupes) : un clic sur la ligne déplie une carte (membres, barre empilée des niveaux
+  avec sa légende chiffrée, trois points forts, compétences à risque en deux lignes nommées « Personne ne sait » et
+  « Trop peu de personnes savent »). Au téléphone, la carte reste dans la partie visible du tableau qui défile.
+- **Plan de progression en sentier** (onglet Plans) : la fiche de la personne (initiales, rôle, repères, niveau moyen),
+  puis une borne numérotée par étape sur un trait pointillé, jaune balise si la priorité est haute. Chaque étape montre
+  les quatre marches du niveau (acquises en couleur, l'objectif cerclé de balise ; noms abrégés au téléphone), la
+  raison, et avec qui, sinon « formation externe ».
+- **Personnes ressources** : un domaine par colonne, titre condensé souligné, une ligne par personne avec ses
+  compétences en jaune (Confirmé) ou vert (Expert), sans rang.
 - **Toasts** : fond teinté et filet complet de la couleur du sens, sans barre latérale.
 - **Focus** : trait de 2 px sapin profond sur fond clair, jaune balise sur le menu sombre.
 - **Onglets** (tableau de bord) :

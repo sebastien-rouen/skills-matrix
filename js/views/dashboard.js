@@ -5,15 +5,18 @@
  *   Répartition · Plans. Onglets : ./dashboard-tabs.js.
  */
 
-import { getState, togglePinnedSkill, togglePinnedMember, isShareMode } from '../state.js?v=2026.12.10.12';
-import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.12';
-import { escapeHtml, average, getSkillLabel, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.12';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.12';
-import { ICONS } from '../components/icons.js?v=2026.12.10.12';
-import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.12';
-import { buildMatrixHash } from './matrix.js?v=2026.12.10.12';
-import { dashTabsHtml, dashPanelHtml, wireDashTabs } from './dashboard-tabs.js?v=2026.12.10.12';
-import { actionBoardHtml } from './dashboard-actions.js?v=2026.12.10.12';
+import { getState, togglePinnedSkill, togglePinnedMember, isShareMode } from '../state.js?v=2026.12.10.13';
+import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.10.13';
+import { escapeHtml, average, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.10.13';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.10.13';
+import { ICONS } from '../components/icons.js?v=2026.12.10.13';
+import { renderOnboarding } from '../components/onboarding.js?v=2026.12.10.13';
+import { buildMatrixHash } from './matrix.js?v=2026.12.10.13';
+import { dashTabsHtml, dashPanelHtml, wireDashTabs } from './dashboard-tabs.js?v=2026.12.10.13';
+import { actionBoardHtml } from './dashboard-actions.js?v=2026.12.10.13';
+import { groupComparisonHtml, wireGroupComparison } from './dashboard-groups.js?v=2026.12.10.13';
+import { renderDevPlanContent } from './dashboard-devplan.js?v=2026.12.10.13';
+import { initialsOf } from '../components/person-pill.js?v=2026.12.10.13';
 
 // ── Memoization getSkillStats ────────────────────────────────────────────────
 let _statsCacheRef = null;
@@ -65,7 +68,7 @@ export function renderDashboardView(container) {
     { id: 'actions', label: 'Actions', count: actionItems.length, html: `<div id="dash-actions">${renderDemoAdvice(state)}${renderActionsSection(state.members, allSkills, threshold, state.objectives || {}, state.categories)}</div>` },
     { id: 'appetence', label: 'Appétence', html: appetencePanelHtml(state.members, allSkills, appetence) },
     isShareMode() ? null : { id: 'resources', label: 'Ressources', html: resourcesPanelHtml(state, allSkills) },
-    groups.length > 0 ? { id: 'groups', label: 'Groupes', html: renderGroupComparison(state.members, allSkills, groups, threshold, state.categories) } : null,
+    groups.length > 0 ? { id: 'groups', label: 'Groupes', html: groupComparisonHtml(state.members, allSkills, groups, threshold) } : null,
     { id: 'breakdown', label: 'Répartition', html: breakdownPanelHtml(state, allSkills, threshold) },
     { id: 'plans', label: 'Plans', html: `<div class="card" id="dash-plans"><div class="card__header"><h3 class="card__title">Plan de développement individuel</h3></div>${renderDevPlansSection(state.members, allSkills, threshold)}</div>` },
   ].filter(Boolean);
@@ -93,6 +96,7 @@ export function renderDashboardView(container) {
 
   bindDashboardEvents(container, state.members, allSkills, threshold);
   wireDashTabs(container);
+  wireGroupComparison(container);
 }
 
 // ── Panneaux des onglets ─────────────────────────────────────────────────────
@@ -171,7 +175,7 @@ function appetencePanelHtml(members, allSkills, appetence) {
 function resourcesPanelHtml(state, allSkills) {
   return `<div class="card" id="dash-experts">
     <div class="card__header"><h3 class="card__title">Personnes ressources par domaine</h3></div>
-    <p class="resources__lead">Vers qui se tourner pour une question ou un binôme. En gras : niveau Expert.</p>
+    <p class="resources__lead">Vers qui se tourner pour une question ou un binôme. <span class="resources__skill resources__skill--confirmed">Confirmé</span> <span class="resources__skill resources__skill--expert">Expert</span></p>
     ${renderResourcePeople(state.members, state.categories || {}, allSkills)}
   </div>`;
 }
@@ -883,13 +887,10 @@ function renderAppetenceAlerts({ risks, strengths }) {
           <a class="alert-card__skill action-card__link" href="${buildMatrixHash('default', { search: a.skill })}">${escapeHtml(a.skill)}</a>
           <span class="alert-card__badge badge badge--info">Couv. ${a.coverage.toFixed(0)}%</span>
         </div>
-        <div class="alert-card__level-gauge">
-          <span class="alert-card__level-label">Niveau moy.</span>
-          <div class="alert-card__level-track">
-            <div class="alert-card__level-fill alert-card__level-fill--info" style="width: ${pct.toFixed(0)}%;"></div>
-            <span class="alert-card__level-value">${a.avgLevel.toFixed(1)}</span>
-          </div>
-          <span class="alert-card__level-max">/4</span>
+        <div class="level-meter" title="Niveau moyen de l’équipe : ${a.avgLevel.toFixed(1)} sur 4">
+          <span class="level-meter__label">Niveau moy.</span>
+          <span class="level-meter__track" aria-hidden="true"><span class="level-meter__fill level-meter__fill--l${Math.round(a.avgLevel)}" style="width: ${pct.toFixed(0)}%;"></span></span>
+          <span class="level-meter__value">${a.avgLevel.toFixed(1)}<span class="level-meter__max">/4</span></span>
         </div>
       </div>`;
   }).join('');
@@ -906,13 +907,10 @@ function renderAppetenceAlerts({ risks, strengths }) {
           <span class="alert-card__badge badge badge--success">${a.count} motivé${a.count > 1 ? 's' : ''}</span>
         </div>
         <div class="alert-card__people">${chips}</div>
-        <div class="alert-card__level-gauge">
-          <span class="alert-card__level-label">Niveau moy.</span>
-          <div class="alert-card__level-track">
-            <div class="alert-card__level-fill alert-card__level-fill--success" style="width: ${pct.toFixed(0)}%;"></div>
-            <span class="alert-card__level-value">${a.avgLevel.toFixed(1)}</span>
-          </div>
-          <span class="alert-card__level-max">/4</span>
+        <div class="level-meter" title="Niveau moyen de l’équipe : ${a.avgLevel.toFixed(1)} sur 4">
+          <span class="level-meter__label">Niveau moy.</span>
+          <span class="level-meter__track" aria-hidden="true"><span class="level-meter__fill level-meter__fill--l${Math.round(a.avgLevel)}" style="width: ${pct.toFixed(0)}%;"></span></span>
+          <span class="level-meter__value">${a.avgLevel.toFixed(1)}<span class="level-meter__max">/4</span></span>
         </div>
       </div>`;
   }).join('');
@@ -977,13 +975,14 @@ function renderResourcePeople(members, categories, allSkills) {
     if (people.length === 0) return '';
     return `
       <section class="resources__domain">
-        <h4 class="resources__domain-title">${escapeHtml(domain)}</h4>
+        <h4 class="resources__domain-title">${escapeHtml(domain)}<span class="resources__domain-count">${people.length} personne${people.length > 1 ? 's' : ''}</span></h4>
         <ul class="resources__people">
           ${people.map(p => `
             <li class="resources__person">
+              <span class="resources__avatar" aria-hidden="true">${escapeHtml(initialsOf(p.name))}</span>
               <span class="resources__name">${escapeHtml(p.name)}</span>
               <span class="resources__skills">${p.skills.map(({ sk, expert }) =>
-                `<span class="resources__skill${expert ? ' resources__skill--expert' : ''}" title="${expert ? 'Expert' : 'Confirmé'}">${escapeHtml(sk)}</span>`).join('')}</span>
+                `<span class="resources__skill resources__skill--${expert ? 'expert' : 'confirmed'}" title="${expert ? 'Expert' : 'Confirmé'}">${escapeHtml(sk)}</span>`).join('')}</span>
             </li>`).join('')}
         </ul>
       </section>`;
@@ -992,95 +991,6 @@ function renderResourcePeople(members, categories, allSkills) {
   return blocks
     ? `<div class="resources">${blocks}</div>`
     : '<p class="resources__empty">Personne n’est encore Confirmé ou Expert : les personnes ressources apparaîtront ici.</p>';
-}
-
-// ── 4b. Comparaison inter-groupes ───────────────────────────────────────────
-
-/**
- * Render le bloc de comparaison inter-groupes.
- * Affiche un tableau comparatif avec KPIs par groupe.
- * @param {Object[]} members
- * @param {string[]} allSkills
- * @param {string[]} groups
- * @param {number} threshold
- * @param {Object} categories
- * @returns {string} HTML
- */
-function renderGroupComparison(members, allSkills, groups, threshold, categories) {
-  const groupStats = groups.map(g => {
-    const gMembers = members.filter(m => (m.groups || []).includes(g));
-    if (gMembers.length === 0) return { name: g, count: 0, avgLevel: 0, coverage: 0, criticals: 0, experts: 0, topSkill: '-' };
-
-    let totalLevel = 0, totalEntries = 0, expertCount = 0;
-    for (const m of gMembers) {
-      for (const entry of Object.values(m.skills)) {
-        totalEntries++;
-        totalLevel += entry.level;
-        if (entry.level === 4) expertCount++;
-      }
-    }
-    const avgLevel = totalEntries > 0 ? totalLevel / totalEntries : 0;
-    const coverageSum = allSkills.reduce((sum, s) => sum + getSkillStats(gMembers, s).coverage, 0);
-    const coverage = allSkills.length > 0 ? coverageSum / allSkills.length : 0;
-    const criticals = allSkills.filter(s => isSkillCritical(gMembers, s, threshold)).length;
-
-    // Meilleure compétence du groupe (plus haut niveau moyen)
-    let topSkill = '-';
-    let topAvg = 0;
-    for (const skill of allSkills) {
-      const stats = getSkillStats(gMembers, skill);
-      if (stats.avgLevel > topAvg) { topAvg = stats.avgLevel; topSkill = skill; }
-    }
-
-    return { name: g, count: gMembers.length, avgLevel, coverage, criticals, experts: expertCount, topSkill };
-  });
-
-  const rowsHtml = groupStats.map(gs => {
-    const coverageColor = gs.coverage >= 75 ? 'var(--color-success)' : gs.coverage >= 40 ? 'var(--color-warning)' : 'var(--color-danger)';
-    return `
-      <tr class="group-compare-row">
-        <td class="group-compare-row__name">
-          <a class="action-card__link" href="${buildMatrixHash('default', { group: gs.name })}">${escapeHtml(gs.name)}</a>
-        </td>
-        <td class="group-compare-row__count">${gs.count}</td>
-        <td><span class="group-compare-row__avg">${gs.avgLevel.toFixed(1)}</span></td>
-        <td>
-          <div class="group-compare-row__bar-wrap">
-            <div class="group-compare-row__bar" style="width: ${gs.coverage.toFixed(0)}%; background: ${coverageColor};"></div>
-          </div>
-          <span class="group-compare-row__pct">${gs.coverage.toFixed(0)}%</span>
-        </td>
-        <td class="${gs.criticals > 0 ? 'group-compare-row__critical' : ''}">${gs.criticals}</td>
-        <td>${gs.experts}</td>
-        <td class="group-compare-row__top">${escapeHtml(gs.topSkill)}</td>
-      </tr>
-    `;
-  }).join('');
-
-  return `
-    <div class="card" id="dash-groups">
-      <div class="card__header">
-        <h3 class="card__title">Comparaison inter-groupes</h3>
-        <span class="badge badge--info">${groups.length} groupe${groups.length > 1 ? 's' : ''}</span>
-      </div>
-        <div class="group-compare-table-wrap">
-          <table class="group-compare-table">
-            <thead>
-              <tr>
-                <th>Groupe</th>
-                <th>Membres</th>
-                <th>Niveau moy.</th>
-                <th>Couverture</th>
-                <th>Critiques</th>
-                <th>Experts</th>
-                <th>Point fort</th>
-              </tr>
-            </thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </div>
-    </div>
-  `;
 }
 
 // ── 5. Répartition par catégorie (collapsible) ──────────────────────────────
@@ -1194,8 +1104,8 @@ function renderDevPlansSection(members, allSkills, threshold) {
     </div>
     <div id="dev-plan-content">
       <div class="dev-plan-empty-state">
-        <div class="dev-plan-empty-state__icon">🎯</div>
-        <div class="dev-plan-empty-state__text">Sélectionnez un membre pour afficher ses recommandations de progression</div>
+        <span class="dev-plan-empty-state__icon">${ICONS.signpost}</span>
+        <p class="dev-plan-empty-state__text">Choisissez une personne : son sentier de progression s’affiche ici, étape par étape.</p>
       </div>
     </div>
   `;
@@ -1249,114 +1159,6 @@ function computeDevPlan(member, allMembers, allSkills, threshold) {
 
   recommendations.sort((a, b) => b.priority - a.priority || b.appetence - a.appetence);
   return { member, recommendations: recommendations.slice(0, 8) };
-}
-
-/**
- * Render le plan de dev d'un membre.
- */
-function renderDevPlanContent(container, plan) {
-  const m = plan.member;
-  const initials = m.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
-
-  const skillEntries = Object.values(m.skills);
-  const totalSkills = skillEntries.length;
-  const avgLevel = totalSkills > 0 ? (skillEntries.reduce((s, e) => s + e.level, 0) / totalSkills) : 0;
-  const expertCount = skillEntries.filter(e => e.level >= 4).length;
-  const confirmedCount = skillEntries.filter(e => e.level === 3).length;
-  const highAppCount = skillEntries.filter(e => e.appetence >= 3).length;
-
-  if (plan.recommendations.length === 0) {
-    container.innerHTML = `
-      <div class="dev-plan-profile">
-        <div class="dev-plan-profile__avatar">${initials}</div>
-        <div class="dev-plan-profile__info">
-          <div class="dev-plan-profile__name">${escapeHtml(m.name)}</div>
-          <div class="dev-plan-profile__role">${m.role ? escapeHtml(m.role) : 'Pas de rôle'}</div>
-        </div>
-        <div class="dev-plan-profile__stats">
-          <span class="dev-plan-profile__stat dev-plan-profile__stat--expert">${expertCount} expert</span>
-          <span class="dev-plan-profile__stat dev-plan-profile__stat--confirmed">${confirmedCount} confirmé</span>
-        </div>
-      </div>
-      <div class="dev-plan-empty-state">
-        <div class="dev-plan-empty-state__icon">🏆</div>
-        <div class="dev-plan-empty-state__text">${escapeHtml(m.name)} est bien positionné(e) - aucune recommandation prioritaire</div>
-      </div>
-    `;
-    return;
-  }
-
-  const priorityLabels = { 3: 'Haute', 2: 'Moyenne', 1: 'Basse' };
-  const priorityIcons = { 3: '🔴', 2: '🟠', 1: '🔵' };
-  const priorityGradients = {
-    3: '#FEF2F2',
-    2: '#FFF8E6',
-    1: '#F1F8F3',
-  };
-  const priorityBorders = { 3: '#FECACA', 2: '#FDE68A', 1: '#BFE3CD' };
-
-  container.innerHTML = `
-    <div class="dev-plan-profile">
-      <div class="dev-plan-profile__avatar">${initials}</div>
-      <div class="dev-plan-profile__info">
-        <div class="dev-plan-profile__name">${escapeHtml(m.name)}</div>
-        <div class="dev-plan-profile__role">${m.role ? escapeHtml(m.role) : 'Pas de rôle'}</div>
-      </div>
-      <div class="dev-plan-profile__stats">
-        <span class="dev-plan-profile__stat dev-plan-profile__stat--expert">${expertCount} expert</span>
-        <span class="dev-plan-profile__stat dev-plan-profile__stat--confirmed">${confirmedCount} confirmé</span>
-        <span class="dev-plan-profile__stat dev-plan-profile__stat--appetence">${highAppCount} motivé</span>
-      </div>
-      <div class="dev-plan-profile__score">
-        <div class="dev-plan-profile__score-value">${avgLevel.toFixed(1)}</div>
-        <div class="dev-plan-profile__score-label">Score moy.</div>
-      </div>
-    </div>
-    <div class="dev-plan-list">
-      ${plan.recommendations.map((rec, idx) => {
-        const progressPct = Math.round((rec.currentLevel / 4) * 100);
-        const targetPct = Math.round((rec.targetLevel / 4) * 100);
-        const mentorBadge = rec.mentors.length > 0
-          ? `<span class="dev-plan-card__mentor-badge">${rec.mentors.length} mentor${rec.mentors.length > 1 ? 's' : ''}</span>`
-          : `<span class="dev-plan-card__mentor-badge dev-plan-card__mentor-badge--none">Externe</span>`;
-
-        return `
-        <div class="dev-plan-card" style="background: ${priorityGradients[rec.priority]}; border-color: ${priorityBorders[rec.priority]};">
-          <div class="dev-plan-card__rank">${idx + 1}</div>
-          <div class="dev-plan-card__body">
-            <div class="dev-plan-card__header">
-              <span class="dev-plan-card__skill">${escapeHtml(rec.skill)}</span>
-              <span class="dev-plan-card__priority">${priorityIcons[rec.priority]} ${priorityLabels[rec.priority]}</span>
-            </div>
-            <div class="dev-plan-card__progress">
-              <div class="dev-plan-card__progress-track">
-                <div class="dev-plan-card__progress-current" style="width: ${progressPct}%; background: ${SKILL_LEVELS[rec.currentLevel]?.color};"></div>
-                <div class="dev-plan-card__progress-target" style="left: ${targetPct}%;"></div>
-              </div>
-              <div class="dev-plan-card__progress-labels">
-                <span>${getSkillLabel(rec.currentLevel)}</span>
-                <span class="dev-plan-card__progress-arrow">→ ${getSkillLabel(rec.targetLevel)}</span>
-              </div>
-            </div>
-            <div class="dev-plan-card__footer">
-              <span class="dev-plan-card__reason">${escapeHtml(rec.reason)}</span>
-              ${mentorBadge}
-            </div>
-            ${rec.mentors.length > 0 ? `
-              <div class="dev-plan-card__mentors">
-                ${rec.mentors.map(mt => `
-                  <span class="dev-plan-card__mentor" title="${escapeHtml(mt.name)} - ${mt.level === 4 ? 'Expert' : 'Confirmé'}">
-                    <span class="dev-plan-card__mentor-avatar">${mt.initials}</span>
-                    ${escapeHtml(mt.name)}
-                  </span>
-                `).join('')}
-              </div>
-            ` : ''}
-          </div>
-        </div>`;
-      }).join('')}
-    </div>
-  `;
 }
 
 // ── Events ───────────────────────────────────────────────────────────────────

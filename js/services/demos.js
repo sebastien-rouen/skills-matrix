@@ -3,7 +3,7 @@
  * Provides pre-built scenarios to showcase different team situations.
  */
 
-import { createMember, createSkillEntry } from '../models/data.js?v=2026.12.10.12';
+import { createMember, createSkillEntry } from '../models/data.js?v=2026.12.10.13';
 
 /**
  * All available demo scenarios.

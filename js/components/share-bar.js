@@ -5,12 +5,12 @@
  * Handles auto-save of skills to the server.
  */
 
-import { getState, updateState, on, isShareMode, getShareMemberName } from '../state.js?v=2026.12.10.12';
-import { toastInfo, toastError } from './toast.js?v=2026.12.10.12';
-import { confirm } from './modal.js?v=2026.12.10.12';
-import { navigateTo } from './sidebar.js?v=2026.12.10.12';
-import { saveSharedSkills } from '../services/share.js?v=2026.12.10.12';
-import { escapeHtml, getInitials } from '../utils/helpers.js?v=2026.12.10.12';
+import { getState, updateState, on, isShareMode, getShareMemberName } from '../state.js?v=2026.12.10.13';
+import { toastInfo, toastError } from './toast.js?v=2026.12.10.13';
+import { confirm } from './modal.js?v=2026.12.10.13';
+import { navigateTo } from './sidebar.js?v=2026.12.10.13';
+import { saveSharedSkills } from '../services/share.js?v=2026.12.10.13';
+import { escapeHtml, getInitials } from '../utils/helpers.js?v=2026.12.10.13';
 
 /** @type {number|null} Debounce timer for auto-save in share mode */
 let shareSaveTimer = null;

@@ -54,6 +54,13 @@
   --color-level-confirmed-text: #5C4700;
   --color-level-expert-text: #0A2A1C;
 
+  /* Encres : un niveau écrit ou tracé sur fond blanc (≥ 4,5:1), les mêmes que SKILL_LEVELS[n].ink */
+  --color-level-none-ink: #5F6D65;
+  --color-level-beginner-ink: #B42318;
+  --color-level-intermediate-ink: #B45309;
+  --color-level-confirmed-ink: #8A6A00;
+  --color-level-expert-ink: #1F7A45;
+
   /* --- Couleurs de sens --- */
   --color-success: #2E8B57;
   --color-success-text: #1F7049; /* 6:1 sur blanc */
@@ -63,6 +70,13 @@
   --color-warning-text: #8A4A06; /* 6,9:1 sur --color-warning-bg */
   --color-danger: #D93A2B;
   --color-danger-text: #B91C1C; /* texte d'erreur sur fond clair : 6,5:1 */
+  --color-danger-bg: #FEF2F2;
+  --color-danger-border: #FECACA;
+  /* Appétence (envie d'apprendre) : orange brûlé, distinct du jaune balise et du rouge d'alerte */
+  --color-appetence: #C2410C;
+  --color-appetence-bg: #FFF4EA;
+  --color-appetence-border: #F3B98A;
+  --color-appetence-text: #8A3A06; /* 8:1 sur --color-appetence-bg */
   --color-critical-on-dark: #FCA5A5; /* ⚠ dans l'en-tête vert sapin de la matrice : 8:1 */
   --color-info: #165A3A;
   --color-info-bg: #E2F2E8;
@@ -95,6 +109,7 @@
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Barlow Condensed', 'Arial Narrow', 'Inter', sans-serif;
   --letter-spacing-display: 0.04em;
+  --font-size-2xs: 0.625rem; /* initiales dans une pastille de 20 à 24 px, jamais pour du texte courant */
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;

@@ -534,11 +534,6 @@ th:hover .pin-btn,
   white-space: nowrap;
 }
 
-.cell-chip--appetence {
-  background: #FFEBD9;
-  color: #8A3A06;
-}
-
 .cell-chip--group {
   background: var(--color-surface);
   color: var(--color-primary-800);
@@ -934,30 +929,6 @@ th:hover .pin-btn,
 /* ============================================
    Séparateurs de groupe dans la matrice
    ============================================ */
-.group-separator-row td {
-  background: var(--color-bg-tertiary) !important;
-  border-bottom: 2px solid var(--color-primary-200);
-  padding: var(--space-1) var(--space-3);
-  font-size: var(--font-size-xs);
-}
-
-.group-separator-row__label {
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-primary-600);
-  margin-right: var(--space-2);
-}
-
-.group-separator-row__count {
-  color: var(--color-text-tertiary);
-  font-size: var(--font-size-xs);
-}
-
-@media print {
-  .group-separator-row td {
-    background: var(--color-neutral-100) !important;
-    border-bottom: 1px solid var(--color-neutral-300);
-  }
-}
 
 /* ============================================
    Onglets de groupe
