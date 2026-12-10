@@ -19,7 +19,10 @@ node_modules/
 package-lock.json
 
 # Templates locaux (crees via l'app, non commites)
-templates/*.local.json
+templates/*.local.json*
+
+# Secrets locaux
+.env
 
 # Liens de partage (donnees sensibles)
 shares.json

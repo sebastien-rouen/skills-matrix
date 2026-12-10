@@ -10,7 +10,7 @@
     "pm2:logs": "pm2 logs skills-matrix --lines 30",
     "pb:start": "bdd/pocketbase serve --http=0.0.0.0:8140 --dir=bdd/pb_data --migrationsDir=bdd/pb_migrations &",
     "health": "curl -sf http://skills-matrix.bastou.dev/pb/api/health && echo ' ✅ PocketBase OK' || echo ' ❌ PocketBase inaccessible'",
-    "superuser": "bdd/pocketbase superuser upsert admin@skills-matrix.local '***mot-de-passe-retiré***'"
+    "superuser": "bdd/pocketbase superuser upsert --dir=bdd/pb_data"
   },
   "dependencies": {
     "express": "^4.21.0"
