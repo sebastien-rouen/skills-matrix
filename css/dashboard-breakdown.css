@@ -1,0 +1,223 @@
+/* ============================================
+   Onglet Répartition du tableau de bord (js/views/dashboard-breakdown.js)
+   Une ligne par compétence, une case par personne, de part et d'autre d'un trait commun ;
+   la balise marque le seuil, les places manquantes sont en pointillés.
+   ============================================ */
+
+.spread__lead {
+  max-width: 70ch;
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* --- Légende : trois petits groupes sur une ligne --- */
+.spread__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.spread__legend-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  list-style: none;
+}
+
+.spread__legend-side li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.spread__legend-head {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.spread__legend .spread__cell {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.spread__legend-balise {
+  width: 5px;
+  height: 18px;
+  border-inline: 1px solid var(--color-on-balise);
+  background: var(--color-balise);
+}
+
+/* --- Catégories en colonnes : autant que la largeur en tient --- */
+.spread {
+  columns: 30rem;
+  column-gap: var(--space-8);
+}
+
+.spread__category {
+  break-inside: avoid;
+  margin-bottom: var(--space-5);
+}
+
+.spread__category-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-1);
+  padding-bottom: var(--space-1);
+  border-bottom: 2px solid var(--color-primary-200);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.spread__category-meta {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.spread__category-meta strong {
+  color: var(--color-danger-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* --- Une ligne : nom | pas encore · trait · savent | verdict --- */
+.spread__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spread__row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr) 7.5rem;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.spread__row:last-child {
+  border-bottom: 0;
+}
+
+.spread__skill {
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spread__bars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+}
+
+/* Le trait central : la frontière entre « pas encore » et « savent » */
+.spread__bars::before {
+  content: "";
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  margin-block: -5px;
+  background: var(--color-primary-900);
+}
+
+.spread__side {
+  display: flex;
+  gap: 2px;
+  min-height: 14px;
+}
+
+.spread__side--left {
+  grid-column: 1;
+  grid-row: 1;
+  flex-direction: row-reverse; /* les cases se serrent contre le trait */
+}
+
+.spread__side--right {
+  position: relative;
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.spread__cell {
+  flex: 0 0 calc((100% - (var(--n) - 1) * 2px) / var(--n));
+  height: 14px;
+  border-radius: var(--radius-sm);
+}
+
+.spread__cell--l0 { background: var(--color-level-none); box-shadow: inset 0 0 0 1px var(--color-border); }
+.spread__cell--l1 { background: var(--color-level-beginner); }
+.spread__cell--l2 { background: var(--color-level-intermediate); }
+.spread__cell--l3 { background: var(--color-level-confirmed); box-shadow: inset 0 0 0 1px var(--color-level-confirmed-ink); }
+.spread__cell--l4 { background: var(--color-level-expert); }
+
+/* Place à pourvoir jusqu'au seuil */
+.spread__cell--gap {
+  border: 1.5px dashed var(--color-danger-text);
+  background: var(--color-danger-bg);
+}
+
+/* La balise du seuil : un trait jaune bordé de sapin, juste après la dernière place attendue */
+.spread__balise {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  left: calc(var(--seuil) * (100% + 2px) / var(--n) - 3.5px);
+  width: 5px;
+  border-inline: 1px solid var(--color-on-balise);
+  background: var(--color-balise);
+}
+
+.spread__verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.spread__verdict--gap {
+  color: var(--color-danger-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.spread__verdict .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Téléphone : le nom au-dessus, les barres et le verdict en dessous */
+@media (max-width: 560px) {
+  .spread__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 2px;
+  }
+
+  .spread__skill {
+    grid-column: 1 / -1;
+  }
+}

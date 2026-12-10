@@ -17,6 +17,7 @@ import { actionBoardHtml } from './dashboard-actions.js?v=2026.12.11';
 import { groupComparisonHtml, wireGroupComparison } from './dashboard-groups.js?v=2026.12.11';
 import { renderDevPlanContent } from './dashboard-devplan.js?v=2026.12.11';
 import { appetencePanelHtml } from './dashboard-appetence.js?v=2026.12.11';
+import { breakdownPanelHtml } from './dashboard-breakdown.js?v=2026.12.11';
 import { initialsOf } from '../components/person-pill.js?v=2026.12.11';
 
 // ── Memoization getSkillStats ────────────────────────────────────────────────
@@ -70,7 +71,7 @@ export function renderDashboardView(container) {
     { id: 'appetence', label: 'Appétence', html: appetencePanelHtml(state.members, allSkills, appetence) },
     isShareMode() ? null : { id: 'resources', label: 'Ressources', html: resourcesPanelHtml(state, allSkills) },
     groups.length > 0 ? { id: 'groups', label: 'Groupes', html: groupComparisonHtml(state.members, allSkills, groups, threshold) } : null,
-    { id: 'breakdown', label: 'Répartition', html: breakdownPanelHtml(state, allSkills, threshold) },
+    { id: 'breakdown', label: 'Répartition', html: breakdownPanelHtml(state.members, allSkills, state.categories || {}, threshold) },
     { id: 'plans', label: 'Plans', html: `<div class="card" id="dash-plans"><div class="card__header"><h3 class="card__title">Plan de développement individuel</h3></div>${renderDevPlansSection(state.members, allSkills, threshold)}</div>` },
   ].filter(Boolean);
 
@@ -167,15 +168,6 @@ function resourcesPanelHtml(state, allSkills) {
     <div class="card__header"><h3 class="card__title">Personnes ressources par domaine</h3></div>
     <p class="resources__lead">Vers qui se tourner pour une question ou un binôme. <span class="resources__skill resources__skill--confirmed">Confirmé</span> <span class="resources__skill resources__skill--expert">Expert</span></p>
     ${renderResourcePeople(state.members, state.categories || {}, allSkills)}
-  </div>`;
-}
-
-/** Onglet Répartition : chaque compétence, niveau par niveau, rangée par catégorie. */
-function breakdownPanelHtml(state, allSkills, threshold) {
-  const legend = SKILL_LEVELS.map(l => `<div class="legend__item"><div class="legend__color" style="background: ${l.color};"></div><span>${l.label}</span></div>`).join('');
-  return `<div class="card" id="dash-breakdown">
-    <div class="card__header"><h3 class="card__title">Répartition par compétence</h3><div class="legend" style="margin: 0;">${legend}</div></div>
-    ${renderCriticalityByCategory(state.members, allSkills, state.categories, threshold)}
   </div>`;
 }
 
@@ -799,95 +791,6 @@ function renderResourcePeople(members, categories, allSkills) {
     : '<p class="resources__empty">Personne n’est encore Confirmé ou Expert : les personnes ressources apparaîtront ici.</p>';
 }
 
-// ── 5. Répartition par catégorie (collapsible) ──────────────────────────────
-
-/**
- * Render les barres de criticité groupées par catégorie, avec accordéons.
- */
-function renderCriticalityByCategory(members, allSkills, categories, threshold) {
-  const catEntries = Object.entries(categories);
-
-  if (catEntries.length === 0) {
-    // Pas de catégories : liste plate
-    return `<div class="criticality-list">${renderCriticalityBars(members, allSkills, threshold)}</div>`;
-  }
-
-  const categorized = new Set();
-  let html = '';
-
-  for (const [catName, catSkills] of catEntries) {
-    const inCategory = catSkills.filter(s => allSkills.includes(s));
-    if (inCategory.length === 0) continue;
-    for (const s of inCategory) categorized.add(s);
-
-    const critCount = inCategory.filter(s => isSkillCritical(members, s, threshold)).length;
-
-    html += `
-      <div class="category-group">
-        <div class="category-group__header" data-collapse="cat-${catName.replace(/\s+/g, '-')}">
-          <span class="category-group__name">${escapeHtml(catName)}</span>
-          <span class="category-group__meta">${inCategory.length} comp. ${critCount > 0 ? `· <span style="color: var(--color-danger);">${critCount} critique${critCount > 1 ? 's' : ''}</span>` : ''}</span>
-          <span class="category-group__chevron">▾</span>
-        </div>
-        <div class="category-group__body" id="cat-${catName.replace(/\s+/g, '-')}">
-          <div class="criticality-list">${renderCriticalityBars(members, inCategory, threshold)}</div>
-        </div>
-      </div>
-    `;
-  }
-
-  // Non-catégorisées
-  const uncategorized = allSkills.filter(s => !categorized.has(s));
-  if (uncategorized.length > 0) {
-    html += `
-      <div class="category-group">
-        <div class="category-group__header" data-collapse="cat-uncategorized">
-          <span class="category-group__name" style="font-style: italic;">Non catégorisées</span>
-          <span class="category-group__meta">${uncategorized.length} comp.</span>
-          <span class="category-group__chevron">▾</span>
-        </div>
-        <div class="category-group__body" id="cat-uncategorized">
-          <div class="criticality-list">${renderCriticalityBars(members, uncategorized, threshold)}</div>
-        </div>
-      </div>
-    `;
-  }
-
-  return html;
-}
-
-/**
- * Render criticality bars for a list of skills.
- */
-function renderCriticalityBars(members, skills, threshold = 2) {
-  if (skills.length === 0) return '<p style="color: var(--color-text-secondary);">Aucune compétence.</p>';
-
-  return skills.map(skill => {
-    const stats = getSkillStats(members, skill);
-    const critical = isSkillCritical(members, skill, threshold);
-    const total = members.length;
-
-    const segments = SKILL_LEVELS.map((l, i) => {
-      const count = stats.levels[i];
-      const pct = total > 0 ? (count / total) * 100 : 0;
-      if (pct === 0) return '';
-      const cssClass = ['none', 'beginner', 'intermediate', 'confirmed', 'expert'][i];
-      return `<div class="criticality-item__segment criticality-item__segment--${cssClass}" style="width: ${pct}%;" title="${count} ${l.label}">${count > 0 ? count : ''}</div>`;
-    }).join('');
-
-    return `
-      <div class="criticality-item">
-        <a class="criticality-item__name action-card__link" href="${buildMatrixHash('default', { search: skill })}">${escapeHtml(skill)}</a>
-        <div class="criticality-item__bar">${segments}</div>
-        ${critical
-          ? '<span class="criticality-item__badge badge badge--critical">Critique</span>'
-          : '<span class="criticality-item__badge badge badge--success">OK</span>'
-        }
-      </div>
-    `;
-  }).join('');
-}
-
 // ── 6. Plan de développement individuel ──────────────────────────────────────
 
 /**
@@ -1025,20 +928,6 @@ function bindDashboardEvents(container, members, allSkills, threshold) {
     if (btn) btn.textContent = allOpen ? '▸ Tout' : '▾ Tout';
   });
 
-  // Category accordéons
-  container.querySelectorAll('.category-group__header').forEach(header => {
-    header.addEventListener('click', () => {
-      const targetId = header.dataset.collapse;
-      const body = document.getElementById(targetId);
-      const chevron = header.querySelector('.category-group__chevron');
-      if (body) {
-        const isOpen = body.style.display !== 'none';
-        body.style.display = isOpen ? 'none' : '';
-        if (chevron) chevron.textContent = isOpen ? '▸' : '▾';
-        header.classList.toggle('category-group__header--collapsed', isOpen);
-      }
-    });
-  });
 }
 
 // ── Demo Advice ──────────────────────────────────────────────────────────────
