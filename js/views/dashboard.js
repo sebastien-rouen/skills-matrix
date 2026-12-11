@@ -5,20 +5,20 @@
  *   Répartition · Plans. Onglets : ./dashboard-tabs.js.
  */
 
-import { getState, togglePinnedSkill, togglePinnedMember, isShareMode } from '../state.js?v=2026.12.11';
-import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.11';
-import { escapeHtml, average, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.11';
-import { getDemoScenarios } from '../services/demos.js?v=2026.12.11';
-import { ICONS } from '../components/icons.js?v=2026.12.11';
-import { renderOnboarding } from '../components/onboarding.js?v=2026.12.11';
-import { buildMatrixHash } from './matrix.js?v=2026.12.11';
-import { dashTabsHtml, dashPanelHtml, wireDashTabs } from './dashboard-tabs.js?v=2026.12.11';
-import { actionBoardHtml } from './dashboard-actions.js?v=2026.12.11';
-import { groupComparisonHtml, wireGroupComparison } from './dashboard-groups.js?v=2026.12.11';
-import { renderDevPlanContent } from './dashboard-devplan.js?v=2026.12.11';
-import { appetencePanelHtml } from './dashboard-appetence.js?v=2026.12.11';
-import { breakdownPanelHtml } from './dashboard-breakdown.js?v=2026.12.11';
-import { initialsOf } from '../components/person-pill.js?v=2026.12.11';
+import { getState, togglePinnedSkill, togglePinnedMember, isShareMode } from '../state.js?v=2026.12.11.2';
+import { getCategorizedSkillNames, getAllGroups, getSkillStats as _getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.11.2';
+import { escapeHtml, average, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.11.2';
+import { getDemoScenarios } from '../services/demos.js?v=2026.12.11.2';
+import { ICONS } from '../components/icons.js?v=2026.12.11.2';
+import { renderOnboarding } from '../components/onboarding.js?v=2026.12.11.2';
+import { buildMatrixHash } from './matrix.js?v=2026.12.11.2';
+import { dashTabsHtml, dashPanelHtml, wireDashTabs } from './dashboard-tabs.js?v=2026.12.11.2';
+import { actionBoardHtml } from './dashboard-actions.js?v=2026.12.11.2';
+import { groupComparisonHtml, wireGroupComparison } from './dashboard-groups.js?v=2026.12.11.2';
+import { renderDevPlanContent } from './dashboard-devplan.js?v=2026.12.11.2';
+import { appetencePanelHtml } from './dashboard-appetence.js?v=2026.12.11.2';
+import { breakdownPanelHtml } from './dashboard-breakdown.js?v=2026.12.11.2';
+import { initialsOf } from '../components/person-pill.js?v=2026.12.11.2';
 
 // ── Memoization getSkillStats ────────────────────────────────────────────────
 let _statsCacheRef = null;

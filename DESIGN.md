@@ -255,6 +255,11 @@ flèche (`clip-path`) et pointe vers la compétence à travailler.
   puis une borne numérotée par étape sur un trait pointillé, jaune balise si la priorité est haute. Chaque étape montre
   les quatre marches du niveau (acquises en couleur, l'objectif cerclé de balise ; noms abrégés au téléphone), la
   raison, et avec qui, sinon « formation externe ».
+- **Répartition** (`css/dashboard-breakdown.css`) : une ligne par compétence, une case par personne, toutes à la même
+  échelle. À gauche d'un trait sapin, celles qui ne savent pas encore (Intermédiaire contre le trait, puis Débutant,
+  Aucun) ; à droite, celles qui savent (Confirmé, puis Expert). La balise du seuil (trait jaune bordé de sapin) suit la
+  dernière place attendue ; les places manquantes sont en pointillés rouges, et « il en manque N » remplace le badge
+  « Critique ». Catégories en colonnes, de la compétence la plus sûre à la plus fragile.
 - **Personnes ressources** : un domaine par colonne, titre condensé souligné, une ligne par personne avec ses
   compétences en jaune (Confirmé) ou vert (Expert), sans rang.
 - **Toasts** : fond teinté et filet complet de la couleur du sens, sans barre latérale.

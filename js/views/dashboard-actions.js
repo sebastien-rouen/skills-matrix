@@ -6,9 +6,9 @@
  * Remplace les cartes d'action qui répétaient « Urgente · 0 couvert · formation externe » sur chaque compétence.
  */
 
-import { escapeHtml } from '../utils/helpers.js?v=2026.12.11';
-import { buildMatrixHash } from './matrix.js?v=2026.12.11';
-import { personPillHtml } from '../components/person-pill.js?v=2026.12.11';
+import { escapeHtml } from '../utils/helpers.js?v=2026.12.11.2';
+import { buildMatrixHash } from './matrix.js?v=2026.12.11.2';
+import { personPillHtml } from '../components/person-pill.js?v=2026.12.11.2';
 
 /** Le passage de relais : un bout de sentier pointillé qui finit en flèche (dessin, pas un caractère). */
 const RELAY = `<svg class="action-row__relay" viewBox="0 0 40 12" aria-hidden="true" focusable="false">

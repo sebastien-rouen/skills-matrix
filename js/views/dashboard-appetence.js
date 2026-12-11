@@ -10,10 +10,10 @@
  * Styles : css/dashboard-appetence.css.
  */
 
-import { escapeHtml, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.11';
-import { ICONS } from '../components/icons.js?v=2026.12.11';
-import { personPillHtml, initialsOf } from '../components/person-pill.js?v=2026.12.11';
-import { buildMatrixHash } from './matrix.js?v=2026.12.11';
+import { escapeHtml, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.11.2';
+import { ICONS } from '../components/icons.js?v=2026.12.11.2';
+import { personPillHtml, initialsOf } from '../components/person-pill.js?v=2026.12.11.2';
+import { buildMatrixHash } from './matrix.js?v=2026.12.11.2';
 
 const byName = (a, b) => a.name.localeCompare(b.name, 'fr');
 const skillLink = (skill, cls) => `<a class="${cls} action-card__link" href="${buildMatrixHash('default', { search: skill })}">${escapeHtml(skill)}</a>`;

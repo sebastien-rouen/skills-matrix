@@ -9,10 +9,10 @@
  * montagne). Styles : css/dashboard-breakdown.css.
  */
 
-import { getSkillStats } from '../models/data.js?v=2026.12.11';
-import { escapeHtml, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.11';
-import { ICONS } from '../components/icons.js?v=2026.12.11';
-import { buildMatrixHash } from './matrix.js?v=2026.12.11';
+import { getSkillStats } from '../models/data.js?v=2026.12.11.2';
+import { escapeHtml, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.11.2';
+import { ICONS } from '../components/icons.js?v=2026.12.11.2';
+import { buildMatrixHash } from './matrix.js?v=2026.12.11.2';
 
 /** Niveaux de chaque côté du trait, du plus proche au plus loin. */
 const NOT_YET = [2, 1, 0];

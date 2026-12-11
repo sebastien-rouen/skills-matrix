@@ -107,7 +107,7 @@
 
 .spread__row {
   display: grid;
-  grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr) 7.5rem;
+  grid-template-columns: minmax(7rem, 9.5rem) minmax(0, 1fr) 6.5rem;
   align-items: center;
   gap: var(--space-3);
   padding: 5px 0;
@@ -163,7 +163,7 @@
 
 .spread__cell {
   flex: 0 0 calc((100% - (var(--n) - 1) * 2px) / var(--n));
-  height: 14px;
+  height: 16px;
   border-radius: var(--radius-sm);
 }
 

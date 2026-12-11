@@ -3,7 +3,7 @@
  * Supports auto-detection of delimiter and flexible cell formats.
  */
 
-import { createMember, createSkillEntry } from '../models/data.js?v=2026.12.11';
+import { createMember, createSkillEntry } from '../models/data.js?v=2026.12.11.2';
 
 /**
  * Detect the delimiter used in the raw input text.

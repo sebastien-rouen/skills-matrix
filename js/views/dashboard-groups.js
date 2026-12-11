@@ -3,10 +3,10 @@
  * (membres, répartition des niveaux, points forts, compétences à risque, lien vers la matrice du groupe).
  */
 
-import { getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.11';
-import { escapeHtml, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.11';
-import { buildMatrixHash } from './matrix.js?v=2026.12.11';
-import { personPillHtml } from '../components/person-pill.js?v=2026.12.11';
+import { getSkillStats, isSkillCritical } from '../models/data.js?v=2026.12.11.2';
+import { escapeHtml, SKILL_LEVELS } from '../utils/helpers.js?v=2026.12.11.2';
+import { buildMatrixHash } from './matrix.js?v=2026.12.11.2';
+import { personPillHtml } from '../components/person-pill.js?v=2026.12.11.2';
 
 const RISKS_SHOWN = 8;
 
